@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lou's Empty Room &amp; Desk Shell</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Classic non-module Three.js r128 & OrbitControls from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #14141a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f8fafc;
+    }
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+    .glass {
+      background: rgba(15, 20, 30, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    .preset-btn {
+      transition: all 0.16s ease;
+    }
+    .preset-btn.active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- WebGL / CDN Error Fallback -->
+    <div id="error-fallback" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 p-6 text-center">
+      <div class="glass rounded-2xl p-6 max-w-md border border-rose-500/40">
+        <h2 class="text-base font-semibold text-rose-400">3D Preview Unavailable</h2>
+        <p id="error-message" class="text-xs text-slate-300 mt-2 leading-relaxed break-words">
+          WebGL could not be initialized in this browser or preview frame.
+        </p>
+      </div>
+    </div>
+
+    <!-- Top-Left Title Pill -->
+    <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
+      <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Empty Room &amp; Desk Shell</h1>
+      <p class="text-[11px] text-slate-300 mt-0.5">Clean slate · Drag to orbit · Scroll to zoom</p>
+    </div>
+
+    <!-- Top-Right Toggle Buttons (Single Flex Container, Non-Overlapping) -->
+    <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-2">
+      <button id="desk-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+        <span id="desk-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="desk-label">Hide Desk</span>
+      </button>
+      <button id="chair-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+        <span id="chair-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="chair-label">Hide Chair</span>
+      </button>
+    </div>
+
+    <!-- Bottom-Center Camera Presets Pill Bar (4 Presets) -->
+    <div class="glass fixed bottom-4 left-1/2 -translate-x-1/2 z-10 rounded-2xl p-1.5 flex items-center gap-1 max-w-[96vw] overflow-x-auto">
+      <button data-preset="overview" class="preset-btn active px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Overview</button>
+      <button data-preset="left" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Left Window Wing</button>
+      <button data-preset="right" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Right Main Wing</button>
+      <button data-preset="corner" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Corner View</button>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function () {
+      var errorBox = document.getElementById('error-fallback');
+      var errorMsg = document.getElementById('error-message');
+
+      function showError(msg) {
+        if (errorMsg) errorMsg.textContent = msg;
+        if (errorBox) errorBox.classList.remove('hidden');
+      }
+
+      try {
+        // Verify Three.js & OrbitControls loaded properly
+        if (typeof THREE === 'undefined') {
+          showError('Three.js failed to load from the CDN. Please check your internet connection and reload.');
+          return;
+        }
+        if (typeof THREE.OrbitControls !== 'function') {
+          showError('THREE.OrbitControls failed to load from the CDN. Please check your internet connection and reload.');
+          return;
+        }
+
+        var container = document.getElementById('app');
+        var canvas = document.getElementById('scene-canvas');
+        var width = container.clientWidth || window.innerWidth;
+        var height = container.clientHeight || window.innerHeight;
+
+        // =====================================================================
+        //  SCENE, RENDERER, CAMERA & ORBIT CONTROLS
+        // =====================================================================
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x14141a);
+
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        var PRESETS = {
+          overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
+          left:     { pos: new THREE.Vector3(1.15, 1.38, 1.25), target: new THREE.Vector3(-0.62, 0.85, 0.85) },
+          right:    { pos: new THREE.Vector3(0.65, 1.38, 1.35), target: new THREE.Vector3(0.55, 0.85, -0.55) },
+          corner:   { pos: new THREE.Vector3(0.85, 1.05, 0.95), target: new THREE.Vector3(-0.28, 0.62, -0.28) }
+        };
+
+        var camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 60);
+        camera.position.copy(PRESETS.overview.pos);
+
+        var controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.target.copy(PRESETS.overview.target);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.maxPolarAngle = Math.PI * 0.49;
+        controls.minDistance = 0.35;
+        controls.maxDistance = 8.0;
+
+        var camGoalPos = null;
+        var camGoalTarget = null;
+        controls.addEventListener('start', function () {
+          camGoalPos = null;
+          camGoalTarget = null;
+        });
+
+        // =====================================================================
+        //  HELPERS & MATERIALS
+        // =====================================================================
+        function mat(c, o) {
+          var opts = Object.assign({ color: c, roughness: 0.7 }, o || {});
+          return new THREE.MeshStandardMaterial(opts);
+        }
+        function add(m, x, y, z, p) {
+          m.position.set(x, y, z);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          (p || scene).add(m);
+          return m;
+        }
+        function box(w, h, d, m, x, y, z, p) {
+          var material = typeof m === 'number' ? mat(m) : m;
+          return add(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material), x, y, z, p);
+        }
+        function cyl(rt, rb, h, m, x, y, z, p, seg) {
+          var material = typeof m === 'number' ? mat(m) : m;
+          return add(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 24), material), x, y, z, p);
+        }
+        function grp(x, y, z, ry, p) {
+          var g = new THREE.Group();
+          g.position.set(x, y, z);
+          g.rotation.y = ry || 0;
+          (p || scene).add(g);
+          return g;
+        }
+        function tex(w, h, drawFn) {
+          var c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          drawFn(c.getContext('2d'), w, h);
+          var t = new THREE.CanvasTexture(c);
+          t.encoding = THREE.sRGBEncoding;
+          t.anisotropy = 4;
+          return t;
+        }
+
+        // Exact measurements:
+        // Alex drawer height = 0.620m
+        // BQLZR N11345 leg height = 0.104m (104mm)
+        // Desktop underside = 0.724m, thickness = 0.035m -> Desktop top = 0.759m
+        var DRAWER_H = 0.620;
+        var LEG_H = 0.104;
+        var under = DRAWER_H + LEG_H; // 0.724
+        var DESK_THICK = 0.035;
+        var top = under + DESK_THICK; // 0.759
+
+        var woodMat    = mat(0x2a1a12, { roughness: 0.45, metalness: 0.06 });
+        var whiteColor = 0xf0f0ee;
+        var wallMat    = mat(0xd9d5cc, { roughness: 0.95 });
+        var steelMat   = mat(0xd4d8de, { metalness: 0.9, roughness: 0.2 });
+        var absBlack   = mat(0x16181d, { roughness: 0.55, metalness: 0.08 });
+        var rackMat    = mat(0x252830, { roughness: 0.62, metalness: 0.48 });
+        var wireMat    = mat(0xf3f3f1, { metalness: 0.3, roughness: 0.5 });
+
+        // =====================================================================
+        //  1. ROOM: WALLS, BASEBOARDS, FLOOR, CHAIR MAT, DOOR & WINDOW
+        // =====================================================================
+        // Beige carpeted floor
+        var floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), mat(0x8e8375, { roughness: 0.98 }));
+        floor.rotation.x = -Math.PI / 2;
+        add(floor, 1, 0, 1);
+
+        // Subtle clear/frosted chair mat in front of the desk corner
+        var chairMat = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.28, 1.15),
+          new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.08, metalness: 0.05 })
+        );
+        chairMat.rotation.x = -Math.PI / 2;
+        chairMat.position.set(0.48, 0.004, 0.52);
+        scene.add(chairMat);
+
+        // Back wall (Z = -0.8)
+        add(new THREE.Mesh(new THREE.PlaneGeometry(4.0, 2.7), wallMat), 1.0, 1.35, -0.8);
+
+        // Left wall (X = -0.8) with large window cutout
+        var winZ = 0.95, winW = 1.85, winBot = 0.55, winTop = 2.25, winH = winTop - winBot;
+        function wallPiece(w, h, cz, cy) {
+          var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
+          m.rotation.y = Math.PI / 2;
+          add(m, -0.8, cy, cz);
+        }
+        wallPiece(3.6, winBot, 0.95, winBot / 2);
+        wallPiece(3.6, 2.7 - winTop, 0.95, (2.7 + winTop) / 2);
+        wallPiece(winZ - winW / 2 + 0.8, winH, (-0.8 + winZ - winW / 2) / 2, (winBot + winTop) / 2);
+        wallPiece(2.7 - (winZ + winW / 2), winH, (winZ + winW / 2 + 2.7) / 2, (winBot + winTop) / 2);
+
+        // White baseboards
+        box(4.0, 0.08, 0.015, whiteColor, 1.0, 0.04, -0.79);
+        box(0.015, 0.08, 3.6, whiteColor, -0.79, 0.04, 0.95);
+
+        // Dark espresso door on the right side of the back wall
+        box(0.85, 2.05, 0.04, 0x2a2420, 2.4, 1.025, -0.78);
+        box(0.07, 2.1, 0.03, whiteColor, 1.94, 1.05, -0.775);
+        box(0.07, 2.1, 0.03, whiteColor, 2.86, 1.05, -0.775);
+        box(0.99, 0.07, 0.03, whiteColor, 2.4, 2.1, -0.775);
+
+        // Brick exterior backdrop through window
+        var outTex = tex(512, 480, function (g, w, h) {
+          var sk = g.createLinearGradient(0, 0, 0, h * 0.52);
+          sk.addColorStop(0, '#fffaf0');
+          sk.addColorStop(1, '#f3ead8');
+          g.fillStyle = sk;
+          g.fillRect(0, 0, w, h);
+          g.fillStyle = '#b5644a';
+          g.fillRect(0, h * 0.52, w, h * 0.48);
+          g.strokeStyle = '#d9c9b8';
+          g.lineWidth = 2;
+          for (var y = h * 0.52; y < h; y += 10) {
+            g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+            for (var x = (Math.round(y / 10) % 2) * 15; x < w; x += 30) {
+              g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 10); g.stroke();
+            }
+          }
+        });
+        var outside = new THREE.Mesh(new THREE.PlaneGeometry(winW, winH), new THREE.MeshBasicMaterial({ map: outTex }));
+        outside.rotation.y = Math.PI / 2;
+        outside.position.set(-0.81, (winBot + winTop) / 2, winZ);
+        scene.add(outside);
+
+        // Window trim & white horizontal blinds
+        box(0.06, 0.05, winW + 0.12, whiteColor, -0.77, winTop, winZ);
+        box(0.12, 0.03, winW + 0.14, whiteColor, -0.74, winBot - 0.015, winZ);
+        [-1, 1].forEach(function (s) {
+          box(0.05, winH, 0.04, whiteColor, -0.78, (winBot + winTop) / 2, winZ + s * (winW / 2 + 0.02));
+        });
+        for (var by = 0.86; by < winTop - 0.04; by += 0.05) {
+          box(0.036, 0.01, winW, 0xf4f2ee, -0.76, by, winZ).rotation.z = 0.35;
+        }
+        box(0.04, 0.02, winW, 0xf4f2ee, -0.76, 0.84, winZ);
+
+        // Lighting
+        var hemi = new THREE.HemisphereLight(0xfff4e6, 0x3b352d, 0.68);
+        scene.add(hemi);
+        var sun = new THREE.DirectionalLight(0xfff1d6, 1.5);
+        sun.position.set(-3.2, 2.7, 1.0);
+        sun.target.position.set(0.6, 0.6, 0.4);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(2048, 2048);
+        Object.assign(sun.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 10 });
+        sun.shadow.bias = -0.0005;
+        scene.add(sun, sun.target);
+        var fill = new THREE.PointLight(0xdbeafe, 0.48, 6);
+        fill.position.set(1.9, 2.0, 1.8);
+        scene.add(fill);
+
+        // =====================================================================
+        //  2. L-SHAPED DESK (NO FAR-END REAR CONNECTORS) & ALEX DRAWER UNITS
+        // =====================================================================
+        var deskGroup = new THREE.Group();
+        deskGroup.name = 'deskGroup';
+        scene.add(deskGroup);
+
+        function deskTop(pts) {
+          var s = new THREE.Shape();
+          s.moveTo(pts[0][0], pts[0][1]);
+          pts.slice(1).forEach(function (p) { s.lineTo(p[0], p[1]); });
+          s.closePath();
+          var m = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(s, { depth: DESK_THICK, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 1 }),
+            woodMat
+          );
+          m.rotation.x = Math.PI / 2;
+          add(m, 0, top, 0, deskGroup);
+        }
+        // Main right wing (back wall) + left window wing joining cleanly at 45° corner seam
+        deskTop([[-0.8, -0.8], [1.62, -0.8], [1.62, -0.05], [-0.05, -0.05]]);
+        deskTop([[-0.8, -0.8], [-0.05, -0.05], [-0.05, 1.78], [-0.8, 1.78]]);
+        var seam = box(1.06, 0.002, 0.004, 0x0d0806, -0.425, top + 0.004, -0.425, deskGroup);
+        seam.rotation.y = -Math.PI / 4;
+        seam.castShadow = false;
+
+        // Under-desk apron brace along left wall
+        box(0.04, 0.055, 1.68, woodMat, -0.74, under - 0.0275, 0.9, deskGroup);
+
+        // Exact BQLZR N11345 Adjustable Furniture Leg (104mm total height)
+        // - 60x60x4mm flat black square mounting plate with 4 tiny silver corner screws
+        // - 50mm diameter (0.025m radius) x 80mm tall brushed stainless steel cylinder
+        // - 20mm tall ribbed black ABS top cap touching the desktop underside
+        function createBQLZRLeg(px, pz, parent) {
+          var lg = grp(px, DRAWER_H, pz, 0, parent);
+          // Bottom square mounting plate (0.004m tall: y 0 -> 0.004)
+          box(0.06, 0.004, 0.06, absBlack, 0, 0.002, 0, lg);
+          [[-0.022, -0.022], [0.022, -0.022], [-0.022, 0.022], [0.022, 0.022]].forEach(function (sc) {
+            cyl(0.0035, 0.0035, 0.002, steelMat, sc[0], 0.005, sc[1], lg, 8);
+          });
+          // Brushed stainless steel cylinder (0.080m tall: y 0.004 -> 0.084)
+          cyl(0.025, 0.025, 0.080, steelMat, 0, 0.044, 0, lg, 24);
+          // Ribbed black ABS top cap (0.020m tall: y 0.084 -> 0.104)
+          cyl(0.0265, 0.0265, 0.010, absBlack, 0, 0.089, 0, lg, 20);
+          cyl(0.0245, 0.0245, 0.005, absBlack, 0, 0.0965, 0, lg, 20);
+          cyl(0.0265, 0.0265, 0.005, absBlack, 0, 0.1015, 0, lg, 20);
+        }
+
+        // White IKEA Alex 5-drawer unit (DRAWER_H = 0.620m)
+        function createAlexUnit(x, z, ry, legPositions) {
+          var g = grp(x, 0, z, ry);
+          box(0.36, DRAWER_H, 0.58, whiteColor, 0, DRAWER_H / 2, 0, g);
+          // 5 drawer fronts with finger cutouts
+          [[0.555, 0.095], [0.452, 0.095], [0.342, 0.105], [0.224, 0.115], [0.092, 0.13]].forEach(function (d) {
+            box(0.34, d[1] - 0.008, 0.01, 0xf7f7f5, 0, d[0], 0.294, g);
+            box(0.12, 0.012, 0.004, 0xd4d4d8, 0, d[0] + d[1] / 2 - 0.018, 0.3, g);
+          });
+          (legPositions || []).forEach(function (lp) {
+            createBQLZRLeg(lp[0], lp[1], g);
+          });
+          return g;
+        }
+
+        // 1. Middle Alex Unit: at (-0.22, 0, -0.22), rotated 45° facing the chair, with 4 legs
+        createAlexUnit(-0.22, -0.22, Math.PI / 4, [
+          [-0.12, -0.20], [0.12, -0.20], [-0.12, 0.20], [0.12, 0.20]
+        ]);
+
+        // 2. Right Outer Alex Unit: ONLY INNER supporting legs underneath the desktop
+        createAlexUnit(1.72, -0.45, 0, [
+          [-0.13, -0.20], [-0.13, 0.20]
+        ]);
+
+        // 3. Left Outer Alex Unit: legs at [0.12, 0.21] and [0.12, -0.21]
+        createAlexUnit(-0.50, 1.88, Math.PI / 2, [
+          [0.12, 0.21], [0.12, -0.21]
+        ]);
+
+        // =====================================================================
+        //  3. SHELVING: 2-TIER UTILITY RACK, WIRE BASKETS, ACRYLIC SHELVES & TV
+        // =====================================================================
+        // Compact 2-tier matte dark charcoal rectangular utility rack flat against left wall
+        var rack = grp(-0.64, 0, 0.12, 0);
+        box(0.24, 0.018, 0.42, rackMat, 0, 0.09, 0, rack);
+        box(0.24, 0.018, 0.42, rackMat, 0, 0.28, 0, rack);
+        [[-0.105, -0.195], [0.105, -0.195], [-0.105, 0.195], [0.105, 0.195]].forEach(function (rp) {
+          cyl(0.008, 0.008, 0.34, rackMat, rp[0], 0.17, rp[1], rack, 12);
+        });
+
+        // Two empty white wire cable baskets under the desk (inside deskGroup)
+        function wireBasket(cx, cz, len, ry) {
+          var g = grp(cx, under - 0.11, cz, ry, deskGroup);
+          [[0, -0.07], [0, 0.07], [0, 0], [0.09, 0.07], [0.05, 0.07]].forEach(function (bar) {
+            box(len, 0.005, 0.005, wireMat, 0, bar[0], bar[1], g);
+          });
+          for (var wx = -len / 2; wx <= len / 2 + 0.001; wx += 0.06) {
+            box(0.005, 0.005, 0.14, wireMat, wx, 0, 0, g);
+            box(0.005, 0.09, 0.005, wireMat, wx, 0.045, 0.07, g);
+            box(0.005, 0.11, 0.005, wireMat, wx, 0.055, -0.07, g);
+          }
+          return g;
+        }
+        wireBasket(0.45, -0.62, 1.1, 0);
+        wireBasket(-0.6, 0.95, 1.1, -Math.PI / 2);
+
+        // Four clear floating acrylic wall shelves flanking the TV area on the back wall
+        var acrylicMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.12 });
+        function floatingShelf(x, y, w) {
+          box(w, 0.012, 0.14, acrylicMat, x, y, -0.72);
+          box(0.12, 0.08, 0.01, whiteColor, x, y - 0.045, -0.79);
+        }
+        floatingShelf(-0.40, 1.90, 0.26);
+        floatingShelf(-0.40, 1.40, 0.26);
+        floatingShelf(1.72, 1.88, 0.30);
+        floatingShelf(1.75, 1.42, 0.30);
+
+        // Wall-mounted overhead Samsung TV centered above the right main wing
+        var tvGroup = grp(0.62, 1.74, -0.76, 0);
+        // Low-profile dark wall mount bracket behind TV against back wall (z = -0.79)
+        box(0.62, 0.34, 0.03, mat(0x181a20, { roughness: 0.55, metalness: 0.65 }), 0, 0, -0.025, tvGroup);
+        // Matte black TV chassis (1.48m x 0.86m x 0.05m) with thin bezel
+        box(1.48, 0.86, 0.05, mat(0x0c0c0f, { roughness: 0.35, metalness: 0.35 }), 0, 0, 0, tvGroup);
+        // Subtle glossy off-screen panel
+        box(1.44, 0.82, 0.008, mat(0x08080c, { roughness: 0.08, metalness: 0.55 }), 0, 0, 0.024, tvGroup);
+        // Subtle Samsung bottom bezel badge accent
+        box(0.09, 0.012, 0.004, mat(0x94a3b8, { roughness: 0.3, metalness: 0.8 }), 0, -0.418, 0.027, tvGroup);
+
+        // =====================================================================
+        //  4. DETAILED SECRETLAB TITAN EVO GAMING CHAIR
+        // =====================================================================
+        var chair = new THREE.Group();
+        chair.name = 'chairGroup';
+        chair.position.set(0.55, 0, 0.70);
+        chair.rotation.y = 0.35;
+        scene.add(chair);
+
+        var leatherMat = mat(0x1b1d22, { roughness: 0.42, metalness: 0.10 });
+        var bolsterMat = mat(0x15171c, { roughness: 0.38, metalness: 0.12 });
+        var aluBaseMat = mat(0x202328, { roughness: 0.32, metalness: 0.78 });
+        var puArmMat   = mat(0x282b32, { roughness: 0.55, metalness: 0.08 });
+        var stitchMat  = mat(0xd1d5db, { roughness: 0.60, metalness: 0.05 });
+
+        // 5-star matte black aluminum wheelbase + dual-wheel casters
+        cyl(0.048, 0.055, 0.055, aluBaseMat, 0, 0.095, 0, chair, 20);
+        for (var i = 0; i < 5; i++) {
+          var a = (i / 5) * Math.PI * 2;
+          var leg = box(0.32, 0.026, 0.036, aluBaseMat, Math.cos(a) * 0.17, 0.082, Math.sin(a) * 0.17, chair);
+          leg.rotation.y = -a;
+          leg.rotation.z = -0.06;
+
+          var casterX = Math.cos(a) * 0.32;
+          var casterZ = Math.sin(a) * 0.32;
+          cyl(0.01, 0.01, 0.032, aluBaseMat, casterX, 0.058, casterZ, chair, 10);
+
+          var wheelGroup = grp(casterX, 0.032, casterZ, -a + Math.PI / 2, chair);
+          cyl(0.032, 0.032, 0.014, 0x111216, -0.013, 0, 0, wheelGroup, 16).rotation.z = Math.PI / 2;
+          cyl(0.032, 0.032, 0.014, 0x111216,  0.013, 0, 0, wheelGroup, 16).rotation.z = Math.PI / 2;
+          cyl(0.009, 0.009, 0.044, aluBaseMat, 0, 0, 0, wheelGroup, 10).rotation.z = Math.PI / 2;
+        }
+
+        // Hydraulic cylinder & multi-tilt mechanism
+        cyl(0.026, 0.028, 0.16, aluBaseMat, 0, 0.19, 0, chair, 18);
+        cyl(0.019, 0.019, 0.14, 0x111216, 0, 0.31, 0, chair, 18);
+        box(0.22, 0.065, 0.24, aluBaseMat, 0, 0.395, 0.01, chair);
+        box(0.11, 0.01, 0.022, 0x111216, -0.15, 0.39, 0.03, chair).rotation.z = 0.08;
+        box(0.11, 0.01, 0.022, 0x111216,  0.15, 0.39, 0.03, chair).rotation.z = -0.08;
+        cyl(0.022, 0.022, 0.045, aluBaseMat, 0, 0.365, -0.08, chair, 14);
+
+        // Winged seat base with waterfall edge & silver stitching
+        var seatGroup = grp(0, 0.455, 0, 0, chair);
+        box(0.40, 0.085, 0.49, leatherMat, 0, 0, 0, seatGroup);
+        cyl(0.0425, 0.0425, 0.40, leatherMat, 0, 0, -0.245, seatGroup, 18).rotation.z = Math.PI / 2;
+        [-0.225, 0.225].forEach(function (sx) {
+          var sBolster = box(0.085, 0.115, 0.49, bolsterMat, sx, 0.022, 0.01, seatGroup);
+          sBolster.rotation.z = sx < 0 ? 0.28 : -0.28;
+          var stitch = box(0.008, 0.008, 0.47, stitchMat, sx * 0.84, 0.068, 0.01, seatGroup);
+          stitch.rotation.z = sx < 0 ? 0.28 : -0.28;
+        });
+
+        // 4D T-shaped armrests with PU caps
+        [-0.295, 0.295].forEach(function (ax) {
+          box(0.11, 0.02, 0.06, aluBaseMat, ax * 0.82, 0.41, 0.02, chair);
+          box(0.036, 0.24, 0.046, aluBaseMat, ax, 0.54, 0.02, chair);
+          box(0.012, 0.04, 0.018, 0x3f434c, ax + (ax < 0 ? -0.02 : 0.02), 0.62, 0.02, chair);
+          box(0.095, 0.032, 0.27, puArmMat, ax, 0.675, 0.0, chair);
+        });
+
+        // Tall tapered backrest with angled shoulder wings, bolsters & magnetic head pillow
+        var backPivot = grp(0, 0.47, 0.22, 0, chair);
+        backPivot.rotation.x = -0.14;
+        [-0.23, 0.23].forEach(function (hx) {
+          box(0.045, 0.12, 0.09, aluBaseMat, hx, 0.04, 0.0, backPivot);
+        });
+        box(0.36, 0.82, 0.085, leatherMat, 0, 0.42, 0.02, backPivot);
+        [-0.20, 0.20].forEach(function (bx) {
+          var tBolster = box(0.095, 0.58, 0.10, bolsterMat, bx, 0.30, 0.0, backPivot);
+          tBolster.rotation.y = bx < 0 ? -0.35 : 0.35;
+          var bStitch = box(0.008, 0.56, 0.008, stitchMat, bx * 0.78, 0.30, -0.042, backPivot);
+          bStitch.rotation.y = bx < 0 ? -0.35 : 0.35;
+        });
+        [-0.215, 0.215].forEach(function (wx) {
+          var wing = box(0.11, 0.26, 0.095, bolsterMat, wx, 0.62, -0.005, backPivot);
+          wing.rotation.y = wx < 0 ? -0.45 : 0.45;
+          wing.rotation.z = wx < 0 ? -0.14 : 0.14;
+        });
+        box(0.28, 0.18, 0.082, leatherMat, 0, 0.88, 0.02, backPivot);
+        box(0.24, 0.008, 0.008, stitchMat, 0, 0.96, -0.022, backPivot);
+        box(0.055, 0.055, 0.006, 0x3b3f4a, 0, 0.71, -0.026, backPivot);
+        [-0.085, 0.085].forEach(function (cx) {
+          box(0.055, 0.08, 0.092, 0x0e1014, cx, 0.79, 0.02, backPivot);
+        });
+
+        // Magnetic memory foam head pillow
+        var pillow = grp(0, 0.84, -0.045, 0, backPivot);
+        box(0.24, 0.13, 0.072, bolsterMat, 0, 0, 0, pillow);
+        cyl(0.036, 0.036, 0.13, bolsterMat, -0.12, 0, 0, pillow, 14);
+        cyl(0.036, 0.036, 0.13, bolsterMat,  0.12, 0, 0, pillow, 14);
+        box(0.22, 0.006, 0.006, stitchMat, 0, 0.035, -0.037, pillow);
+
+        // =====================================================================
+        //  5. UI CONTROLS: DESK/CHAIR TOGGLES, CAMERA PRESETS & RESIZE
+        // =====================================================================
+        var deskToggleBtn = document.getElementById('desk-toggle');
+        var deskLabel = document.getElementById('desk-label');
+        var deskDot = document.getElementById('desk-dot');
+
+        if (deskToggleBtn && deskGroup) {
+          deskToggleBtn.addEventListener('click', function () {
+            deskGroup.visible = !deskGroup.visible;
+            if (deskLabel) deskLabel.textContent = deskGroup.visible ? 'Hide Desk' : 'Show Desk';
+            if (deskDot) {
+              deskDot.classList.toggle('bg-emerald-400', deskGroup.visible);
+              deskDot.classList.toggle('bg-slate-400', !deskGroup.visible);
+            }
+          });
+        }
+
+        var chairToggleBtn = document.getElementById('chair-toggle');
+        var chairLabel = document.getElementById('chair-label');
+        var chairDot = document.getElementById('chair-dot');
+
+        if (chairToggleBtn && chair) {
+          chairToggleBtn.addEventListener('click', function () {
+            chair.visible = !chair.visible;
+            if (chairLabel) chairLabel.textContent = chair.visible ? 'Hide Chair' : 'Show Chair';
+            if (chairDot) {
+              chairDot.classList.toggle('bg-emerald-400', chair.visible);
+              chairDot.classList.toggle('bg-slate-400', !chair.visible);
+            }
+          });
+        }
+
+        var presetButtons = document.querySelectorAll('[data-preset]');
+        presetButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var p = PRESETS[btn.getAttribute('data-preset')];
+            if (!p) return;
+            camGoalPos = p.pos.clone();
+            camGoalTarget = p.target.clone();
+            presetButtons.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+
+        window.addEventListener('resize', function () {
+          var w = container.clientWidth || window.innerWidth;
+          var h = container.clientHeight || window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (camGoalPos && camGoalTarget) {
+            camera.position.lerp(camGoalPos, 0.08);
+            controls.target.lerp(camGoalTarget, 0.08);
+            if (camera.position.distanceTo(camGoalPos) < 0.015 && controls.target.distanceTo(camGoalTarget) < 0.015) {
+              camGoalPos = null;
+              camGoalTarget = null;
+            }
+          }
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (err) {
+        console.error('Failed to initialize 3D scene:', err);
+        showError('An error occurred while building the 3D scene: ' + (err && err.message ? err.message : String(err)));
+      }
+    };
+  </script>
+</body>
+</html>
