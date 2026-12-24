@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.19 (2026-12-24)
+- Removed the brick exterior behind the window; the window now shows a plain soft daylight sky gradient
+
 ## v1.18 (2026-12-24)
 - Surge protector moved out of the wire basket to the floor under the bottom tier of the server shelf, along the wall, with outlets and a power light
 - Power cables re-routed: brick -> surge, surge -> wall outlet

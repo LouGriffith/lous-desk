@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.18 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.19 · Stations + server space · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -262,23 +262,14 @@
         box(0.07, 2.1, 0.03, whiteColor, 2.86, 1.05, -0.775);
         box(0.99, 0.07, 0.03, whiteColor, 2.4, 2.1, -0.775);
 
-        // Brick exterior backdrop through window
+        // v1.19: plain daylight sky through the window (brick exterior removed)
         var outTex = tex(512, 480, function (g, w, h) {
-          var sk = g.createLinearGradient(0, 0, 0, h * 0.52);
-          sk.addColorStop(0, '#fffaf0');
-          sk.addColorStop(1, '#f3ead8');
+          var sk = g.createLinearGradient(0, 0, 0, h);
+          sk.addColorStop(0, '#dfeaf5');
+          sk.addColorStop(0.6, '#f3f6f8');
+          sk.addColorStop(1, '#fbf8f1');
           g.fillStyle = sk;
           g.fillRect(0, 0, w, h);
-          g.fillStyle = '#b5644a';
-          g.fillRect(0, h * 0.52, w, h * 0.48);
-          g.strokeStyle = '#d9c9b8';
-          g.lineWidth = 2;
-          for (var y = h * 0.52; y < h; y += 10) {
-            g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
-            for (var x = (Math.round(y / 10) % 2) * 15; x < w; x += 30) {
-              g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 10); g.stroke();
-            }
-          }
         });
         var outside = new THREE.Mesh(new THREE.PlaneGeometry(winW, winH), new THREE.MeshBasicMaterial({ map: outTex }));
         outside.rotation.y = Math.PI / 2;
@@ -766,7 +757,7 @@
         // From photos: a 2-tier perforated metal shelf tucked between the window wall and the
         // corner Alex. Top tier: TP-Link Deco (left) + Synology DS218+ (right, against the Alex).
         // Lower tier: TP-Link gigabit switch with Home Assistant Green on it, plus a white power
-        // brick. A Mac mini sits on top of the middle Alex, under the desk corner. Power and network cables run up into the window-wing wire basket (surge strip).
+        // brick. A Mac mini sits on top of the middle Alex, under the desk corner.
         var serverGroup = new THREE.Group();
         scene.add(serverGroup);
 
