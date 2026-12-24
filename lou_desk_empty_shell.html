@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.16 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.17 · Stations + server space · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -381,6 +381,13 @@
         createAlexUnit(-0.22, -0.22, Math.PI / 4, [
           [-0.12, -0.20], [0.12, -0.20], [-0.12, 0.20], [0.12, 0.20]
         ]);
+
+        // Two black hinged hooks on the side of the middle Alex, facing the server shelf
+        [0.50, 0.38].forEach(function (hy, i) {
+          var hk = grp(-0.227 - i * 0.02, hy, 0.053 - i * 0.02, Math.PI / 4);
+          box(0.04, 0.055, 0.01, 0x161618, 0, 0, 0, hk).rotation.y = Math.PI / 2;
+          box(0.04, 0.01, 0.035, 0x161618, -0.018, -0.024, 0, hk).rotation.y = Math.PI / 2;
+        });
 
         // 2. Right Outer Alex Unit: ONLY INNER supporting legs underneath the desktop
         createAlexUnit(1.72, -0.45, 0, [
@@ -804,12 +811,14 @@
         var LOW = 0.08;   // lower-tier surface
 
         // TP-Link Deco mesh unit: white cylinder with a dark grey top and a green status LED
-        cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), -0.64, TOP + 0.095, 0.03, serverGroup, 32);
-        cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), -0.64, TOP + 0.191, 0.03, serverGroup, 32);
-        led(0x22ff66, -0.583, TOP + 0.008, 0.03);
+        // v1.17 (top-down photo): Deco sits at the front-left corner of the top tier
+        cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), -0.54, TOP + 0.095, 0.05, serverGroup, 32);
+        cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), -0.54, TOP + 0.191, 0.05, serverGroup, 32);
+        led(0x22ff66, -0.483, TOP + 0.008, 0.05);
 
         // Synology DS218+ (108 W x 165 H x 233 D mm), front facing the chair (+x)
-        var nas = grp(-0.64, TOP, -0.12, 0, serverGroup);
+        // v1.17: long side runs parallel to (and against) the corner Alex, front toward the chair
+        var nas = grp(-0.634, TOP, -0.246, -Math.PI / 4, serverGroup);
         box(0.233, 0.165, 0.108, mat(0x141416, { roughness: 0.35, metalness: 0.2 }), 0, 0.0825, 0, nas);
         box(0.004, 0.15, 0.1, mat(0x050506, { roughness: 0.08, metalness: 0.5 }), 0.1175, 0.0825, 0, nas); // glossy front
         [0.145, 0.125, 0.105, 0.085].forEach(function (ly) {    // STATUS / LAN / DISK 1 / DISK 2
@@ -853,8 +862,8 @@
         }
         cable(0x3b82f6, [[-0.70, LOW + 0.015, 0.05], [-0.68, 0.03, 0.18], [-0.62, 0.01, 0.30], [-0.55, 0.30, 0.35], [-0.6, under - 0.1, 0.40]]);
         cable(0xffffff, [[-0.72, LOW + 0.015, -0.12], [-0.70, 0.02, 0.0], [-0.74, 0.30, 0.20], [-0.66, under - 0.1, 0.36]]);
-        cable(0xffffff, [[-0.64, TOP + 0.19, 0.03], [-0.66, 0.50, 0.10], [-0.62, under - 0.1, 0.30]]);
-        cable(0x111111, [[-0.75, TOP + 0.08, -0.12], [-0.76, 0.45, -0.05], [-0.65, under - 0.1, 0.32]]);
+        cable(0xffffff, [[-0.54, TOP + 0.19, 0.05], [-0.62, 0.50, 0.12], [-0.62, under - 0.1, 0.30]]);
+        cable(0x111111, [[-0.72, TOP + 0.08, -0.33], [-0.77, 0.45, -0.10], [-0.65, under - 0.1, 0.32]]);
         cable(0x111111, [[-0.60, LOW + 0.015, -0.18], [-0.55, 0.01, -0.05], [-0.52, 0.02, 0.25], [-0.45, 0.01, 0.6]]);
 
         stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.62, 0.55, -0.05);

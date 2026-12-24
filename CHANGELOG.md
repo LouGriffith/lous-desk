@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.17 (2026-12-24)
+- From the top-down shelf photo: Synology DS218+ rotated 45° so its long side runs flush along the corner Alex, front toward the chair
+- TP-Link Deco moved to the front-left corner of the top tier; Deco and NAS cables re-routed
+- Added the two black hinged hooks on the side of the middle Alex above the shelf
+
 ## v1.16 (2026-12-24)
 - From the corner photo: added a silver Mac mini on top of the middle Alex, between its desk legs (part of `serverGroup`)
 - Restored the silver corner monitor pole at `(-0.02, z -0.74)` as a spare arm with an empty VESA cross plate pointing toward the window wing (part of `stationsGroup`)

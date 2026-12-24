@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.16)
+# Lou's Room & Desk (v1.17)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -28,7 +28,8 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
 ## Server Space (v1.15, `serverGroup`)
 Under the window wing, between the window wall and the corner Alex:
 - 2-tier perforated metal shelf with tubular legs, trapezoid footprint (angled edge parallel to the corner Alex); tiers at 0.08m and 0.24m
-- Top tier: TP-Link Deco mesh unit (left) and Synology DS218+ (right, against the Alex) with status LEDs
+- Top tier: TP-Link Deco mesh unit at the front-left corner; Synology DS218+ with its long side against the corner Alex (rotated 45°, front toward the chair), status LEDs
+- Two black hinged hooks on the Alex side facing the shelf
 - Lower tier: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
 - Surge protector strip in the window-wing wire basket; blue/white/black power and network cables run up to it
