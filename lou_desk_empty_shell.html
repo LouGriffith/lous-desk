@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.7 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.8 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Top-Right Toggle Buttons (Single Flex Container, Non-Overlapping) -->
@@ -235,7 +235,9 @@
         add(new THREE.Mesh(new THREE.PlaneGeometry(4.0, 2.7), wallMat), 1.0, 1.35, -0.8);
 
         // Left wall (X = -0.8) with large window cutout
-        var winZ = 0.95, winW = 1.85, winBot = 0.55, winTop = 2.25, winH = winTop - winBot;
+        // v1.8 (from Dec 23 photos): ~1.5m wide, right frame ~0.65m from the back-wall corner,
+        // left frame just past the end of the window desk; top well below the ceiling.
+        var winZ = 0.60, winW = 1.50, winBot = 0.55, winTop = 2.10, winH = winTop - winBot;
         function wallPiece(w, h, cz, cy) {
           var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
           m.rotation.y = Math.PI / 2;
@@ -327,8 +329,8 @@
         // Main right wing (back wall) + left window wing joining cleanly at 45° corner seam
         deskTop([[-0.8, -0.8], [1.62, -0.8], [1.62, -0.05], [-0.05, -0.05]]);
         // Left window wing: front edge runs from the corner (z = -0.05) to WING_END.
-        // v1.7: one-third shorter than the original 1.78 end (front edge 1.83m -> 1.22m).
-        var WING_END = 1.17;
+        // v1.8: one-fifth shorter than the original 1.78 end (front edge 1.83m -> 1.46m).
+        var WING_END = 1.41;
         deskTop([[-0.8, -0.8], [-0.05, -0.05], [-0.05, WING_END], [-0.8, WING_END]]);
         var seam = box(1.06, 0.002, 0.004, 0x0d0806, -0.425, top + 0.004, -0.425, deskGroup);
         seam.rotation.y = -Math.PI / 4;

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.8 (2026-12-23)
+- Window wing now one-fifth shorter than the original instead of one-third: `WING_END` 1.17 -> 1.41 (front edge 1.46m); Alex, brace, basket and Station 2 ultrawide follow
+- Window resized from the Dec 23 photos: 1.85m -> 1.50m wide, top 2.25m -> 2.10m; now spans z -0.15 to 1.35 (right frame ~0.65m from the back-wall corner)
+
 ## v1.7 (2026-12-23)
 - Left window wing shortened by one-third: front edge 1.83m -> 1.22m (end moved from z 1.78 to 1.17), driven by a new `WING_END` constant
 - Left Alex, apron brace and window-wing wire basket now follow `WING_END`
