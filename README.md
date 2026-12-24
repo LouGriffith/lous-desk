@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.14)
+# Lou's Room & Desk (v1.15)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -15,7 +15,6 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - Left window wing ends at `WING_END = 1.41` (front edge 1.46m, one-fifth shorter than the original 1.78 end)
   - Left Alex: `(-0.50, 0, 1.51)` (moves with `WING_END`), legs at `[0.12, 0.21]` & `[0.12, -0.21]`
 - **Fixtures & Chair:**
-  - 2-tier matte dark charcoal utility rack at `(-0.64, 0, 0.12)`
   - Two empty white under-desk wire cable baskets
   - Four clear floating acrylic wall shelves flanking the TV
   - Wall-mounted Samsung TV at `(0.62, 1.74, -0.76)`
@@ -26,9 +25,16 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - **Station 2 · Creative** (left window wing): same ultrawide facing into the room (screen off), left edge flush with the end of the window wing (center `(-0.50, 1.00, 0.97)`) and LG 24" flat at `(-0.58, 1.34, 0.02)` near the corner, both on one PUTORSEN heavy-duty vertical-stack dual monitor arm (Amazon B0F1TRLPPF): single 0.50m black pole clamped at `(-0.73, z 0.50)`, lower gas-spring arm to the ultrawide, upper arm to the LG flat
   - Floating station labels
 
+## Server Space (v1.15, `serverGroup`)
+Under the window wing, between the window wall and the corner Alex:
+- 2-tier perforated metal shelf with tubular legs, trapezoid footprint (angled edge parallel to the corner Alex); tiers at 0.08m and 0.24m
+- Top tier: TP-Link Deco mesh unit (left) and Synology DS218+ (right, against the Alex) with status LEDs
+- Lower tier: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
+- Surge protector strip in the window-wing wire basket; blue/white/black power and network cables run up to it
+
 ## Controls
-- **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, and `Hide/Show Stations`.
-- **Camera presets (bottom bar):** `Overview`, `Station 1 · Main` (chair view of the right wing), `Station 2 · Creative` (chair view of the window wing).
+- **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, `Hide/Show Stations`, and `Hide/Show Server` (independent of the desk).
+- **Camera presets (bottom bar):** `Overview`, `Station 1 · Main` (chair view of the right wing), `Station 2 · Creative` (chair view of the window wing), `Server` (crouched view under the window wing).
 
 ## Running Locally
 Open `lou_desk_empty_shell.html` directly in any modern browser (internet required for Three.js and Tailwind CDNs).

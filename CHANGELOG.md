@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.15 (2026-12-24)
+- New SERVER SPACE (section 5b, `serverGroup`) under the window wing, built from the under-desk photos
+- 2-tier perforated metal shelf (trapezoid footprint, tubular legs, canvas hole-pattern texture) replaces the old charcoal utility rack
+- Gear: TP-Link Deco, Synology DS218+ (108 x 165 x 233mm) with LEDs, TP-Link 10-port switch with port LEDs, Home Assistant Green, white power brick, surge strip in the wire basket
+- Tube-geometry power and network cables running from the gear up to the basket
+- New `Hide/Show Server` toggle (independent of the desk) and `Server` camera preset; "Server · Network" tag
+
 ## v1.14 (2026-12-24)
 - Matched Station 1 mounts to the new photos
 - Ultrawide's VIVO STAND-V002 pole moved from the corner to the back edge just right of the screen's center, with a round base and one short arm (the folded second arm was removed)
