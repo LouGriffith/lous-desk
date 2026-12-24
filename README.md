@@ -1,4 +1,4 @@
-# Lou's Empty Room & Desk Shell
+# Lou's Room & Desk (v1.3)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -20,8 +20,13 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - Wall-mounted Samsung TV at `(0.62, 1.74, -0.76)`
   - Secretlab TITAN Evo gaming chair at `(0.55, 0, 0.70)`
 
+- **Two Stations (v1.3, `stationsGroup`):**
+  - **Station 1 · Main** (right main wing): curved ultrawide at `(0.60, 1.08, -0.42)` on a clamp arm; keyboard, mouse + fractal pad, desk mat
+  - **Station 2 · Creative** (left window wing): same curved ultrawide at `(-0.36, 1.17, 0.32)`, plus an LG 24" flat monitor on a dual arm at `(-0.47, 1.30, -0.20)` angled 45°; keyboard, mouse + pad, desk mat, drawing tablet
+  - Floating station labels
+
 ## Controls
-- **Top-right toggles:** `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible) and `Hide/Show Chair`.
+- **Top-right toggles:** `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, and `Hide/Show Stations`.
 - **Camera presets:** `Overview`, `Left Window Wing`, `Right Main Wing`, `Corner View`.
 
 ## Running Locally

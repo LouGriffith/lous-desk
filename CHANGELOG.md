@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3 (2026-12-23)
+- Added `stationsGroup` (section 5) with two work stations:
+  - Station 1 · Main: curved ultrawide on a clamp arm, keyboard, mouse + pad, desk mat
+  - Station 2 · Creative: same curved ultrawide, LG 24" flat monitor on a dual arm (from new photos), keyboard, mouse + pad, desk mat, drawing tablet
+- Floating labels for each station
+- New `Hide/Show Stations` toggle; hiding the desk now hides the stations too
+- Title pill shows "Lou's Room & Desk · v1.3"; UI section renumbered to 6
+
 ## v1.2 (2026-12-23)
 - Removed the v1.1 desk gear and monitors (`gearGroup`) and the `Hide/Show Gear` toggle for now; the scene is back to the v1.0 empty shell
 - Title pill and README restored to the empty-shell baseline; README now points to this changelog
