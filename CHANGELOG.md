@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6 (2026-12-23)
+- Station 2 curved ultrawide moved all the way left: its left edge now lines up with the end of the window wing
+- It gets its own black pole behind it; the LG 24" flat keeps its pole near the corner
+- Station 2 label recentered between the two monitors
+
 ## v1.5 (2026-12-23)
 - Re-placed both stations' monitors from the Dec 23 room photos
 - Ultrawide resized to a 34" 21:9 panel (0.86m x 0.37m, 1900R) on both stations
