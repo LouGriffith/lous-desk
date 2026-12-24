@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.12)
+# Lou's Room & Desk (v1.13)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -22,7 +22,7 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - Secretlab TITAN Evo gaming chair at `(0.55, 0, 0.70)`
 
 - **Two Stations (v1.9, `stationsGroup`, monitors only, placed from Dec 23 photos):**
-  - **Station 1 · Main** (right main wing): 34" curved ultrawide (0.86m x 0.37m, 1900R) at `(0.47, 1.03, -0.48)` on a VIVO STAND-V002 dual monitor desk mount (Amazon B009S750LA): 0.40m black pole clamped at `(-0.02, z -0.74)`, arm 1 to the ultrawide, arm 2 folded along the back wall; light bar + webcam; portrait display on a black arm at `(1.10, 1.10, -0.36)`
+  - **Station 1 · Main** (right main wing): 34" curved ultrawide (0.86m x 0.37m, 1900R) at `(0.47, 1.03, -0.48)` on a VIVO STAND-V002 dual monitor desk mount (Amazon B009S750LA): 0.40m black pole clamped at `(-0.02, z -0.74)`, arm 1 to the ultrawide, arm 2 folded along the back wall; light bar + webcam; iPad tower at `(1.10, 1.07, -0.36)`: VIVO STAND-V002C monitor + laptop desk mount combo (Amazon B00FOTABWY), 0.40m black pole at `(1.30, z -0.72)`, vented laptop tray tilted toward the chair holding two iPad Pro 12.9" stacked in landscape
   - **Station 2 · Creative** (left window wing): same ultrawide facing into the room (screen off), left edge flush with the end of the window wing (center `(-0.50, 1.00, 0.97)`) and LG 24" flat at `(-0.58, 1.34, 0.02)` near the corner, both on one PUTORSEN heavy-duty vertical-stack dual monitor arm (Amazon B0F1TRLPPF): single 0.50m black pole clamped at `(-0.73, z 0.50)`, lower gas-spring arm to the ultrawide, upper arm to the LG flat
   - Floating station labels
 

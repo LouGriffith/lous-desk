@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.13 (2026-12-23)
+- Station 1's "portrait display" placeholder replaced with what it really is: two iPad Pro 12.9" on a VIVO STAND-V002C monitor + laptop desk mount combo (Amazon B00FOTABWY)
+- New 0.40m black pole with clamp plate, jaw, end cap and collar at `(1.30, z -0.72)`; two-segment tray arm with elbow
+- Vented laptop tray (canvas hole-pattern texture) with front lip and tilt head, angled toward the chair
+- Two space-gray iPad Pro 12.9" (280.6 x 214.9 x 6.4mm) stacked in landscape with lit home-screen textures
+
 ## v1.12 (2026-12-23)
 - Desk / Chair / Stations toggles moved from the top-right to bottom-center, stacked directly above the camera bar
 - Camera bar is now `Overview`, `Station 1 · Main`, `Station 2 · Creative`; new `station1` / `station2` presets frame each station from the chair
