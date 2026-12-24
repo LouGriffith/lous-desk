@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.15 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.16 · Stations + server space · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -692,6 +692,19 @@
           box(0.215, 0.281, 0.0064, mat(0xb9bcc2, { metalness: 0.8, roughness: 0.35 }), ix, -0.02, 0.004, tray); // silver body
           box(0.200, 0.266, 0.002, ipadScreen, ix, -0.02, 0.0082, tray);                                       // display
         });
+
+        // Spare silver monitor arm at the inner corner (main wing back edge), no screen on it
+        var silver = mat(0xc9ccd2, { metalness: 0.85, roughness: 0.25 });
+        cyl(0.02, 0.02, 0.5, silver, -0.02, top + 0.25, -0.74, stationsGroup);
+        cyl(0.05, 0.055, 0.015, gearBlack, -0.02, top + 0.0075, -0.74, stationsGroup, 24);
+        cyl(0.03, 0.03, 0.04, gearBlack, -0.02, top + 0.36, -0.74, stationsGroup, 16);            // arm collar
+        var spareElbow = new THREE.Vector3(-0.12, top + 0.38, -0.66);
+        var spareHead = new THREE.Vector3(-0.24, top + 0.40, -0.62);
+        armSeg(new THREE.Vector3(-0.02, top + 0.36, -0.74), spareElbow, 0.035, gearBlack);
+        armSeg(spareElbow, spareHead, 0.035, gearBlack);
+        var vesa = grp(spareHead.x, spareHead.y, spareHead.z, Math.PI / 4, stationsGroup);           // empty VESA cross plate
+        box(0.13, 0.018, 0.01, gearBlack, 0, 0, 0, vesa).rotation.z = Math.PI / 4;
+        box(0.13, 0.018, 0.01, gearBlack, 0, 0, 0, vesa).rotation.z = -Math.PI / 4;
         stationTag('Station 1 · Main', 'rgba(59,91,214,.9)', S1_X, 1.42, S1_Z + 0.1);
 
         // ---- Station 2 · Creative (left window wing) ----
@@ -746,7 +759,7 @@
         // From photos: a 2-tier perforated metal shelf tucked between the window wall and the
         // corner Alex. Top tier: TP-Link Deco (left) + Synology DS218+ (right, against the Alex).
         // Lower tier: TP-Link gigabit switch with Home Assistant Green on it, plus a white power
-        // brick. Power and network cables run up into the window-wing wire basket (surge strip).
+        // brick. A Mac mini sits on top of the middle Alex, under the desk corner. Power and network cables run up into the window-wing wire basket (surge strip).
         var serverGroup = new THREE.Group();
         scene.add(serverGroup);
 
@@ -819,6 +832,14 @@
         led(0xffffff, -0.603, LOW + 0.05, -0.06);
         // White power brick / PoE injector on the lower tier
         box(0.09, 0.035, 0.06, mat(0xf4f4f2), -0.66, LOW + 0.0175, 0.08, serverGroup);
+
+        // Mac mini (197 x 197 x 36mm, silver) on top of the middle Alex, between its desk legs
+        var macMini = grp(-0.22, DRAWER_H, -0.22, Math.PI / 4, serverGroup);
+        box(0.197, 0.034, 0.197, mat(0xc8cacd, { metalness: 0.85, roughness: 0.3 }), 0, 0.019, 0.07, macMini);
+        cyl(0.085, 0.085, 0.002, 0x1a1a1c, 0, 0.001, 0.07, macMini, 32);                                  // black base ring
+        led(0xffffff, 0, 0, 0);                                                                       // placeholder, moved below
+        var macLed = serverGroup.children[serverGroup.children.length - 1];
+        macMini.add(macLed); macLed.position.set(0.07, 0.02, 0.1695);
 
         // Surge protector strip in the window-wing wire basket
         box(0.06, 0.04, 0.34, mat(0xf4f4f2), -0.6, under - 0.09, 0.45, serverGroup);

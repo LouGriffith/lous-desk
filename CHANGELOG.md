@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.16 (2026-12-24)
+- From the corner photo: added a silver Mac mini on top of the middle Alex, between its desk legs (part of `serverGroup`)
+- Restored the silver corner monitor pole at `(-0.02, z -0.74)` as a spare arm with an empty VESA cross plate pointing toward the window wing (part of `stationsGroup`)
+
 ## v1.15 (2026-12-24)
 - New SERVER SPACE (section 5b, `serverGroup`) under the window wing, built from the under-desk photos
 - 2-tier perforated metal shelf (trapezoid footprint, tubular legs, canvas hole-pattern texture) replaces the old charcoal utility rack
