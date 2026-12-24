@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.17)
+# Lou's Room & Desk (v1.18)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -32,7 +32,7 @@ Under the window wing, between the window wall and the corner Alex:
 - Two black hinged hooks on the Alex side facing the shelf
 - Lower tier: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
-- Surge protector strip in the window-wing wire basket; blue/white/black power and network cables run up to it
+- Surge protector on the floor under the bottom tier, along the wall; power brick feeds it, its cord runs to the wall; network cables run up into the window-wing basket
 
 ## Controls
 - **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, `Hide/Show Stations`, and `Hide/Show Server` (independent of the desk).

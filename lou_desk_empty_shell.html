@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.17 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.18 · Stations + server space · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -850,8 +850,13 @@
         var macLed = serverGroup.children[serverGroup.children.length - 1];
         macMini.add(macLed); macLed.position.set(0.07, 0.02, 0.1695);
 
-        // Surge protector strip in the window-wing wire basket
-        box(0.06, 0.04, 0.34, mat(0xf4f4f2), -0.6, under - 0.09, 0.45, serverGroup);
+        // v1.18: surge protector sits on the floor under the bottom tier, along the wall
+        var surge = grp(-0.66, 0, -0.08, 0, serverGroup);
+        box(0.06, 0.038, 0.36, mat(0xf4f4f2, { roughness: 0.6 }), 0, 0.019, 0, surge);
+        for (var oi = 0; oi < 6; oi++) {
+          box(0.024, 0.003, 0.03, 0x2a2b2f, 0, 0.039, -0.14 + oi * 0.055, surge);                  // outlets
+        }
+        led(0xff5533, -0.66 + 0.031, 0.025, -0.08 + 0.165);                                          // power switch light
 
         // Cables: gear -> up into the basket
         function cable(color, pts) {
@@ -861,7 +866,8 @@
           serverGroup.add(m);
         }
         cable(0x3b82f6, [[-0.70, LOW + 0.015, 0.05], [-0.68, 0.03, 0.18], [-0.62, 0.01, 0.30], [-0.55, 0.30, 0.35], [-0.6, under - 0.1, 0.40]]);
-        cable(0xffffff, [[-0.72, LOW + 0.015, -0.12], [-0.70, 0.02, 0.0], [-0.74, 0.30, 0.20], [-0.66, under - 0.1, 0.36]]);
+        cable(0xffffff, [[-0.70, LOW + 0.015, 0.08], [-0.72, 0.05, 0.12], [-0.68, 0.04, 0.06]]);                        // brick -> surge
+        cable(0x111111, [[-0.66, 0.02, 0.11], [-0.70, 0.01, 0.30], [-0.78, 0.03, 0.55]]);                           // surge -> wall outlet
         cable(0xffffff, [[-0.54, TOP + 0.19, 0.05], [-0.62, 0.50, 0.12], [-0.62, under - 0.1, 0.30]]);
         cable(0x111111, [[-0.72, TOP + 0.08, -0.33], [-0.77, 0.45, -0.10], [-0.65, under - 0.1, 0.32]]);
         cable(0x111111, [[-0.60, LOW + 0.015, -0.18], [-0.55, 0.01, -0.05], [-0.52, 0.02, 0.25], [-0.45, 0.01, 0.6]]);

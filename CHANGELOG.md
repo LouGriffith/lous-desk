@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.18 (2026-12-24)
+- Surge protector moved out of the wire basket to the floor under the bottom tier of the server shelf, along the wall, with outlets and a power light
+- Power cables re-routed: brick -> surge, surge -> wall outlet
+
 ## v1.17 (2026-12-24)
 - From the top-down shelf photo: Synology DS218+ rotated 45° so its long side runs flush along the corner Alex, front toward the chair
 - TP-Link Deco moved to the front-left corner of the top tier; Deco and NAS cables re-routed
