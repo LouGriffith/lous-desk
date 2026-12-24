@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9 (2026-12-23)
+- Window widened so its left frame overlaps just past the outer edge of the left Alex drawers: now z -0.15 to 1.75 (1.90m wide); right frame and 2.10m top unchanged
+
 ## v1.8 (2026-12-23)
 - Window wing now one-fifth shorter than the original instead of one-third: `WING_END` 1.17 -> 1.41 (front edge 1.46m); Alex, brace, basket and Station 2 ultrawide follow
 - Window resized from the Dec 23 photos: 1.85m -> 1.50m wide, top 2.25m -> 2.10m; now spans z -0.15 to 1.35 (right frame ~0.65m from the back-wall corner)

@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.8 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.9 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Top-Right Toggle Buttons (Single Flex Container, Non-Overlapping) -->
@@ -235,9 +235,9 @@
         add(new THREE.Mesh(new THREE.PlaneGeometry(4.0, 2.7), wallMat), 1.0, 1.35, -0.8);
 
         // Left wall (X = -0.8) with large window cutout
-        // v1.8 (from Dec 23 photos): ~1.5m wide, right frame ~0.65m from the back-wall corner,
-        // left frame just past the end of the window desk; top well below the ceiling.
-        var winZ = 0.60, winW = 1.50, winBot = 0.55, winTop = 2.10, winH = winTop - winBot;
+        // v1.9: right frame ~0.65m from the back-wall corner (z -0.15); left frame overlaps
+        // just past the outer edge of the left Alex drawers (z 1.75); top well below the ceiling.
+        var winZ = 0.80, winW = 1.90, winBot = 0.55, winTop = 2.10, winH = winTop - winBot;
         function wallPiece(w, h, cz, cy) {
           var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
           m.rotation.y = Math.PI / 2;
