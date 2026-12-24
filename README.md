@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.4)
+# Lou's Room & Desk (v1.5)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -20,9 +20,9 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - Wall-mounted Samsung TV at `(0.62, 1.74, -0.76)`
   - Secretlab TITAN Evo gaming chair at `(0.55, 0, 0.70)`
 
-- **Two Stations (v1.4, `stationsGroup`, monitors only):**
-  - **Station 1 · Main** (right main wing): curved ultrawide at `(0.60, 1.08, -0.42)` on a clamp arm
-  - **Station 2 · Creative** (left window wing): same curved ultrawide at `(-0.36, 1.17, 0.32)`, plus an LG 24" flat monitor on a dual arm at `(-0.47, 1.30, -0.20)` angled 45°
+- **Two Stations (v1.5, `stationsGroup`, monitors only, placed from Dec 23 photos):**
+  - **Station 1 · Main** (right main wing): 34" curved ultrawide (0.86m x 0.37m, 1900R) at `(0.47, 1.03, -0.48)` on a silver corner pole, light bar + webcam; portrait display on a black arm at `(1.10, 1.10, -0.36)`
+  - **Station 2 · Creative** (left window wing): same ultrawide at `(-0.50, 1.00, 0.62)` facing into the room (screen off), LG 24" flat at `(-0.58, 1.34, 0.02)` angled toward the chair; both on one black dual-arm pole at `(-0.73, z 0.30)`
   - Floating station labels
 
 ## Controls

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5 (2026-12-23)
+- Re-placed both stations' monitors from the Dec 23 room photos
+- Ultrawide resized to a 34" 21:9 panel (0.86m x 0.37m, 1900R) on both stations
+- Station 1: ultrawide moved left to start near the corner, hung from a silver corner pole; light bar + webcam back on top; portrait display added on its own arm
+- Station 2: ultrawide now faces straight into the room, low over the desk, screen off (as photographed); LG 24" flat raised and moved toward the corner; both share one dual-arm pole
+- Removed the unused editing-timeline screen texture
+
 ## v1.4 (2026-12-23)
 - Stations trimmed to monitors only: removed keyboards, mice, mousepads, desk mats and the drawing tablet (and the unused input-kit helper and textures)
 - Kept both curved ultrawides, the LG 24" flat monitor, their arms, and the station labels
