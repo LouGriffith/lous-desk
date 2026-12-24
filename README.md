@@ -1,4 +1,4 @@
-# Lou's Empty Room & Desk Shell
+# Lou's Room & Desk (v1.1)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -20,9 +20,17 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - Wall-mounted Samsung TV at `(0.62, 1.74, -0.76)`
   - Secretlab TITAN Evo gaming chair at `(0.55, 0, 0.70)`
 
+- **Desk Gear & Monitors (v1.1, `gearGroup`):**
+  - Two identical curved ultrawides (R 1.6m arc, 1.15m x 0.36m): main at `(0.60, 1.08, -0.42)` on a clamp arm with light bar and webcam; left window wing at `(-0.36, 1.17, 0.32)`, screen off
+  - Portrait display (two tablet panels) on an arm at `(1.38, 1.12, -0.42)`
+  - Main-wing desktop: desk mat, keyboard, mouse on fractal mousepad, Stream Deck, smart-display clock, mic, Optimus Prime figure
+  - Soft blue glow on the wall behind the main ultrawide
+
 ## Controls
-- **Top-right toggles:** `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible) and `Hide/Show Chair`.
+- **Top-right toggles:** `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible), `Hide/Show Chair`, and `Hide/Show Gear` (monitors and desktop gear).
 - **Camera presets:** `Overview`, `Left Window Wing`, `Right Main Wing`, `Corner View`.
 
 ## Running Locally
 Open `lou_desk_empty_shell.html` directly in any modern browser (internet required for Three.js and Tailwind CDNs).
+
+See `CHANGELOG.md` for version history.
