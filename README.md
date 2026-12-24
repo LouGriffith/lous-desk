@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.9)
+# Lou's Room & Desk (v1.10)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -23,7 +23,7 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
 
 - **Two Stations (v1.9, `stationsGroup`, monitors only, placed from Dec 23 photos):**
   - **Station 1 · Main** (right main wing): 34" curved ultrawide (0.86m x 0.37m, 1900R) at `(0.47, 1.03, -0.48)` on a silver corner pole, light bar + webcam; portrait display on a black arm at `(1.10, 1.10, -0.36)`
-  - **Station 2 · Creative** (left window wing): same ultrawide facing into the room (screen off), left edge flush with the end of the window wing (center `(-0.50, 1.00, 0.97)`) on its own black pole; LG 24" flat at `(-0.58, 1.34, 0.02)` near the corner on a separate black pole at `(-0.73, z 0.30)`
+  - **Station 2 · Creative** (left window wing): same ultrawide facing into the room (screen off), left edge flush with the end of the window wing (center `(-0.50, 1.00, 0.97)`) and LG 24" flat at `(-0.58, 1.34, 0.02)` near the corner, both on one PUTORSEN heavy-duty vertical-stack dual monitor arm (Amazon B0F1TRLPPF): single 0.50m black pole clamped at `(-0.73, z 0.50)`, lower gas-spring arm to the ultrawide, upper arm to the LG flat
   - Floating station labels
 
 ## Controls

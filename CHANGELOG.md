@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.10 (2026-12-23)
+- Station 2 now uses a single PUTORSEN heavy-duty vertical-stack dual monitor arm (Amazon B0F1TRLPPF) for both monitors
+- Removed the two separate black poles; added one 0.50m (19.69") black pole with C-clamp plate, under-desk jaw and end cap at `(-0.73, z 0.50)`, between the two screens
+- Two articulating gas-spring arms (collar, inner arm, elbow joint, forearm, VESA plate) via new `armSeg()` / `gasArm()` helpers: lower arm -> curved ultrawide, upper arm -> LG 24" flat
+- Monitor positions unchanged
+
 ## v1.9 (2026-12-23)
 - Window widened so its left frame overlaps just past the outer edge of the left Alex drawers: now z -0.15 to 1.75 (1.90m wide); right frame and 2.10m top unchanged
 
