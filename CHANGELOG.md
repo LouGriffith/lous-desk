@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4 (2026-12-23)
+- Stations trimmed to monitors only: removed keyboards, mice, mousepads, desk mats and the drawing tablet (and the unused input-kit helper and textures)
+- Kept both curved ultrawides, the LG 24" flat monitor, their arms, and the station labels
+
 ## v1.3 (2026-12-23)
 - Added `stationsGroup` (section 5) with two work stations:
   - Station 1 · Main: curved ultrawide on a clamp arm, keyboard, mouse + pad, desk mat

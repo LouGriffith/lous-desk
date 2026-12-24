@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.3 · Two stations · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.4 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Top-Right Toggle Buttons (Single Flex Container, Non-Overlapping) -->
@@ -528,7 +528,7 @@
         //  5. TWO STATIONS (v1.3)
         //  Station 1 · Main     — right main wing, under the TV
         //  Station 2 · Creative — left window wing
-        //  Each: one curved ultrawide (same model), keyboard, mouse + pad, desk mat.
+        //  Monitors only for now: one curved ultrawide each (same model); Station 2 adds the LG 24" flat.
         // =====================================================================
         var stationsGroup = new THREE.Group();
         stationsGroup.name = 'stationsGroup';
@@ -614,39 +614,6 @@
           return g;
         }
 
-        // Shared input textures
-        var kbTex = tex(512, 200, function (g, w, h) {
-          g.fillStyle = '#4a4b50'; g.fillRect(0, 0, w, h);
-          g.fillStyle = '#1e1f22';
-          for (var r = 0; r < 5; r++) for (var c = 0; c < 14; c++) rr(g, 10 + c * 35.5, 12 + r * 37, 30, 31, 5);
-        });
-        var padTex = tex(256, 256, function (g, w, h) {
-          var gr = g.createRadialGradient(128, 128, 10, 128, 128, 140);
-          gr.addColorStop(0, '#d9a43a'); gr.addColorStop(0.5, '#6a4fb3'); gr.addColorStop(1, '#3c3a8c');
-          g.fillStyle = gr; g.fillRect(0, 0, w, h);
-          g.strokeStyle = 'rgba(240,200,90,.75)';
-          var s = 7;
-          function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-          for (var i = 0; i < 40; i++) {
-            g.beginPath(); g.moveTo(rnd() * w, rnd() * h);
-            g.bezierCurveTo(rnd() * w, rnd() * h, rnd() * w, rnd() * h, rnd() * w, rnd() * h); g.stroke();
-          }
-        });
-
-        // Input kit in a station's own frame: local -Z points at its monitor.
-        function inputKit(x, z, ry, matW) {
-          var k = grp(x, top, z, ry, stationsGroup);
-          box(matW, 0.003, 0.32, 0x151517, 0, 0.0015, 0, k);                 // desk mat
-          var kbSide = mat(0x4a4b50);
-          box(0.3, 0.015, 0.12, [kbSide, kbSide, new THREE.MeshStandardMaterial({ map: kbTex }), kbSide, kbSide, kbSide], -0.04, 0.008, 0.04, k);
-          var pad = cyl(0.13, 0.13, 0.006, new THREE.MeshStandardMaterial({ map: padTex, roughness: 0.9 }), matW / 2 - 0.15, 0.005, 0.04, k, 40);
-          pad.scale.set(1.2, 1, 1);
-          var mouse = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), mat(0x1b1b1d, { roughness: 0.5 }));
-          mouse.scale.set(0.75, 0.42, 1.25);
-          add(mouse, matW / 2 - 0.13, 0.02, 0.04, k);
-          return k;
-        }
-
         // Floating station label
         function stationTag(text, color, x, y, z) {
           var c = document.createElement('canvas');
@@ -669,7 +636,6 @@
         ultrawide(0.6, S1_Y, -0.42, 0.08, mainTex);
         cyl(0.018, 0.018, 0.5, gearBlack, 0.6, top + 0.25, -0.72, stationsGroup);   // clamp arm pole
         box(0.06, 0.04, 0.3, gearBlack, 0.6, 1.05, -0.6, stationsGroup);            // arm reach
-        inputKit(0.62, -0.22, 0.08, 0.9);
         stationTag('Station 1 · Main', 'rgba(59,91,214,.9)', 0.6, 1.36, -0.3);
 
         // ---- Station 2 · Creative (left window wing) ----
@@ -685,8 +651,6 @@
         box(0.1, 0.1, 0.04, 0x1c1c20, 0, 0, -0.035, lgFlat);
         box(0.035, 0.035, 0.26, gearBlack, -0.56, 1.3, -0.29, stationsGroup).rotation.y = Math.PI / 4; // arm to pole
         cyl(0.018, 0.018, 0.32, gearBlack, -0.6, top + 0.66, -0.3, stationsGroup);   // pole extension
-        var kit2 = inputKit(-0.3, 0.45, S2_RY, 0.75);
-        box(0.18, 0.012, 0.24, 0x1c1c1f, -0.26, 0.006, 0.0, kit2);                   // drawing tablet
         stationTag('Station 2 · Creative', 'rgba(217,119,87,.9)', -0.3, 1.45, 0.45);
 
         // =====================================================================
