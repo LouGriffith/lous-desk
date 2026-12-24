@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.6 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.7 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Top-Right Toggle Buttons (Single Flex Container, Non-Overlapping) -->
@@ -326,13 +326,16 @@
         }
         // Main right wing (back wall) + left window wing joining cleanly at 45° corner seam
         deskTop([[-0.8, -0.8], [1.62, -0.8], [1.62, -0.05], [-0.05, -0.05]]);
-        deskTop([[-0.8, -0.8], [-0.05, -0.05], [-0.05, 1.78], [-0.8, 1.78]]);
+        // Left window wing: front edge runs from the corner (z = -0.05) to WING_END.
+        // v1.7: one-third shorter than the original 1.78 end (front edge 1.83m -> 1.22m).
+        var WING_END = 1.17;
+        deskTop([[-0.8, -0.8], [-0.05, -0.05], [-0.05, WING_END], [-0.8, WING_END]]);
         var seam = box(1.06, 0.002, 0.004, 0x0d0806, -0.425, top + 0.004, -0.425, deskGroup);
         seam.rotation.y = -Math.PI / 4;
         seam.castShadow = false;
 
         // Under-desk apron brace along left wall
-        box(0.04, 0.055, 1.68, woodMat, -0.74, under - 0.0275, 0.9, deskGroup);
+        box(0.04, 0.055, WING_END - 0.10, woodMat, -0.74, under - 0.0275, (0.06 + WING_END - 0.04) / 2, deskGroup);
 
         // Exact BQLZR N11345 Adjustable Furniture Leg (104mm total height)
         // - 60x60x4mm flat black square mounting plate with 4 tiny silver corner screws
@@ -379,7 +382,7 @@
         ]);
 
         // 3. Left Outer Alex Unit: legs at [0.12, 0.21] and [0.12, -0.21]
-        createAlexUnit(-0.50, 1.88, Math.PI / 2, [
+        createAlexUnit(-0.50, WING_END + 0.10, Math.PI / 2, [
           [0.12, 0.21], [0.12, -0.21]
         ]);
 
@@ -408,7 +411,7 @@
           return g;
         }
         wireBasket(0.45, -0.62, 1.1, 0);
-        wireBasket(-0.6, 0.95, 1.1, -Math.PI / 2);
+        wireBasket(-0.6, (0.15 + WING_END - 0.12) / 2, WING_END - 0.27, -Math.PI / 2);
 
         // Four clear floating acrylic wall shelves flanking the TV area on the back wall
         var acrylicMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.12 });
@@ -636,8 +639,8 @@
         // ---- Station 2 · Creative (left window wing) ----
         // From photos: the same curved ultrawide faces straight into the room, low over the desk;
         // the LG 24" flat hangs higher and nearer the corner on the same black dual-arm pole.
-        // Left edge (as seen from the chair) lines up with the end of the window wing at z = 1.78
-        var S2_X = -0.5, S2_Y = 1.0, S2_Z = 1.78 - UW_W / 2 - 0.01;
+        // Left edge (as seen from the chair) lines up with the end of the window wing
+        var S2_X = -0.5, S2_Y = 1.0, S2_Z = WING_END - UW_W / 2 - 0.01;
         ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, null);
         var P2_Z = 0.3;
         cyl(0.02, 0.02, 0.7, gearBlack, -0.73, top + 0.35, P2_Z, stationsGroup);        // dual-arm pole
@@ -652,7 +655,7 @@
         box(0.06, 0.012, 0.004, mat(0x94a3b8, { metalness: 0.8, roughness: 0.3 }), 0, -0.155, 0.017, lgFlat);
         box(0.1, 0.1, 0.04, 0x1c1c20, 0, 0, -0.035, lgFlat);
         box(0.035, 0.035, 0.3, gearBlack, -0.68, 1.34, (P2_Z + 0.02) / 2 + 0.02, stationsGroup); // upper arm -> LG flat
-        stationTag('Station 2 · Creative', 'rgba(217,119,87,.9)', -0.45, 1.62, 0.75);
+        stationTag('Station 2 · Creative', 'rgba(217,119,87,.9)', -0.45, 1.62, (0.02 + S2_Z) / 2);
 
         // =====================================================================
         //  6. UI CONTROLS: DESK/CHAIR/STATIONS TOGGLES, CAMERA PRESETS & RESIZE

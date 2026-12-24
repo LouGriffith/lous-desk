@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7 (2026-12-23)
+- Left window wing shortened by one-third: front edge 1.83m -> 1.22m (end moved from z 1.78 to 1.17), driven by a new `WING_END` constant
+- Left Alex, apron brace and window-wing wire basket now follow `WING_END`
+- Station 2 ultrawide stays flush with the new desk end; label recentered
+
 ## v1.6 (2026-12-23)
 - Station 2 curved ultrawide moved all the way left: its left edge now lines up with the end of the window wing
 - It gets its own black pole behind it; the LG 24" flat keeps its pole near the corner
