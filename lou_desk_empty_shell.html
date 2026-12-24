@@ -64,31 +64,30 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.11 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.12 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
     </div>
 
-    <!-- Top-Right Toggle Buttons (Single Flex Container, Non-Overlapping) -->
-    <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-2">
-      <button id="desk-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-        <span id="desk-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="desk-label">Hide Desk</span>
-      </button>
-      <button id="chair-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-        <span id="chair-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="chair-label">Hide Chair</span>
-      </button>
-      <button id="stations-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-        <span id="stations-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="stations-label">Hide Stations</span>
-      </button>
-    </div>
-
-    <!-- Bottom-Center Camera Presets Pill Bar (4 Presets) -->
-    <div class="glass fixed bottom-4 left-1/2 -translate-x-1/2 z-10 rounded-2xl p-1.5 flex items-center gap-1 max-w-[96vw] overflow-x-auto">
-      <button data-preset="overview" class="preset-btn active px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Overview</button>
-      <button data-preset="left" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Left Window Wing</button>
-      <button data-preset="right" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Right Main Wing</button>
-      <button data-preset="corner" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Corner View</button>
+    <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 max-w-[96vw]">
+      <div class="flex items-center gap-2">
+        <button id="desk-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+          <span id="desk-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="desk-label">Hide Desk</span>
+        </button>
+        <button id="chair-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+          <span id="chair-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="chair-label">Hide Chair</span>
+        </button>
+        <button id="stations-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+          <span id="stations-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="stations-label">Hide Stations</span>
+        </button>
+      </div>
+      <div class="glass rounded-2xl p-1.5 flex items-center gap-1 max-w-[96vw] overflow-x-auto">
+        <button data-preset="overview" class="preset-btn active px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Overview</button>
+        <button data-preset="station1" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Station 1 · Main</button>
+        <button data-preset="station2" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Station 2 · Creative</button>
+      </div>
     </div>
   </div>
 
@@ -133,9 +132,8 @@
 
         var PRESETS = {
           overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
-          left:     { pos: new THREE.Vector3(1.15, 1.38, 1.25), target: new THREE.Vector3(-0.62, 0.85, 0.85) },
-          right:    { pos: new THREE.Vector3(0.65, 1.38, 1.35), target: new THREE.Vector3(0.55, 0.85, -0.55) },
-          corner:   { pos: new THREE.Vector3(0.85, 1.05, 0.95), target: new THREE.Vector3(-0.28, 0.62, -0.28) }
+          station1: { pos: new THREE.Vector3(0.78, 1.32, 0.98), target: new THREE.Vector3(0.62, 1.0, -0.5) },  // chair view of Station 1
+          station2: { pos: new THREE.Vector3(1.6, 1.4, 0.8), target: new THREE.Vector3(-0.55, 1.05, 0.62) }  // chair view of Station 2
         };
 
         var camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 60);

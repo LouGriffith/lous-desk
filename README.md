@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.11)
+# Lou's Room & Desk (v1.12)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -27,8 +27,8 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - Floating station labels
 
 ## Controls
-- **Top-right toggles:** `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, and `Hide/Show Stations`.
-- **Camera presets:** `Overview`, `Left Window Wing`, `Right Main Wing`, `Corner View`.
+- **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, and `Hide/Show Stations`.
+- **Camera presets (bottom bar):** `Overview`, `Station 1 · Main` (chair view of the right wing), `Station 2 · Creative` (chair view of the window wing).
 
 ## Running Locally
 Open `lou_desk_empty_shell.html` directly in any modern browser (internet required for Three.js and Tailwind CDNs).

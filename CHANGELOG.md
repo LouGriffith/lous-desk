@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.12 (2026-12-23)
+- Desk / Chair / Stations toggles moved from the top-right to bottom-center, stacked directly above the camera bar
+- Camera bar is now `Overview`, `Station 1 · Main`, `Station 2 · Creative`; new `station1` / `station2` presets frame each station from the chair
+- Removed the `Left Window Wing`, `Right Main Wing` and `Corner View` presets (fixes the old Right Main Wing view sitting behind the chair)
+
 ## v1.11 (2026-12-23)
 - Station 1 ultrawide now hangs from a VIVO STAND-V002 dual monitor desk mount (Amazon B009S750LA)
 - Replaced the silver corner pole and straight arm with a 0.40m (15.75") black steel pole, clamp plate, under-desk jaw, end cap and shared collar at `(-0.02, z -0.74)`
