@@ -63,8 +63,8 @@
 
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
-      <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.1 · Main-wing gear · Drag to orbit · Scroll to zoom</p>
+      <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Empty Room &amp; Desk Shell</h1>
+      <p class="text-[11px] text-slate-300 mt-0.5">Clean slate · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Top-Right Toggle Buttons (Single Flex Container, Non-Overlapping) -->
@@ -76,10 +76,6 @@
       <button id="chair-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
         <span id="chair-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
         <span id="chair-label">Hide Chair</span>
-      </button>
-      <button id="gear-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-        <span id="gear-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="gear-label">Hide Gear</span>
       </button>
     </div>
 
@@ -525,184 +521,7 @@
         box(0.22, 0.006, 0.006, stitchMat, 0, 0.035, -0.037, pillow);
 
         // =====================================================================
-        //  5. DESK GEAR & MONITORS (v1.1)
-        //  Two identical curved ultrawides, light bar, webcam, portrait display,
-        //  and the main-wing desktop gear. Lives in its own toggleable group.
-        // =====================================================================
-        var gearGroup = new THREE.Group();
-        gearGroup.name = 'gearGroup';
-        scene.add(gearGroup);
-
-        function rr(g, x, y, w, h, r) {
-          g.beginPath();
-          g.moveTo(x + r, y);
-          g.arcTo(x + w, y, x + w, y + h, r);
-          g.arcTo(x + w, y + h, x, y + h, r);
-          g.arcTo(x, y + h, x, y, r);
-          g.arcTo(x, y, x + w, y, r);
-          g.closePath();
-          g.fill();
-        }
-        function screenMesh(w, h, t, p, x, y, z) {
-          var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
-          m.position.set(x, y, z);
-          p.add(m);
-          return m;
-        }
-        // Curved screens are drawn on the inside of a cylinder, so mirror the texture
-        function flipTex(t) {
-          t.wrapS = THREE.RepeatWrapping;
-          t.repeat.x = -1;
-          t.offset.x = 1;
-          return t;
-        }
-
-        var gearBlack = mat(0x1a1a1c, { roughness: 0.5, metalness: 0.3 });
-        var screenOff = new THREE.MeshStandardMaterial({ color: 0x060608, roughness: 0.12, metalness: 0.45, side: THREE.DoubleSide });
-
-        // Main ultrawide desktop: beach wallpaper + browser window + dock
-        var mainTex = flipTex(tex(1600, 500, function (g, w, h) {
-          var sea = g.createLinearGradient(0, 0, 0, h);
-          sea.addColorStop(0, '#9fd8f0'); sea.addColorStop(0.55, '#3fc1d6');
-          sea.addColorStop(0.75, '#e9dcc0'); sea.addColorStop(1, '#f3ead6');
-          g.fillStyle = sea; g.fillRect(0, 0, w, h);
-          g.strokeStyle = '#4a3a2a'; g.lineWidth = 26;
-          g.beginPath(); g.moveTo(80, 470); g.quadraticCurveTo(220, 250, 480, 60); g.stroke();
-          g.fillStyle = '#2f5a2a';
-          for (var i = 0; i < 7; i++) { g.beginPath(); g.ellipse(480, 60, 170, 26, i * 0.45, 0, 7); g.fill(); }
-          g.fillStyle = '#1f1e27'; rr(g, 560, 30, 560, 430, 12);
-          g.fillStyle = '#2b2a36'; rr(g, 700, 44, 405, 405, 8);
-          g.fillStyle = '#55546a';
-          for (var j = 0; j < 18; j++) rr(g, 572, 60 + j * 20, 110 - (j % 3) * 20, 7, 3);
-          g.fillStyle = '#c9c9d6'; rr(g, 760, 120, 290, 170, 6);
-          ['#2f7cf6', '#34c759', '#ff9f0a', '#ff3b30', '#5e5ce6', '#1db954', '#d97757', '#ffffff'].forEach(function (c, k) {
-            g.fillStyle = c; rr(g, 640 + k * 42, 455, 32, 32, 8);
-          });
-        }));
-
-        // Identical curved ultrawides (same model on both wings).
-        // Group origin = centre of the screen face; the screen faces local +Z.
-        var UW_R = 1.6, UW_W = 1.15, UW_H = 0.36, UW_THETA = UW_W / UW_R;
-        function ultrawide(x, y, z, ry, screenTex) {
-          var g = grp(x, y, z, ry, gearGroup);
-          var arc = new THREE.Group();
-          arc.position.z = UW_R;
-          g.add(arc);
-          var sm = screenTex
-            ? new THREE.MeshStandardMaterial({ map: screenTex, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 0.8, side: THREE.DoubleSide, roughness: 0.3 })
-            : screenOff;
-          arc.add(new THREE.Mesh(new THREE.CylinderGeometry(UW_R, UW_R, UW_H, 48, 1, true, Math.PI - UW_THETA / 2, UW_THETA), sm));
-          var shell = new THREE.Mesh(
-            new THREE.CylinderGeometry(UW_R + 0.025, UW_R + 0.025, UW_H + 0.02, 48, 1, true, Math.PI - UW_THETA / 2 - 0.006, UW_THETA + 0.012),
-            mat(0x18181c, { side: THREE.DoubleSide })
-          );
-          shell.castShadow = true;
-          arc.add(shell);
-          box(0.12, 0.1, 0.05, 0x1c1c20, 0, 0, -0.05, g); // VESA block
-          return g;
-        }
-
-        // Main ultrawide on a clamp arm, right main wing, under the TV
-        var MAIN_Y = 1.08;
-        ultrawide(0.6, MAIN_Y, -0.42, 0.08, mainTex);
-        cyl(0.018, 0.018, 0.5, gearBlack, 0.6, top + 0.25, -0.72, gearGroup);
-        box(0.06, 0.04, 0.3, gearBlack, 0.6, 1.05, -0.6, gearGroup);
-        box(0.45, 0.025, 0.04, 0x16161a, 0.45, MAIN_Y + UW_H / 2 + 0.03, -0.45, gearGroup); // monitor light bar
-        box(0.05, 0.05, 0.05, 0x1a1a1e, 0.9, MAIN_Y + UW_H / 2 + 0.05, -0.47, gearGroup);   // webcam
-
-        // Left ultrawide (same model, screen off) on a pole, left window wing
-        ultrawide(-0.36, 1.17, 0.32, Math.PI / 2 - 0.5, null);
-        cyl(0.018, 0.018, 0.5, gearBlack, -0.6, top + 0.25, -0.3, gearGroup);
-        cyl(0.06, 0.07, 0.02, gearBlack, -0.6, top + 0.01, -0.3, gearGroup);
-
-        // Portrait display (two tablet panels) on its own arm, far right of the main wing
-        var port = grp(1.38, 1.12, -0.42, -0.6, gearGroup);
-        box(0.42, 0.6, 0.03, 0x2b2b30, 0, 0, 0, port);
-        [-0.1, 0.1].forEach(function (px) {
-          box(0.19, 0.27, 0.006, mat(0x0a0a0d, { roughness: 0.1, metalness: 0.5 }), px, -0.05, 0.02, port);
-        });
-        cyl(0.018, 0.018, 0.55, gearBlack, 1.48, top + 0.27, -0.72, gearGroup);
-
-        // Desk mat
-        box(0.9, 0.003, 0.35, 0x151517, 0.75, top + 0.0015, -0.25, gearGroup);
-
-        // Keyboard (MX Keys Mini style)
-        var kbTex = tex(512, 200, function (g, w, h) {
-          g.fillStyle = '#4a4b50'; g.fillRect(0, 0, w, h);
-          g.fillStyle = '#1e1f22';
-          for (var r = 0; r < 5; r++) for (var c = 0; c < 14; c++) rr(g, 10 + c * 35.5, 12 + r * 37, 30, 31, 5);
-        });
-        var kbSide = mat(0x4a4b50);
-        box(0.3, 0.015, 0.12, [kbSide, kbSide, new THREE.MeshStandardMaterial({ map: kbTex }), kbSide, kbSide, kbSide], 0.55, top + 0.008, -0.2, gearGroup).rotation.y = 0.08;
-
-        // Mouse on the fractal mousepad
-        var padTex = tex(256, 256, function (g, w, h) {
-          var gr = g.createRadialGradient(128, 128, 10, 128, 128, 140);
-          gr.addColorStop(0, '#d9a43a'); gr.addColorStop(0.5, '#6a4fb3'); gr.addColorStop(1, '#3c3a8c');
-          g.fillStyle = gr; g.fillRect(0, 0, w, h);
-          g.strokeStyle = 'rgba(240,200,90,.75)';
-          var s = 7;
-          function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-          for (var i = 0; i < 40; i++) {
-            g.beginPath(); g.moveTo(rnd() * w, rnd() * h);
-            g.bezierCurveTo(rnd() * w, rnd() * h, rnd() * w, rnd() * h, rnd() * w, rnd() * h); g.stroke();
-          }
-        });
-        var pad = cyl(0.14, 0.14, 0.006, new THREE.MeshStandardMaterial({ map: padTex, roughness: 0.9 }), 0.85, top + 0.005, -0.2, gearGroup, 40);
-        pad.scale.set(1.25, 1, 1);
-        var mouse = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), mat(0x1b1b1d, { roughness: 0.5 }));
-        mouse.scale.set(0.75, 0.42, 1.25);
-        add(mouse, 0.89, top + 0.02, -0.2, gearGroup);
-
-        // Stream Deck
-        var sdTex = tex(256, 160, function (g, w, h) {
-          g.fillStyle = '#111'; g.fillRect(0, 0, w, h);
-          for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) {
-            g.fillStyle = ['#2a3a55', '#334', '#2c4a3a'][(r + c) % 3];
-            rr(g, 12 + c * 48, 12 + r * 48, 40, 40, 6);
-          }
-        });
-        var sd = grp(0.3, top + 0.04, -0.6, 0, gearGroup);
-        sd.rotation.x = -0.6;
-        box(0.12, 0.08, 0.025, 0x1a1a1a, 0, 0, 0, sd);
-        screenMesh(0.11, 0.07, sdTex, sd, 0, 0, 0.0131);
-
-        // Smart display clock
-        var clockTex = tex(320, 200, function (g, w, h) {
-          g.fillStyle = '#0d0d10'; g.fillRect(0, 0, w, h);
-          g.fillStyle = '#f2f2f2'; g.font = 'bold 96px sans-serif'; g.textAlign = 'center';
-          g.fillText('12:53', w / 2, 135);
-        });
-        var clock = grp(0.52, top + 0.06, -0.6, 0, gearGroup);
-        clock.rotation.x = -0.25;
-        box(0.2, 0.13, 0.03, 0x2a2a2e, 0, 0, -0.01, clock);
-        screenMesh(0.18, 0.11, clockTex, clock, 0, 0, 0.006);
-
-        // Microphone on a low stand
-        cyl(0.07, 0.07, 0.012, gearBlack, 0.12, top + 0.006, -0.66, gearGroup);
-        cyl(0.008, 0.008, 0.1, gearBlack, 0.12, top + 0.06, -0.66, gearGroup);
-        cyl(0.03, 0.03, 0.1, gearBlack, 0.12, top + 0.15, -0.66, gearGroup);
-
-        // Optimus Prime figure
-        var op = grp(0.7, top + 0.035, -0.5, -0.2, gearGroup);
-        op.scale.setScalar(1.1);
-        [[0.06, 0.06, 0.035, 0xc8281e, 0, 0.1], [0.05, 0.04, 0.03, 0x2a47a8, 0, 0.05],
-         [0.022, 0.06, 0.025, 0x2a47a8, -0.017, 0], [0.022, 0.06, 0.025, 0x2a47a8, 0.017, 0],
-         [0.018, 0.06, 0.02, 0xc8281e, -0.042, 0.1], [0.018, 0.06, 0.02, 0xc8281e, 0.042, 0.1],
-         [0.025, 0.025, 0.025, 0x9aa0a8, 0, 0.145]].forEach(function (p) {
-          box(p[0], p[1], p[2], p[3], p[4], p[5], 0, op);
-        });
-
-        // Soft blue glow behind the main ultrawide
-        var glow = new THREE.Mesh(
-          new THREE.PlaneGeometry(1.4, 0.55),
-          new THREE.MeshBasicMaterial({ color: 0x6f7dff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })
-        );
-        glow.position.set(0.6, MAIN_Y, -0.795);
-        gearGroup.add(glow);
-
-        // =====================================================================
-        //  6. UI CONTROLS: DESK/CHAIR/GEAR TOGGLES, CAMERA PRESETS & RESIZE
+        //  5. UI CONTROLS: DESK/CHAIR TOGGLES, CAMERA PRESETS & RESIZE
         // =====================================================================
         var deskToggleBtn = document.getElementById('desk-toggle');
         var deskLabel = document.getElementById('desk-label');
@@ -730,21 +549,6 @@
             if (chairDot) {
               chairDot.classList.toggle('bg-emerald-400', chair.visible);
               chairDot.classList.toggle('bg-slate-400', !chair.visible);
-            }
-          });
-        }
-
-        var gearToggleBtn = document.getElementById('gear-toggle');
-        var gearLabel = document.getElementById('gear-label');
-        var gearDot = document.getElementById('gear-dot');
-
-        if (gearToggleBtn && gearGroup) {
-          gearToggleBtn.addEventListener('click', function () {
-            gearGroup.visible = !gearGroup.visible;
-            if (gearLabel) gearLabel.textContent = gearGroup.visible ? 'Hide Gear' : 'Show Gear';
-            if (gearDot) {
-              gearDot.classList.toggle('bg-emerald-400', gearGroup.visible);
-              gearDot.classList.toggle('bg-slate-400', !gearGroup.visible);
             }
           });
         }
