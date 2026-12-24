@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.14 (2026-12-24)
+- Matched Station 1 mounts to the new photos
+- Ultrawide's VIVO STAND-V002 pole moved from the corner to the back edge just right of the screen's center, with a round base and one short arm (the folded second arm was removed)
+- iPad tray pole moved to the back-right corner `(1.55, z -0.74)`, raised to 0.58m with an empty top collar and a cable clip; the arm reaches left to the tray
+- Tray widened to 0.50 x 0.36m, raised to y 1.20 and stood nearly upright (-0.14 rad tilt)
+- iPads now side by side in portrait (silver bodies) resting on the bottom lip
+
 ## v1.13 (2026-12-23)
 - Station 1's "portrait display" placeholder replaced with what it really is: two iPad Pro 12.9" on a VIVO STAND-V002C monitor + laptop desk mount combo (Amazon B00FOTABWY)
 - New 0.40m black pole with clamp plate, jaw, end cap and collar at `(1.30, z -0.72)`; two-segment tray arm with elbow

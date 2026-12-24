@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.13 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.14 · Two stations (monitors) · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -623,50 +623,48 @@
         // arm 2 is folded back along the wall (not holding a screen in this model).
         var S1_X = 0.47, S1_Y = 1.03, S1_Z = -0.48;
         ultrawide(S1_X, S1_Y, S1_Z, 0.1, mainTex);
-        var POLE1 = new THREE.Vector3(-0.02, 0, -0.74);
+        // v1.14 (photos): pole stands at the back edge just right of the screen's center
+        var POLE1 = new THREE.Vector3(S1_X + 0.2, 0, -0.73);
         var POLE1_H = 0.40;
         cyl(0.019, 0.019, POLE1_H, gearBlack, POLE1.x, top + POLE1_H / 2, POLE1.z, stationsGroup);   // VIVO pole
-        box(0.09, 0.012, 0.09, gearBlack, POLE1.x, top + 0.006, POLE1.z, stationsGroup);             // clamp plate
+        cyl(0.07, 0.075, 0.012, gearBlack, POLE1.x, top + 0.006, POLE1.z, stationsGroup, 24);        // round base plate
         box(0.09, 0.05, 0.02, gearBlack, POLE1.x, under - 0.03, POLE1.z, stationsGroup);             // clamp jaw
         cyl(0.024, 0.024, 0.02, gearBlack, POLE1.x, top + POLE1_H + 0.01, POLE1.z, stationsGroup);   // end cap
         var V1_Y = S1_Y + 0.02;
-        cyl(0.032, 0.032, 0.06, gearBlack, POLE1.x, V1_Y, POLE1.z, stationsGroup, 16);               // shared collar
-        // Arm 1: collar -> elbow -> VESA head behind the ultrawide
-        var v1Elbow = new THREE.Vector3(0.22, V1_Y, -0.72);
+        cyl(0.032, 0.032, 0.06, gearBlack, POLE1.x, V1_Y, POLE1.z, stationsGroup, 16);               // collar
+        // Short arm: collar -> elbow -> VESA head at the back of the screen
+        var v1Elbow = new THREE.Vector3(S1_X + 0.08, V1_Y, -0.66);
         var v1Head = new THREE.Vector3(S1_X - 0.08 * Math.sin(0.1), S1_Y, S1_Z - 0.08 * Math.cos(0.1));
         armSeg(new THREE.Vector3(POLE1.x, V1_Y, POLE1.z), v1Elbow, 0.04, gearBlack);
         cyl(0.024, 0.024, 0.05, gearBlack, v1Elbow.x, V1_Y, v1Elbow.z, stationsGroup, 14);
         armSeg(v1Elbow, v1Head, 0.04, gearBlack);
         box(0.11, 0.11, 0.015, gearBlack, v1Head.x, v1Head.y, v1Head.z, stationsGroup);
-        // Arm 2: folded flat along the back wall toward the window wing
-        var v2Elbow = new THREE.Vector3(-0.30, V1_Y, -0.74);
-        var v2Head = new THREE.Vector3(-0.08, V1_Y, -0.70);
-        armSeg(new THREE.Vector3(POLE1.x, V1_Y, POLE1.z), v2Elbow, 0.04, gearBlack);
-        cyl(0.024, 0.024, 0.05, gearBlack, v2Elbow.x, V1_Y, v2Elbow.z, stationsGroup, 14);
-        armSeg(v2Elbow, v2Head, 0.04, gearBlack);
-        box(0.015, 0.1, 0.1, gearBlack, v2Head.x, v2Head.y, v2Head.z, stationsGroup);
         box(0.42, 0.025, 0.04, 0x16161a, S1_X - 0.12, S1_Y + UW_H / 2 + 0.03, S1_Z - 0.03, stationsGroup);  // light bar
         box(0.05, 0.05, 0.05, 0x1a1a1e, S1_X + 0.18, S1_Y + UW_H / 2 + 0.05, S1_Z - 0.05, stationsGroup);   // webcam
         // iPad tower right of the ultrawide: VIVO STAND-V002C monitor + laptop desk mount combo
         // (Amazon B00FOTABWY). Black pole with a laptop-tray arm; the vented tray is tilted up toward
         // the chair and holds two 2020 iPad Pro 12.9" (280.6 x 214.9mm) stacked in landscape.
-        var POLE1B = new THREE.Vector3(1.3, 0, -0.72);
-        var POLE1B_H = 0.40;
+        // v1.14 (photos): tall pole in the back-right corner; its arm reaches left to the tray,
+        // which stands almost upright right of the ultrawide. The top collar is empty.
+        var POLE1B = new THREE.Vector3(1.55, 0, -0.74);
+        var POLE1B_H = 0.58;
         cyl(0.019, 0.019, POLE1B_H, gearBlack, POLE1B.x, top + POLE1B_H / 2, POLE1B.z, stationsGroup);
-        box(0.09, 0.012, 0.09, gearBlack, POLE1B.x, top + 0.006, POLE1B.z, stationsGroup);          // clamp plate
-        box(0.09, 0.05, 0.02, gearBlack, POLE1B.x, under - 0.03, POLE1B.z, stationsGroup);          // clamp jaw
-        cyl(0.024, 0.024, 0.02, gearBlack, POLE1B.x, top + POLE1B_H + 0.01, POLE1B.z, stationsGroup); // end cap
-        var TRAY_Y = 1.0;
-        cyl(0.032, 0.032, 0.05, gearBlack, POLE1B.x, TRAY_Y, POLE1B.z, stationsGroup, 16);           // collar
-        var trayElbow = new THREE.Vector3(1.32, TRAY_Y, -0.5);
-        var trayHead = new THREE.Vector3(1.14, TRAY_Y, -0.42);
+        cyl(0.07, 0.075, 0.012, gearBlack, POLE1B.x, top + 0.006, POLE1B.z, stationsGroup, 24);        // base plate
+        box(0.09, 0.05, 0.02, gearBlack, POLE1B.x, under - 0.03, POLE1B.z, stationsGroup);              // clamp jaw
+        cyl(0.024, 0.024, 0.02, gearBlack, POLE1B.x, top + POLE1B_H + 0.01, POLE1B.z, stationsGroup);   // end cap
+        cyl(0.032, 0.032, 0.05, gearBlack, POLE1B.x, top + POLE1B_H - 0.04, POLE1B.z, stationsGroup, 16); // empty monitor collar
+        cyl(0.03, 0.03, 0.03, gearBlack, POLE1B.x, top + 0.12, POLE1B.z, stationsGroup, 16);           // cable clip
+        var TRAY_Y = 1.12;
+        cyl(0.032, 0.032, 0.05, gearBlack, POLE1B.x, TRAY_Y, POLE1B.z, stationsGroup, 16);              // tray-arm collar
+        var trayElbow = new THREE.Vector3(1.38, TRAY_Y, -0.52);
+        var trayHead = new THREE.Vector3(1.14, TRAY_Y, -0.44);
         armSeg(new THREE.Vector3(POLE1B.x, TRAY_Y, POLE1B.z), trayElbow, 0.04, gearBlack);
         cyl(0.024, 0.024, 0.05, gearBlack, trayElbow.x, TRAY_Y, trayElbow.z, stationsGroup, 14);
         armSeg(trayElbow, trayHead, 0.04, gearBlack);
 
-        // Tray group: faces the chair (ry -0.55), tilted back so the iPads lean against it
-        var tray = grp(1.1, 1.07, -0.36, -0.55, stationsGroup);
-        tray.rotation.x = -0.32;
+        // Tray faces the chair, tilted only slightly back (nearly upright, as in the photos)
+        var tray = grp(1.12, 1.2, -0.38, -0.55, stationsGroup);
+        tray.rotation.x = -0.14;
         var ventTex = tex(256, 256, function (g, w, h) {
           g.fillStyle = '#18181b'; g.fillRect(0, 0, w, h);
           g.fillStyle = '#050506';
@@ -675,24 +673,24 @@
           }
         });
         ventTex.wrapS = ventTex.wrapT = THREE.RepeatWrapping; ventTex.repeat.set(2, 1.6);
-        box(0.38, 0.30, 0.006, mat(0xffffff, { map: ventTex, metalness: 0.5, roughness: 0.5 }), 0, -0.07, -0.012, tray); // vented tray
-        box(0.38, 0.025, 0.03, gearBlack, 0, -0.225, 0.006, tray);                                    // front lip
-        box(0.08, 0.08, 0.02, gearBlack, 0, -0.07, -0.028, tray);                                      // tilt head
-        // Two iPad Pro 12.9" in landscape, stacked on the tray
-        var ipadTex = tex(560, 430, function (g, w, h) {
+        box(0.50, 0.36, 0.006, mat(0xffffff, { map: ventTex, metalness: 0.5, roughness: 0.5 }), 0, 0.0, -0.012, tray); // vented tray
+        box(0.50, 0.02, 0.03, gearBlack, 0, -0.17, 0.006, tray);                                      // bottom lip
+        box(0.08, 0.08, 0.02, gearBlack, 0, -0.02, -0.028, tray);                                      // tilt head
+        // Two iPad Pro 12.9" in portrait, side by side, resting on the lip
+        var ipadTex = tex(430, 560, function (g, w, h) {
           var bg = g.createLinearGradient(0, 0, w, h);
           bg.addColorStop(0, '#1e2a4a'); bg.addColorStop(1, '#3b1f4a');
           g.fillStyle = bg; g.fillRect(0, 0, w, h);
           var cols = ['#2f7cf6', '#34c759', '#ff9f0a', '#ff3b30', '#5e5ce6', '#d97757'];
-          for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++) {
-            g.fillStyle = cols[(r * 2 + c) % cols.length]; rr(g, 40 + c * 85, 50 + r * 95, 56, 56, 14);
+          for (var r = 0; r < 5; r++) for (var c = 0; c < 4; c++) {
+            g.fillStyle = cols[(r * 2 + c) % cols.length]; rr(g, 42 + c * 95, 50 + r * 90, 60, 60, 15);
           }
-          g.fillStyle = 'rgba(255,255,255,.25)'; rr(g, 120, 370, 320, 40, 14);
+          g.fillStyle = 'rgba(255,255,255,.25)'; rr(g, 60, 500, 310, 40, 14);
         });
         var ipadScreen = new THREE.MeshStandardMaterial({ map: ipadTex, emissive: 0xffffff, emissiveMap: ipadTex, emissiveIntensity: 0.55, roughness: 0.2 });
-        [-0.10, 0.125].forEach(function (iy) {
-          box(0.281, 0.215, 0.0064, mat(0x8e9096, { metalness: 0.8, roughness: 0.35 }), 0, iy, 0.004, tray);  // space-gray body
-          box(0.266, 0.200, 0.002, ipadScreen, 0, iy, 0.0082, tray);                                         // display
+        [-0.109, 0.109].forEach(function (ix) {
+          box(0.215, 0.281, 0.0064, mat(0xb9bcc2, { metalness: 0.8, roughness: 0.35 }), ix, -0.02, 0.004, tray); // silver body
+          box(0.200, 0.266, 0.002, ipadScreen, ix, -0.02, 0.0082, tray);                                       // display
         });
         stationTag('Station 1 · Main', 'rgba(59,91,214,.9)', S1_X, 1.42, S1_Z + 0.1);
 
