@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.11 (2026-12-23)
+- Station 1 ultrawide now hangs from a VIVO STAND-V002 dual monitor desk mount (Amazon B009S750LA)
+- Replaced the silver corner pole and straight arm with a 0.40m (15.75") black steel pole, clamp plate, under-desk jaw, end cap and shared collar at `(-0.02, z -0.74)`
+- Arm 1 (two segments + elbow + VESA plate) reaches the ultrawide; arm 2 modeled folded flat along the back wall
+- Removed the unused `silver` material; portrait display and its pole unchanged
+
 ## v1.10 (2026-12-23)
 - Station 2 now uses a single PUTORSEN heavy-duty vertical-stack dual monitor arm (Amazon B0F1TRLPPF) for both monitors
 - Removed the two separate black poles; added one 0.50m (19.69") black pole with C-clamp plate, under-desk jaw and end cap at `(-0.73, z 0.50)`, between the two screens
