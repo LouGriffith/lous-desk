@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.74 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.75 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -745,24 +745,33 @@
         });
         var lgOnMat = new THREE.MeshStandardMaterial({ map: lgTex, emissive: 0xffffff, emissiveMap: lgTex, emissiveIntensity: 0.75, roughness: 0.3 });
         var buildInto = null;                          // v1.36: rigs rebuild into their own group
-        function ultrawide(x, y, z, ry, screenTex) {
+        // v1.75: optional o = { w, h, r, shell, back, chin } for a screen of another size / finish
+        function ultrawide(x, y, z, ry, screenTex, o) {
+          o = o || {};
+          var W = o.w || UW_W, H = o.h || UW_H, R = o.r || UW_R, TH = W / R;
           var g = grp(x, y, z, ry, buildInto || stationsGroup);
           var arc = new THREE.Group();
-          arc.position.z = UW_R;
+          arc.position.z = R;
           g.add(arc);
           arc.add(new THREE.Mesh(
-            new THREE.CylinderGeometry(UW_R, UW_R, UW_H, 48, 1, true, Math.PI - UW_THETA / 2, UW_THETA),
+            new THREE.CylinderGeometry(R, R, H, 48, 1, true, Math.PI - TH / 2, TH),
             screenTex
               ? new THREE.MeshStandardMaterial({ map: screenTex, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 0.8, side: THREE.DoubleSide, roughness: 0.3 })
               : new THREE.MeshStandardMaterial({ color: 0x060608, roughness: 0.12, metalness: 0.45, side: THREE.DoubleSide })
           ));
           var shell = new THREE.Mesh(
-            new THREE.CylinderGeometry(UW_R + 0.025, UW_R + 0.025, UW_H + 0.02, 48, 1, true, Math.PI - UW_THETA / 2 - 0.006, UW_THETA + 0.012),
-            mat(0x18181c, { side: THREE.DoubleSide })
+            new THREE.CylinderGeometry(R + 0.025, R + 0.025, H + 0.02, 48, 1, true, Math.PI - TH / 2 - 0.006, TH + 0.012),
+            mat(o.shell || 0x18181c, { side: THREE.DoubleSide, metalness: o.shell ? 0.6 : 0, roughness: o.shell ? 0.35 : 1 })
           );
           shell.castShadow = true;
           arc.add(shell);
-          box(0.12, 0.1, 0.05, 0x1c1c20, 0, 0, -0.05, g); // VESA block
+          if (o.chin) {                                                                       // bottom bezel strip below the panel
+            arc.add(new THREE.Mesh(
+              new THREE.CylinderGeometry(R - 0.002, R - 0.002, o.chin, 48, 1, true, Math.PI - TH / 2 - 0.006, TH + 0.012),
+              mat(o.shell || 0x18181c, { side: THREE.DoubleSide, metalness: 0.6, roughness: 0.35 })
+            ).translateY(-H / 2 - o.chin / 2));
+          }
+          box(0.12, 0.1, 0.05, o.back || 0x1c1c20, 0, 0, -0.05, g); // VESA block
           return g;
         }
 
@@ -895,7 +904,9 @@
         // (Amazon B0F1TRLPPF): single black pole ~0.50m tall (19.69"), C-clamp, two gas-spring
         // arms on stacked collars. Lower arm -> curved ultrawide; upper arm -> LG 24" flat.
         // Ultrawide's left edge (as seen from the chair) lines up with the end of the window wing.
-        var S2_X = -0.5, S2_Y = 1.101, S2_Z = WING_END - UW_W / 2 - 0.01;   // v1.35 default: 4 in above the original 1.0
+        // v1.75: Station 2's ultrawide is the LG 38WK95C-W: 37.5" 21:9, 3840 x 1600, 2300R, silver front, white back
+        var LG38 = { w: 0.88, h: 0.367, r: 2.3, shell: 0xc9ccd1, back: 0xf2f2f2, chin: 0.022 };
+        var S2_X = -0.5, S2_Y = 1.101, S2_Z = WING_END - LG38.w / 2 - 0.01;   // v1.35 default: 4 in above the original 1.0
         var S2_DEFAULT_Y = S2_Y;
 
         var LG_Y = 1.34, LG_DEFAULT_Y = 1.34;                            // v1.47: adjustable
@@ -941,7 +952,7 @@
           S2_Y = y;
           s2Rig = new THREE.Group(); s2Rig.userData.hw = 'uw2'; stationsGroup.add(s2Rig);
           buildInto = s2Rig;
-          ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, POWER.uw2 ? creativeTex : null);
+          ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, POWER.uw2 ? creativeTex : null, LG38);
           gasArm(POLE2, S2_Y + 0.02, new THREE.Vector3(S2_X - 0.08, S2_Y, S2_Z));                 // lower -> ultrawide
           buildInto = null;
           return s2Rig;
@@ -1571,7 +1582,7 @@
             specs: [['Front', 'USB-C 3.2 Gen 2, USB-A 3.2 Gen 1 with PowerShare'],
                     ['Rear', '2 × DisplayPort 1.4, HDMI 2.0, USB-C (DP 1.4 Alt Mode), 2 × Thunderbolt 4, 2 × USB-A 3.2 Gen 1, Gigabit Ethernet, power in'],
                     ['Connects', 'Work MacBook Pro 16", M3, 36 GB'], ['Displays', 'Up to four 4K on Dell PCs; on a Mac, up to dual 4K @ 60 Hz or single 5K, extended mode needs a workaround (no MST)'],
-                    ['Charging', 'Up to 90 W to the MacBook (130 W is Dell-only)'], ['Drives', 'Both Station 2 screens: curved 34" ultrawide + LG 24"'],
+                    ['Charging', 'Up to 90 W to the MacBook (130 W is Dell-only)'], ['Drives', 'Both Station 2 screens: LG 38WK95C-W ultrawide + LG 24"'],
                     ['Mac setup', 'For two separate desktops, plug one screen into DisplayPort/HDMI and the other into the rear Thunderbolt 4 or USB-C (DP Alt) port, not both into DP/HDMI'],
                     ['Size', '205 × 90 × 29 mm, about 650 g'], ['Spot', 'Left Alex, knee-space side panel, under the desk']]
           },
@@ -1636,9 +1647,9 @@
             adjust: { rig: 's1', min: 0.965, max: 1.26 }, power: true
           },
           uw2: {
-            icon: 'display', kicker: 'Station 2 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
+            icon: 'display', kicker: 'Station 2 · Display', title: 'LG 38WK95C-W', model: '38" (37.5") curved UltraWide, 21:9 IPS, HDR10',
             role: 'Creative screen. Drag the slider to set its height.',
-            specs: [['Size', '~0.86 × 0.37 m panel'], ['Source', 'Work MacBook Pro via the Dell WD22TB4 dock'], ['Mount', 'PUTORSEN dual arm, lower arm'], ['Spot', 'Window wing']],
+            specs: [['Resolution', '3840 × 1600 @ 75 Hz'], ['Curve', '2300R'], ['Inputs', '2 × HDMI, DisplayPort, USB-C'], ['Size', '897 × 394 × 92 mm without stand, 7.7 kg'], ['Finish', 'Silver front, glossy white back'], ['Source', 'Work MacBook Pro via the Dell WD22TB4 dock'], ['Mount', 'PUTORSEN dual arm, lower arm'], ['Spot', 'Window wing']],
             adjust: { rig: 's2', min: 0.965, max: 1.15 }, power: true
           },
           lg: {

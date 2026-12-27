@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.75 (2026-12-27)
+- Station 2 ultrawide identified as the LG 38WK95C-W: 880 x 367 mm panel (was a 34" 860 x 370 placeholder), gentler 2300R curve (was 1900R), silver front with a bottom chin, white back
+- `ultrawide()` takes optional size / curve / finish settings, so the two stations' screens can differ
+- Card: resolution, curve, inputs, size and weight, finish
+
 ## v1.74 (2026-12-27)
 - Dell WD22TB4 card: drives both Station 2 screens; Mac setup tip (one screen on DisplayPort/HDMI, the other on the rear Thunderbolt 4 or USB-C port, so macOS can extend instead of mirror)
 - Curved ultrawide and LG 24" cards: source is the work MacBook Pro via the Dell dock
