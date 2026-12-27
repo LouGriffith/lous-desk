@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.48)
+# Lou's Room & Desk (v1.49)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -42,6 +42,9 @@ Tap either curved ultrawide or the LG 24" to open its card with a **Height** sli
 
 ## Station 1 Tower (v1.48, section 5e)
 Alienware Aurora R7 (Epic Silver; i7-8700, 16 GB, GTX 1080, 2 TB HDD + Optane; 18.6" x 8.3" x 14.2") on the floor under the main wing beside the right Alex, front toward the chair. Generic angled silver shell, no logos. Tap it for its card; the power button lights the blue front strip and it's included in **All devices**. Part of `stationsGroup`.
+
+## Station 1 Tower #2 (v1.49, section 5f)
+Lenovo Legion Tower 5i Gen 8 (Storm Grey, 90UT001CUS; i7-14700F, 32 GB, RTX 4070 SUPER, 1 TB SSD; 205 x 397 x 426 mm) standing on the exposed top of the right Alex past the end of the main wing, front toward the chair, glass side facing the desk with three fan rings behind it. Power lights the front bar and fans; included in **All devices**.
 
 ## Bookshelf + Printer (v1.43, section 5d, `bookGroup`)
 - Dark espresso 3-shelf bookcase (~30" x 42" x 12") just past the end of the window wing, back against the wall behind it (`JOG_Z` 2.04, x -0.8 to 0.44), front facing the chair; the window wall now ends at that wall
