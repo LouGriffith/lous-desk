@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.26 (2026-12-26)
+- Server stands now fill the gap between the corner Alex and the window wall, like the close-up photo: right angle against the side of the Alex, front edge running from the Alex to the wall, long side on the wall (true 20" Allsop size kept)
+- Gear keeps the same layout relative to the stands; `Server` camera lowered and the tag moved to the new spot
+
 ## v1.25 (2026-12-26)
 - From the close-up photo: the stacked Allsop stands now sit flush against the side of the corner Alex. The right angle is at the Alex's front corner, one short side runs along the Alex, the other short side is the front edge (still on the line Lou marked), and the long side is at the back
 - DS218+ moved flush against the Alex (front toward the chair); Deco at the front-left; switch along the front of the lower stand; power brick at the back of the lower stand; surge strip under it

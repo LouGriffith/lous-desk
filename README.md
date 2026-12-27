@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.25)
+# Lou's Room & Desk (v1.26)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -26,8 +26,8 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
   - Floating station labels
 
 ## Server Space (v1.15, `serverGroup`)
-Under the window wing, beside the corner Alex (front edges lined up):
-- Two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0): pewter steel, perforated triangular platform 20" x 11.5" x 5" (0.508 x 0.292 x 0.127m), tube rim and three tube legs; right angle at the corner Alex's front corner: one short side flush against the Alex, the other short side is the front edge (in line with the Alex front), long side behind; platforms at 0.127m and 0.254m
+Under the window wing, wedged between the corner Alex and the window wall:
+- Two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0): pewter steel, perforated triangular platform 20" x 11.5" x 5" (0.508 x 0.292 x 0.127m), tube rim and three tube legs; spanning the gap from the corner Alex to the window wall: right angle against the Alex side, front edge running from the Alex to the wall, long side on the wall; platforms at 0.127m and 0.254m
 - Upper platform: TP-Link Deco mesh unit at the front-left; Synology DS218+ flush against the Alex, front toward the chair, status LEDs
 - Two black hinged hooks on the Alex side facing the shelf
 - Lower platform: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
