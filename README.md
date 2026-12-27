@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.19)
+# Lou's Room & Desk (v1.20)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -27,12 +27,12 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
 
 ## Server Space (v1.15, `serverGroup`)
 Under the window wing, between the window wall and the corner Alex:
-- 2-tier perforated metal shelf with tubular legs, trapezoid footprint (angled edge parallel to the corner Alex); tiers at 0.08m and 0.24m
-- Top tier: TP-Link Deco mesh unit at the front-left corner; Synology DS218+ with its long side against the corner Alex (rotated 45°, front toward the chair), status LEDs
+- Two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0): pewter steel, perforated triangular platform 20" x 11.5" x 5" (0.508 x 0.292 x 0.127m), tube rim and three tube legs; 20" side on the window wall, right angle toward the chair, one short side along the corner Alex; platforms at 0.127m and 0.254m
+- Upper platform: TP-Link Deco mesh unit at the front-left corner; Synology DS218+ with its long side against the corner Alex (rotated 45°, front toward the chair), status LEDs
 - Two black hinged hooks on the Alex side facing the shelf
-- Lower tier: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
+- Lower platform: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
-- Surge protector on the floor under the bottom tier, along the wall; power brick feeds it, its cord runs to the wall; network cables run up into the window-wing basket
+- Surge protector on the carpet under the lower stand, along the wall; power brick feeds it, its cord runs to the wall; network cables run up into the window-wing basket
 
 ## Controls
 - **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, `Hide/Show Stations`, and `Hide/Show Server` (independent of the desk).

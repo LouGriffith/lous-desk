@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.20 (2026-12-26)
+- Server shelf rebuilt as two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0): 20" x 11.5" x 5" each, pewter perforated triangular platform, tube rim, three tube legs with rubber feet (new `allsopStand()` helper)
+- Triangle oriented with the 20" side on the window wall and one short side along the corner Alex; platforms now at 0.127m and 0.254m (was 0.08 / 0.24)
+- Deco, DS218+, switch, Home Assistant Green, power brick and surge protector re-placed inside the new footprint; cables re-routed
+- `Server` camera preset moved to the window-wing side so the stands aren't hidden behind the Alex
+
 ## v1.19 (2026-12-24)
 - Removed the brick exterior behind the window; the window now shows a plain soft daylight sky gradient
 

@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.19 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.20 · Stations + server space · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -139,7 +139,7 @@
           overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
           station1: { pos: new THREE.Vector3(0.78, 1.32, 0.98), target: new THREE.Vector3(0.62, 1.0, -0.5) },  // chair view of Station 1
           station2: { pos: new THREE.Vector3(1.6, 1.4, 0.8), target: new THREE.Vector3(-0.55, 1.05, 0.62) },  // chair view of Station 2
-          server:   { pos: new THREE.Vector3(0.35, 0.5, 0.55), target: new THREE.Vector3(-0.64, 0.22, -0.08) }  // crouched view under the window wing
+          server:   { pos: new THREE.Vector3(-0.15, 0.55, 0.55), target: new THREE.Vector3(-0.68, 0.2, -0.28) }  // crouched view under the window wing
         };
 
         var camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 60);
@@ -773,43 +773,61 @@
         var perfMat = mat(0xffffff, { map: perfTex, metalness: 0.55, roughness: 0.45 });
         var tubeMat = mat(0x6b6e74, { metalness: 0.7, roughness: 0.35 });
 
-        // Trapezoid footprint (x, z): wall edge at x -0.78, angled edge parallel to the corner Alex
-        var SHELF_PTS = [[-0.78, -0.42], [-0.73, -0.42], [-0.46, -0.15], [-0.46, 0.12], [-0.78, 0.12]];
-        function shelfTier(y) {
-          var sh = new THREE.Shape();
-          SHELF_PTS.forEach(function (pt, i) { if (i === 0) sh.moveTo(pt[0], pt[1]); else sh.lineTo(pt[0], pt[1]); });
-          sh.closePath();
-          var geo = new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.012, bevelSegments: 3 });
-          geo.rotateX(Math.PI / 2);
-          var uv = geo.attributes.uv; for (var i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 1.0, uv.getY(i) * 1.0);
-          var m = new THREE.Mesh(geo, perfMat);
-          m.position.y = y + 0.012;
-          m.castShadow = true; m.receiveShadow = true;
-          serverGroup.add(m);
+        // v1.20: the shelves are two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0):
+        // all-steel, pewter powder coat, perforated triangular platform 20" x 11.5" x 5" tall
+        // (0.508 x 0.292 x 0.127m), 40 lb capacity. The 20" long side sits on the window wall and the
+        // right angle points out toward the chair, so one short side runs along the corner Alex.
+        var ALLSOP_H = 0.127;
+        var SR = new THREE.Vector2(-0.526, -0.258);                 // right-angle corner (by the Alex)
+        var SA = new THREE.Vector2(-0.78, -0.512);                  // wall end, back (corner side)
+        var SB = new THREE.Vector2(-0.78, -0.004);                  // wall end, front
+        function insetPt(p, k) {                                    // pull a corner toward the centroid
+          var c = new THREE.Vector2((SR.x + SA.x + SB.x) / 3, (SR.y + SA.y + SB.y) / 3);
+          return p.clone().lerp(c, k);
         }
-        shelfTier(0.06);   // lower tier
-        shelfTier(0.22);   // top tier
-        [[-0.75, -0.39], [-0.50, -0.16], [-0.49, 0.09], [-0.75, 0.09]].forEach(function (lp) {
-          cyl(0.011, 0.011, 0.22, tubeMat, lp[0], 0.11, lp[1], serverGroup, 12);
-          cyl(0.016, 0.016, 0.01, 0x2a2b2f, lp[0], 0.005, lp[1], serverGroup, 12);   // foot
-        });
+        function allsopStand(yBase) {
+          var yTop = yBase + ALLSOP_H;
+          // Perforated triangular platform with rounded corners
+          var sh = new THREE.Shape();
+          var pts = [SR, SA, SB].map(function (p) { return insetPt(p, 0.06); });
+          sh.moveTo(pts[0].x, pts[0].y); sh.lineTo(pts[1].x, pts[1].y); sh.lineTo(pts[2].x, pts[2].y); sh.closePath();
+          var geo = new THREE.ExtrudeGeometry(sh, { depth: 0.004, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.018, bevelSegments: 4 });
+          geo.rotateX(Math.PI / 2);
+          var plate = new THREE.Mesh(geo, perfMat);
+          plate.position.y = yTop;
+          plate.castShadow = true; plate.receiveShadow = true;
+          serverGroup.add(plate);
+          // Rolled tube rim around the platform edge
+          var rimPts = [SR, SA, SB].map(function (p) { var q = insetPt(p, 0.02); return new THREE.Vector3(q.x, yTop - 0.004, q.y); });
+          var rim = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rimPts, true, 'catmullrom', 0.08), 60, 0.007, 8, true), tubeMat);
+          rim.castShadow = true;
+          serverGroup.add(rim);
+          // Three tubular legs, one under each corner
+          [SR, SA, SB].forEach(function (p) {
+            var q = insetPt(p, 0.1);
+            cyl(0.009, 0.009, ALLSOP_H - 0.008, tubeMat, q.x, yBase + (ALLSOP_H - 0.008) / 2, q.y, serverGroup, 12);
+            cyl(0.014, 0.014, 0.006, 0x2a2b2f, q.x, yBase + 0.003, q.y, serverGroup, 12);   // rubber foot
+          });
+        }
+        allsopStand(0);              // lower stand on the carpet
+        allsopStand(ALLSOP_H);       // upper stand resting on the lower platform
 
         function led(color, x, y, z, s2) {
           var m = new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 1.6 });
           box(s2 || 0.006, s2 || 0.006, 0.004, m, x, y, z, serverGroup);
         }
-        var TOP = 0.24;   // top-tier surface
-        var LOW = 0.08;   // lower-tier surface
+        var TOP = 2 * ALLSOP_H + 0.004;   // upper platform surface
+        var LOW = ALLSOP_H + 0.004;       // lower platform surface
 
         // TP-Link Deco mesh unit: white cylinder with a dark grey top and a green status LED
         // v1.17 (top-down photo): Deco sits at the front-left corner of the top tier
-        cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), -0.54, TOP + 0.095, 0.05, serverGroup, 32);
-        cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), -0.54, TOP + 0.191, 0.05, serverGroup, 32);
-        led(0x22ff66, -0.483, TOP + 0.008, 0.05);
+        cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), -0.70, TOP + 0.095, -0.17, serverGroup, 32);
+        cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), -0.70, TOP + 0.191, -0.17, serverGroup, 32);
+        led(0x22ff66, -0.659, TOP + 0.008, -0.129);
 
         // Synology DS218+ (108 W x 165 H x 233 D mm), front facing the chair (+x)
         // v1.17: long side runs parallel to (and against) the corner Alex, front toward the chair
-        var nas = grp(-0.634, TOP, -0.246, -Math.PI / 4, serverGroup);
+        var nas = grp(-0.66, TOP, -0.308, -Math.PI / 4, serverGroup);
         box(0.233, 0.165, 0.108, mat(0x141416, { roughness: 0.35, metalness: 0.2 }), 0, 0.0825, 0, nas);
         box(0.004, 0.15, 0.1, mat(0x050506, { roughness: 0.08, metalness: 0.5 }), 0.1175, 0.0825, 0, nas); // glossy front
         [0.145, 0.125, 0.105, 0.085].forEach(function (ly) {    // STATUS / LAN / DISK 1 / DISK 2
@@ -820,18 +838,18 @@
         box(0.004, 0.008, 0.006, blue, 0.12, 0.03, -0.042, nas);                                     // power
 
         // TP-Link gigabit desktop switch (blue metal), ports facing the chair
-        var sw = grp(-0.65, LOW, -0.05, 0, serverGroup);
+        var sw = grp(-0.72, LOW, -0.258, 0, serverGroup);
         box(0.12, 0.03, 0.29, mat(0x1f3a5f, { metalness: 0.6, roughness: 0.4 }), 0, 0.015, 0, sw);
         for (var pi = 0; pi < 10; pi++) {
           box(0.004, 0.012, 0.016, 0x0a0a0c, 0.061, 0.014, -0.115 + pi * 0.025, sw);              // RJ45 ports
-          if (pi % 3 !== 2) led(0x22ff66, -0.65 + 0.062, LOW + 0.025, -0.05 - 0.115 + pi * 0.025, 0.004);
+          if (pi % 3 !== 2) led(0x22ff66, -0.72 + 0.062, LOW + 0.025, -0.258 - 0.115 + pi * 0.025, 0.004);
         }
         // Home Assistant Green sitting on the switch
-        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), -0.66, LOW + 0.046, -0.06, serverGroup);
-        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), -0.66, LOW + 0.063, -0.06, serverGroup);
-        led(0xffffff, -0.603, LOW + 0.05, -0.06);
+        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), -0.725, LOW + 0.046, -0.27, serverGroup);
+        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), -0.725, LOW + 0.063, -0.27, serverGroup);
+        led(0xffffff, -0.668, LOW + 0.05, -0.27);
         // White power brick / PoE injector on the lower tier
-        box(0.09, 0.035, 0.06, mat(0xf4f4f2), -0.66, LOW + 0.0175, 0.08, serverGroup);
+        box(0.09, 0.035, 0.06, mat(0xf4f4f2), -0.605, LOW + 0.0175, -0.26, serverGroup);
 
         // Mac mini (197 x 197 x 36mm, silver) on top of the middle Alex, between its desk legs
         var macMini = grp(-0.22, DRAWER_H, -0.22, Math.PI / 4, serverGroup);
@@ -841,13 +859,13 @@
         var macLed = serverGroup.children[serverGroup.children.length - 1];
         macMini.add(macLed); macLed.position.set(0.07, 0.02, 0.1695);
 
-        // v1.18: surge protector sits on the floor under the bottom tier, along the wall
-        var surge = grp(-0.66, 0, -0.08, 0, serverGroup);
+        // v1.18: surge protector sits on the carpet under the lower stand, along the wall
+        var surge = grp(-0.70, 0, -0.26, 0, serverGroup);
         box(0.06, 0.038, 0.36, mat(0xf4f4f2, { roughness: 0.6 }), 0, 0.019, 0, surge);
         for (var oi = 0; oi < 6; oi++) {
           box(0.024, 0.003, 0.03, 0x2a2b2f, 0, 0.039, -0.14 + oi * 0.055, surge);                  // outlets
         }
-        led(0xff5533, -0.66 + 0.031, 0.025, -0.08 + 0.165);                                          // power switch light
+        led(0xff5533, -0.70 + 0.031, 0.025, -0.26 + 0.165);                                          // power switch light
 
         // Cables: gear -> up into the basket
         function cable(color, pts) {
@@ -856,14 +874,14 @@
           m.castShadow = true;
           serverGroup.add(m);
         }
-        cable(0x3b82f6, [[-0.70, LOW + 0.015, 0.05], [-0.68, 0.03, 0.18], [-0.62, 0.01, 0.30], [-0.55, 0.30, 0.35], [-0.6, under - 0.1, 0.40]]);
-        cable(0xffffff, [[-0.70, LOW + 0.015, 0.08], [-0.72, 0.05, 0.12], [-0.68, 0.04, 0.06]]);                        // brick -> surge
-        cable(0x111111, [[-0.66, 0.02, 0.11], [-0.70, 0.01, 0.30], [-0.78, 0.03, 0.55]]);                           // surge -> wall outlet
-        cable(0xffffff, [[-0.54, TOP + 0.19, 0.05], [-0.62, 0.50, 0.12], [-0.62, under - 0.1, 0.30]]);
-        cable(0x111111, [[-0.72, TOP + 0.08, -0.33], [-0.77, 0.45, -0.10], [-0.65, under - 0.1, 0.32]]);
-        cable(0x111111, [[-0.60, LOW + 0.015, -0.18], [-0.55, 0.01, -0.05], [-0.52, 0.02, 0.25], [-0.45, 0.01, 0.6]]);
+        cable(0x3b82f6, [[-0.70, LOW + 0.015, -0.12], [-0.70, 0.06, -0.02], [-0.66, 0.02, 0.15], [-0.58, 0.30, 0.32], [-0.6, under - 0.1, 0.40]]);
+        cable(0xffffff, [[-0.60, LOW + 0.015, -0.23], [-0.62, 0.06, -0.20], [-0.68, 0.04, -0.15]]);                       // brick -> surge
+        cable(0x111111, [[-0.70, 0.02, -0.08], [-0.72, 0.01, 0.20], [-0.78, 0.03, 0.55]]);                           // surge -> wall outlet
+        cable(0xffffff, [[-0.70, TOP + 0.19, -0.17], [-0.70, 0.52, -0.02], [-0.62, under - 0.1, 0.30]]);
+        cable(0x111111, [[-0.74, TOP + 0.08, -0.40], [-0.77, 0.45, -0.15], [-0.65, under - 0.1, 0.32]]);
+        cable(0x111111, [[-0.66, LOW + 0.015, -0.38], [-0.58, 0.01, -0.30], [-0.50, 0.02, 0.10], [-0.45, 0.01, 0.6]]);
 
-        stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.62, 0.55, -0.05);
+        stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.66, 0.6, -0.26);
         serverGroup.add(stationsGroup.children[stationsGroup.children.length - 1]);   // move the tag here
 
         // =====================================================================
