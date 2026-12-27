@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.62 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.63 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1420,13 +1420,13 @@
         }
 
         // =====================================================================
-        //  5h. STATION 1 LAPTOP (v1.62): 14" MacBook Pro (M1 Pro, Late 2021), closed, standing on its long
+        //  5h. STATION 1 LAPTOP (v1.62, 16" since v1.63): 16" MacBook Pro (M1 Pro, Late 2021), closed, standing on its long
         //  edge (landscape, hinge up) in a black VICOODA vertical stand, on the desk under the iPad tray.
-        //  312.6 W x 221.2 H x 15.5 thick mm. Broad face toward the chair. No logo.
+        //  355.7 W x 248.1 H x 16.8 thick mm. Broad face toward the chair. No logo.
         // =====================================================================
         var macbook = grp(1.13, top, -0.52, -0.35, stationsGroup);
         macbook.userData.hw = 'macbook';
-        var MB = { w: 0.3126, h: 0.2212, t: 0.0155 };
+        var MB = { w: 0.3557, h: 0.2481, t: 0.0168 };
         var standBlack = mat(0x1b1c1f, { metalness: 0.4, roughness: 0.5 });
         box(0.24, 0.012, 0.09, standBlack, 0, 0.006, 0, macbook);                                      // stand base
         [-1, 1].forEach(function (side) {
@@ -1436,8 +1436,8 @@
         var mbGray = mat(0x55585d, { metalness: 0.85, roughness: 0.35 });                              // Space Gray aluminum
         box(MB.w, MB.h, MB.t, mbGray, 0, 0.014 + MB.h / 2, 0, macbook);
         box(MB.w - 0.01, 0.004, MB.t + 0.001, mat(0x2a2c30), 0, 0.014 + MB.h - 0.004, 0, macbook);      // hinge line (top)
-        [[-1, 0.05], [1, 0.05], [-1, 0.17], [1, 0.17]].forEach(function (f) {                          // feet on the bottom case
-          cyl(0.006, 0.006, 0.0015, mat(0x111214), f[0] * 0.13, 0.014 + f[1], MB.t / 2 + 0.0008, macbook, 12).rotation.x = Math.PI / 2;
+        [[-1, 0.05], [1, 0.05], [-1, 0.195], [1, 0.195]].forEach(function (f) {                          // feet on the bottom case
+          cyl(0.006, 0.006, 0.0015, mat(0x111214), f[0] * 0.15, 0.014 + f[1], MB.t / 2 + 0.0008, macbook, 12).rotation.x = Math.PI / 2;
         });
 
         // =====================================================================
@@ -1463,11 +1463,11 @@
         };
         var HARDWARE = {
           macbook: {
-            icon: 'compute', kicker: 'Station 1 · Laptop', title: 'MacBook Pro 14"', model: 'Apple M1 Pro, Late 2021, Space Gray',
+            icon: 'compute', kicker: 'Station 1 · Laptop', title: 'MacBook Pro 16"', model: 'Apple M1 Pro, Late 2021, Space Gray (Renewed)',
             role: 'Closed in clamshell mode, standing on its long edge in a VICOODA vertical stand under the iPad tray.',
-            specs: [['Chip', 'Apple M1 Pro'], ['Display', '14.2" Liquid Retina XDR, 3024 × 1964, 120 Hz (closed here)'],
+            specs: [['Chip', 'Apple M1 Pro, 10-core CPU, 16-core GPU'], ['Memory', '16 GB unified'], ['Storage', '1 TB SSD'], ['Display', '16.2" Liquid Retina XDR, 120 Hz (closed here)'],
                     ['Ports', '3 × Thunderbolt 4 (USB-C), HDMI, SDXC, MagSafe 3, 3.5 mm headphone'],
-                    ['Size', '312.6 × 221.2 × 15.5 mm, about 1.6 kg'], ['Stand', 'VICOODA vertical laptop stand, black'], ['Spot', 'Desk, under the iPad tray']]
+                    ['Size', '355.7 × 248.1 × 16.8 mm, 2.1 kg'], ['Bought', 'Jul 11, 2023 (Amazon Renewed)'], ['Stand', 'VICOODA vertical laptop stand, black'], ['Spot', 'Desk, under the iPad tray']]
           },
           legion: {
             icon: 'tower', kicker: 'Station 1 · Desktop', title: 'Lenovo Legion Tower 5i', model: 'Gen 8 gaming desktop, Storm Grey (90UT001CUS)',

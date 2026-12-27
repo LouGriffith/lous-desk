@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.63 (2026-12-27)
+- MacBook Pro corrected to the 16" model (was 14"): 355.7 x 248.1 x 16.8 mm, 2.1 kg, standing taller in its stand
+- MacBook card: M1 Pro 10-core CPU / 16-core GPU, 16 GB, 1 TB SSD, 16.2" display, Amazon Renewed purchase (Jul 11, 2023)
+
 ## v1.62 (2026-12-27)
 - New 14" MacBook Pro (M1 Pro, Late 2021, Space Gray) at Station 1: closed, standing on its long edge in a black VICOODA vertical stand, on the desk under the iPad tray
 - MacBook card: chip, display, ports, size and weight, stand, spot

@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.62)
+# Lou's Room & Desk (v1.63)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -41,7 +41,7 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
 
 ## Station 1 Laptop (v1.62, section 5h)
-14" MacBook Pro (M1 Pro, Late 2021, Space Gray; 312.6 x 221.2 x 15.5 mm) closed in clamshell mode, standing on its long edge in a black VICOODA vertical stand on the desk under the iPad tray, broad face toward the chair. Tap for its card. Part of the Stations layer.
+16" MacBook Pro (M1 Pro 10-core CPU / 16-core GPU, 16 GB, 1 TB, Late 2021, Space Gray; 355.7 x 248.1 x 16.8 mm) closed in clamshell mode, standing on its long edge in a black VICOODA vertical stand on the desk under the iPad tray, broad face toward the chair. Tap for its card. Part of the Stations layer.
 
 ## Server Network (v1.61)
 The server-shelf Deco XE75 is a satellite with Ethernet backhaul. Its three ports: the wall jack (backhaul to the main Deco), the HP printer, and the TL-SG108 switch. The switch feeds the DS218+, Home Assistant Green, Starling Home Hub and the desk. Recorded on the Deco, switch, printer and Starling cards (no cables modeled yet).
