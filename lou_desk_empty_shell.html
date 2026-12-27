@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.73 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.74 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1571,7 +1571,8 @@
             specs: [['Front', 'USB-C 3.2 Gen 2, USB-A 3.2 Gen 1 with PowerShare'],
                     ['Rear', '2 × DisplayPort 1.4, HDMI 2.0, USB-C (DP 1.4 Alt Mode), 2 × Thunderbolt 4, 2 × USB-A 3.2 Gen 1, Gigabit Ethernet, power in'],
                     ['Connects', 'Work MacBook Pro 16", M3, 36 GB'], ['Displays', 'Up to four 4K on Dell PCs; on a Mac, up to dual 4K @ 60 Hz or single 5K, extended mode needs a workaround (no MST)'],
-                    ['Charging', 'Up to 90 W to the MacBook (130 W is Dell-only)'],
+                    ['Charging', 'Up to 90 W to the MacBook (130 W is Dell-only)'], ['Drives', 'Both Station 2 screens: curved 34" ultrawide + LG 24"'],
+                    ['Mac setup', 'For two separate desktops, plug one screen into DisplayPort/HDMI and the other into the rear Thunderbolt 4 or USB-C (DP Alt) port, not both into DP/HDMI'],
                     ['Size', '205 × 90 × 29 mm, about 650 g'], ['Spot', 'Left Alex, knee-space side panel, under the desk']]
           },
           tbDock: {
@@ -1637,13 +1638,13 @@
           uw2: {
             icon: 'display', kicker: 'Station 2 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
             role: 'Creative screen. Drag the slider to set its height.',
-            specs: [['Size', '~0.86 × 0.37 m panel'], ['Mount', 'PUTORSEN dual arm, lower arm'], ['Spot', 'Window wing']],
+            specs: [['Size', '~0.86 × 0.37 m panel'], ['Source', 'Work MacBook Pro via the Dell WD22TB4 dock'], ['Mount', 'PUTORSEN dual arm, lower arm'], ['Spot', 'Window wing']],
             adjust: { rig: 's2', min: 0.965, max: 1.15 }, power: true
           },
           lg: {
             icon: 'display', kicker: 'Station 2 · Display', title: 'LG 24" monitor', model: '24" flat panel',
             role: 'Second screen on the upper PUTORSEN arm. Drag the slider to set its height.',
-            specs: [['Size', '~0.56 × 0.34 m'], ['Mount', 'PUTORSEN dual arm, upper arm'], ['Spot', 'Window wing, toward the corner']], power: true,
+            specs: [['Size', '~0.56 × 0.34 m'], ['Source', 'Work MacBook Pro via the Dell WD22TB4 dock'], ['Mount', 'PUTORSEN dual arm, upper arm'], ['Spot', 'Window wing, toward the corner']], power: true,
             adjust: { rig: 'lg', min: 0.95, max: 1.6 }
           },
           ipadL: {

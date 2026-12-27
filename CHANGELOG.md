@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.74 (2026-12-27)
+- Dell WD22TB4 card: drives both Station 2 screens; Mac setup tip (one screen on DisplayPort/HDMI, the other on the rear Thunderbolt 4 or USB-C port, so macOS can extend instead of mirror)
+- Curved ultrawide and LG 24" cards: source is the work MacBook Pro via the Dell dock
+
 ## v1.73 (2026-12-27)
 - Work MacBook Pro on the Dell dock card corrected to 36 GB (was 32 GB)
 
