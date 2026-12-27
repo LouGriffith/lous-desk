@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.85 (2026-12-27)
+- LG 24" at Station 2 runs on the Dell dock's HDMI (Lou's plan), in the wiring guide and on the LG 24 and dock cards
+
 ## v1.84 (2026-12-27)
 - Confirmed: both desktops drive their station's LG 38WK95C-W over DisplayPort (Legion at Station 1, Aurora at Station 2), in the wiring guide and on the monitor cards
 - Station 2 Mac plan revised to fit: the Dell dock's USB-C (DP Alt) goes to the LG 38's USB-C input and its DisplayPort to the LG 24 (the Aurora holds the LG 38's only DP input)
