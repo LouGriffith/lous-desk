@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.88 (2026-12-27)
+- "Wheeljack" in the Deco app is the MacBook Pro 16 M1 Pro, wired through the Belkin dock: Belkin host and the MacBook's network now confirmed in the wiring guide and on the MacBook and Belkin cards
+
 ## v1.87 (2026-12-27)
 - Wiring guide: planned second 5-port switch for Station 2 (HP printer, Dell WD22TB4, Aurora R7, all wired), shown as "planned" (new blue marking) with an uplink suggestion
 - Wiring guide: wired-client table matched against the Deco app (HA Green, Starling, printer, Legion match; Wheeljack, CPCRTNL217192B, Aqara M3, Homey, HDHomeRun still to identify); to-confirm list updated

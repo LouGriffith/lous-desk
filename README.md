@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.87)
+# Lou's Room & Desk (v1.88)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
