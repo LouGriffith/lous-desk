@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.89 (2026-12-27)
+- "CPCRTNL217192B" in the Deco app marked as very likely the UGREEN DXP2800 (by elimination) in the wiring guide and on the NAS card; Station 1 desk network otherwise fully confirmed
+
 ## v1.88 (2026-12-27)
 - "Wheeljack" in the Deco app is the MacBook Pro 16 M1 Pro, wired through the Belkin dock: Belkin host and the MacBook's network now confirmed in the wiring guide and on the MacBook and Belkin cards
 
