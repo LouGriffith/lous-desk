@@ -87,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.45 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.46 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -154,7 +154,7 @@
       <div class="px-2 pt-1 pb-2 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Power</div>
         <button id="allpower-toggle" class="menu-row" role="switch">
           <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span>
-          <span class="name">All screens</span>
+          <span class="name">All devices</span>
           <span id="allpower-dot" class="sw bg-slate-400"></span>
         </button>
     </div>
@@ -693,8 +693,8 @@
         // 34" 21:9 curved panel: ~0.86m wide x 0.37m tall, 1900R curve
         var UW_R = 1.9, UW_W = 0.86, UW_H = 0.37, UW_THETA = UW_W / UW_R;
         // v1.37: power state for every screen (saved per browser)
-        var SCREEN_KEYS = ['uw1', 'uw2', 'lg', 'ipadL', 'ipadR', 'tv'];
-        var POWER = { uw1: false, uw2: false, lg: false, ipadL: false, ipadR: false, tv: false };   // v1.38: everything off by default
+        var SCREEN_KEYS = ['uw1', 'uw2', 'lg', 'ipadL', 'ipadR', 'tv', 'printer'];   // v1.46: printer joins All devices
+        var POWER = { uw1: false, uw2: false, lg: false, ipadL: false, ipadR: false, tv: false, printer: false };   // v1.38: everything off by default
         try { var savedP = JSON.parse(localStorage.getItem('lousDesk.power.v2') || 'null'); if (savedP) Object.keys(POWER).forEach(function (k) { if (typeof savedP[k] === 'boolean') POWER[k] = savedP[k]; }); } catch (e) {}
         function savePower() { try { localStorage.setItem('lousDesk.power.v2', JSON.stringify(POWER)); } catch (e) {} }
         // Station 2 ultrawide content: a dark video-editing timeline (generic)
@@ -1103,15 +1103,32 @@
           }
         });
         cyl(0.04, 0.04, 0.11, mat(0x2f7fb5, { roughness: 0.5 }), 0.14, SH[1] + bt / 2 + 0.055, 0.03, bookcase, 18); // mug
-        // Epson all-in-one printer on the top compartment (black/dark grey, scanner lid, paper out tray)
-        var printer = grp(0, SH[2] + bt / 2, 0.03, 0, bookcase);
+        // v1.46: HP ENVY Photo 7800 series all-in-one (ENVY Photo 7855: 454 W x 410 D x 161 H mm), glossy
+        // black with an ADF on top, a 2.65" touchscreen on the front and a front output tray. It's deeper
+        // than the 30 cm shelf, so it overhangs the front edge a little, as in the photo.
+        var PR = { w: 0.454, d: 0.41, h: 0.161 };
+        var printer = grp(0, SH[2] + bt / 2, BK.d / 2 - PR.d / 2 + 0.07, 0, bookcase);
         printer.userData.hw = 'printer';
-        box(0.42, 0.17, 0.33, mat(0x1d1e21, { roughness: 0.5 }), 0, 0.085, 0, printer);           // body
-        box(0.42, 0.03, 0.33, mat(0x5b5e64, { roughness: 0.35, metalness: 0.2 }), 0, 0.185, 0, printer); // scanner lid
-        box(0.16, 0.05, 0.004, mat(0x0b0b0d, { roughness: 0.1, metalness: 0.4 }), -0.08, 0.13, 0.167, printer); // control panel
-        box(0.03, 0.03, 0.004, new THREE.MeshStandardMaterial({ color: 0x9ad0ff, emissive: 0x9ad0ff, emissiveIntensity: 0.6 }), 0.12, 0.13, 0.168, printer);
-        box(0.3, 0.008, 0.12, mat(0x2a2b2f), 0, 0.06, 0.2, printer);                              // paper output tray
-        box(0.21, 0.003, 0.15, mat(0xf4f4f2), 0, 0.066, 0.2, printer);                            // a printed page
+        var prBlack = mat(0x111214, { roughness: 0.25, metalness: 0.2 });
+        box(PR.w, PR.h - 0.035, PR.d, prBlack, 0, (PR.h - 0.035) / 2, 0, printer);               // body
+        box(PR.w - 0.01, 0.022, PR.d - 0.02, mat(0x1b1c1f, { roughness: 0.3 }), 0, PR.h - 0.024, 0, printer); // scanner lid
+        box(0.30, 0.016, 0.16, mat(0x232428, { roughness: 0.45 }), 0.03, PR.h - 0.005, -0.06, printer);       // ADF
+        box(0.24, 0.006, 0.12, mat(0x2b2c30), 0.03, PR.h + 0.006, -0.05, printer);                // ADF input tray
+        box(0.18, 0.004, 0.06, mat(0x2b2c30), 0.03, PR.h - 0.012, 0.05, printer);                 // ADF output lip
+        var prPanel = grp(0.11, PR.h - 0.06, PR.d / 2 + 0.004, 0, printer); prPanel.rotation.x = -0.35;   // tilted front panel
+        box(0.17, 0.065, 0.012, prBlack, 0, 0, 0, prPanel);
+        var prScreenOff = mat(0x050507, { roughness: 0.1, metalness: 0.4 });
+        var prScreenTex = tex(256, 160, function (g, w, h) {
+          g.fillStyle = '#f4f7fb'; g.fillRect(0, 0, w, h);
+          g.fillStyle = '#2b6fd6'; g.fillRect(0, 0, w, 26);
+          [['#2fa36b', 20], ['#c0507a', 100], ['#7a5cc7', 180]].forEach(function (c) { g.fillStyle = c[0]; rr(g, c[1], 52, 58, 72, 8); });
+        });
+        var prScreenOn = new THREE.MeshStandardMaterial({ map: prScreenTex, emissive: 0xffffff, emissiveMap: prScreenTex, emissiveIntensity: 0.7, roughness: 0.2 });
+        var prScreen = box(0.085, 0.045, 0.002, prScreenOff, 0.025, 0, 0.007, prPanel);       // 2.65" touchscreen
+        cyl(0.007, 0.007, 0.003, mat(0x3a3b40), -0.065, 0, 0.007, prPanel, 14).rotation.x = Math.PI / 2;  // power button
+        box(PR.w - 0.06, 0.008, 0.16, mat(0x1d1e21), 0, 0.05, PR.d / 2 + 0.06, printer);          // output tray (extended)
+        box(0.2, 0.003, 0.14, mat(0xf4f4f2), 0, 0.056, PR.d / 2 + 0.06, printer);                 // a printed photo
+
         bookcase.userData.hw = 'bookcase';
 
         // =====================================================================
@@ -1136,9 +1153,9 @@
         };
         var HARDWARE = {
           printer: {
-            icon: 'printer', kicker: 'Office · Printer', title: 'Epson all-in-one printer', model: 'Print / scan / copy (model TBD)',
-            role: 'Office printer on the bookcase by the window wing.',
-            specs: [['Size', '~0.42 × 0.33 × 0.20 m (as modeled)'], ['Spot', 'Bookcase, top compartment']]
+            icon: 'printer', kicker: 'Office · Printer', title: 'HP ENVY Photo 7800', model: 'All-in-One Printer series',
+            role: 'Print, scan, copy, fax and photo printing on the bookcase.',
+            specs: [['Size', '454 × 410 × 161 mm (ENVY Photo 7855)'], ['Print speed', 'Up to 15 ppm black / 10 ppm color'], ['Display', '2.65" color touchscreen'], ['Spot', 'Bookcase, top compartment']], power: true
           },
           bookcase: {
             icon: 'books', kicker: 'Office · Furniture', title: 'Bookcase', model: 'Dark espresso, 3 shelves',
@@ -1348,6 +1365,7 @@
           else if (key === 'uw2') hwGroups.uw2 = buildS2Rig(S2_Y);
           else if (key === 'lg') lgScreen.material = on ? lgOnMat : lgOffMat;
           else if (key === 'ipadL' || key === 'ipadR') ipadDisplays[key].material = on ? ipadOnMat : ipadOffMat;
+          else if (key === 'printer') prScreen.material = on ? prScreenOn : prScreenOff;
           else if (key === 'tv') {
             if (instant) { if (on) { drawTvHome(tvCtx, tvCanvas.width, tvCanvas.height, 1); tvTex.needsUpdate = true; tvScreen.material = tvOnMat; } else tvScreen.material = tvOffMat; }
             else { tvScreen.material = tvOnMat; tvAnim = { on: on, start: performance.now() }; }
@@ -1367,7 +1385,7 @@
         }
         hwPower.addEventListener('click', function () { if (HARDWARE[hwCurrent] && HARDWARE[hwCurrent].power) setPower(hwCurrent, !POWER[hwCurrent]); });
         // apply saved states without animation
-        ['lg', 'ipadL', 'ipadR', 'tv'].forEach(function (k) { setPower(k, POWER[k], true); });
+        ['lg', 'ipadL', 'ipadR', 'tv', 'printer'].forEach(function (k) { setPower(k, POWER[k], true); });
 
         // ---- v1.40 hamburger menu + all-screens power ----
         var menuBtn = document.getElementById('menu-btn'), menuPanel = document.getElementById('menu-panel');

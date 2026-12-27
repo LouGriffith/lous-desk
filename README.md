@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.45)
+# Lou's Room & Desk (v1.46)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -42,14 +42,14 @@ Tap either curved ultrawide to open its card with a **Height** slider. Dragging 
 
 ## Bookshelf + Printer (v1.43, section 5d, `bookGroup`)
 - Dark espresso 3-shelf bookcase (~30" x 42" x 12") just past the end of the window wing, back against the wall behind it (`JOG_Z` 2.04, x -0.8 to 0.44), front facing the chair; the window wall now ends at that wall
-- Epson all-in-one printer (model TBD) in the top compartment; rows of books on the two lower shelves and a mug
+- HP ENVY Photo 7800 series all-in-one (454 x 410 x 161 mm, ADF on top, 2.65" touchscreen, overhangs the 30 cm shelf a little) in the top compartment, with a power button on its card; rows of books on the two lower shelves and a mug
 - Both have tap cards (printer and books icons); `Bookshelf` switch in the ☰ menu
 
 ## Hardware Info Cards (v1.23)
 Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
 
 ## Controls
-- **☰ menu + 👁 views:** two buttons — top right on desktop (👁 left of ☰); on phones (≤640px wide) larger 56px buttons sit bottom-left (☰ then 👁) and their panels open upward. The 👁 panel lists the camera views (Overview, Station 1, Station 2, Station 3 · Mac mini, Server, Bookshelf) with icons; picking one flies the camera and closes the panel. Only one panel is open at a time. opens a panel of switches with icons: Desk, Chair, Stations, Server (show/hide), plus **All screens** power. All screens shows on if any screen is on; tapping it turns everything off, or everything on if all are off (the TV plays its power-on animation).
+- **☰ menu + 👁 views:** two buttons — top right on desktop (👁 left of ☰); on phones (≤640px wide) larger 56px buttons sit bottom-left (☰ then 👁) and their panels open upward. The 👁 panel lists the camera views (Overview, Station 1, Station 2, Station 3 · Mac mini, Server, Bookshelf) with icons; picking one flies the camera and closes the panel. Only one panel is open at a time. opens a panel of switches with icons: Desk, Chair, Stations, Server (show/hide), plus **All devices** power (screens + printer). It shows on if anything is on; tapping it turns everything off, or everything on if all are off (the TV plays its power-on animation).
 - The chair starts hidden (`Show Chair` brings it back).
 - On narrow or portrait screens the camera presets pull straight back from their target (`fitPos()`, up to 3.2x) so the whole station fits; rotating the phone re-frames the last preset.
 - **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, `Hide/Show Stations`, and `Hide/Show Server` (independent of the desk).

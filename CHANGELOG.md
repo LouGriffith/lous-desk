@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.46 (2026-12-27)
+- Printer corrected to the **HP ENVY Photo 7800 All-in-One series** (was a placeholder "Epson"): glossy black body at ENVY Photo 7855 size (454 x 410 x 161 mm), ADF and tray on top, tilted front panel with a 2.65" touchscreen and power button, extended output tray with a photo; overhangs the 30 cm shelf like the photo
+- Printer card updated (model, size, up to 15/10 ppm, touchscreen) and gets a power button; the touchscreen lights up when on
+- Menu power switch renamed **All devices** and now includes the printer
+
 ## v1.45 (2026-12-27)
 - New views in the 👁 panel: **Station 3 · Mac mini** (low, square-on to the Mac mini on the middle Alex, under the desk corner) and **Bookshelf** (bookcase + Epson printer from the chair side), each with an icon
 - Floating station/server tags now show only in the Overview, so they don't block the close-up views
