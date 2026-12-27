@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.21 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.22 · Stations + server space · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -139,7 +139,7 @@
           overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
           station1: { pos: new THREE.Vector3(0.78, 1.32, 0.98), target: new THREE.Vector3(0.62, 1.0, -0.5) },  // chair view of Station 1
           station2: { pos: new THREE.Vector3(1.6, 1.4, 0.8), target: new THREE.Vector3(-0.55, 1.05, 0.62) },  // chair view of Station 2
-          server:   { pos: new THREE.Vector3(-0.15, 0.55, 0.55), target: new THREE.Vector3(-0.68, 0.2, -0.28) }  // crouched view under the window wing
+          server:   { pos: new THREE.Vector3(0.35, 0.6, 0.85), target: new THREE.Vector3(-0.40, 0.18, 0.25) }  // crouched view under the window wing
         };
 
         var camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 60);
@@ -775,12 +775,13 @@
 
         // v1.20: the shelves are two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0):
         // all-steel, pewter powder coat, perforated triangular platform 20" x 11.5" x 5" tall
-        // (0.508 x 0.292 x 0.127m), 40 lb capacity. The 20" long side sits on the window wall and the
-        // right angle points out toward the chair, so one short side runs along the corner Alex.
+        // (0.508 x 0.292 x 0.127m), 40 lb capacity.
         var ALLSOP_H = 0.127;
-        var SR = new THREE.Vector2(-0.526, -0.258);                 // right-angle corner (by the Alex)
-        var SA = new THREE.Vector2(-0.78, -0.512);                  // wall end, back (corner side)
-        var SB = new THREE.Vector2(-0.78, -0.004);                  // wall end, front
+        // v1.22: moved forward so the 20" front edge continues the corner Alex's front face toward
+        // the window wall (the line Lou marked); the right angle points back into the gap.
+        var SR = new THREE.Vector2(-0.522, 0.131);                  // right-angle corner (back)
+        var SA = new THREE.Vector2(-0.163, 0.131);                  // front edge, Alex end
+        var SB = new THREE.Vector2(-0.522, 0.490);                  // front edge, window end
         function insetPt(p, k) {                                    // pull a corner toward the centroid
           var c = new THREE.Vector2((SR.x + SA.x + SB.x) / 3, (SR.y + SA.y + SB.y) / 3);
           return p.clone().lerp(c, k);
@@ -819,15 +820,27 @@
         var TOP = 2 * ALLSOP_H + 0.004;   // upper platform surface
         var LOW = ALLSOP_H + 0.004;       // lower platform surface
 
-        // TP-Link Deco mesh unit: white cylinder with a dark grey top and a green status LED
-        // v1.17 (top-down photo): Deco sits at the front-left corner of the top tier
-        cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), -0.70, TOP + 0.095, -0.17, serverGroup, 32);
-        cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), -0.70, TOP + 0.191, -0.17, serverGroup, 32);
-        led(0x22ff66, -0.659, TOP + 0.008, -0.129);
+        // v1.22: everything lines up with the stands' front edge (direction FRONT_DIR, facing the chair)
+        var FRONT_RY = -Math.PI / 4;                                  // local +x -> toward the chair, local z -> along the edge
+        var MID = new THREE.Vector2((SA.x + SB.x) / 2, (SA.y + SB.y) / 2);
+        function onStand(along, depth) {                              // along: + toward the window end; depth: back from the edge
+          return new THREE.Vector2(MID.x - 0.7071 * along - 0.7071 * depth, MID.y + 0.7071 * along - 0.7071 * depth);
+        }
+        function ledIn(g, color, x, y, z, s2) {
+          var m = new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 1.6 });
+          box(s2 || 0.006, s2 || 0.006, 0.004, m, x, y, z, g);
+        }
 
-        // Synology DS218+ (108 W x 165 H x 233 D mm), front facing the chair (+x)
-        // v1.17: long side runs parallel to (and against) the corner Alex, front toward the chair
-        var nas = grp(-0.66, TOP, -0.308, -Math.PI / 4, serverGroup);
+        // TP-Link Deco mesh unit: white cylinder, dark grey top, green status LED (window end, top stand)
+        var decoP = onStand(0.12, 0.075);
+        var deco = grp(decoP.x, TOP, decoP.y, FRONT_RY, serverGroup);
+        cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), 0, 0.095, 0, deco, 32);
+        cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), 0, 0.191, 0, deco, 32);
+        ledIn(deco, 0x22ff66, 0.057, 0.008, 0);
+
+        // Synology DS218+ (108 W x 165 H x 233 D mm) on the middle of the top stand, front toward the chair
+        var nasP = onStand(-0.02, 0.1265);
+        var nas = grp(nasP.x, TOP, nasP.y, FRONT_RY, serverGroup);
         box(0.233, 0.165, 0.108, mat(0x141416, { roughness: 0.35, metalness: 0.2 }), 0, 0.0825, 0, nas);
         box(0.004, 0.15, 0.1, mat(0x050506, { roughness: 0.08, metalness: 0.5 }), 0.1175, 0.0825, 0, nas); // glossy front
         [0.145, 0.125, 0.105, 0.085].forEach(function (ly) {    // STATUS / LAN / DISK 1 / DISK 2
@@ -837,19 +850,22 @@
         var blue = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x3b82f6, emissiveIntensity: 1.8 });
         box(0.004, 0.008, 0.006, blue, 0.12, 0.03, -0.042, nas);                                     // power
 
-        // TP-Link gigabit desktop switch (blue metal), ports facing the chair
-        var sw = grp(-0.72, LOW, -0.258, 0, serverGroup);
+        // TP-Link gigabit desktop switch (blue metal), parallel to the front edge, ports facing the chair
+        var swP = onStand(0, 0.07);
+        var sw = grp(swP.x, LOW, swP.y, FRONT_RY, serverGroup);
         box(0.12, 0.03, 0.29, mat(0x1f3a5f, { metalness: 0.6, roughness: 0.4 }), 0, 0.015, 0, sw);
         for (var pi = 0; pi < 10; pi++) {
           box(0.004, 0.012, 0.016, 0x0a0a0c, 0.061, 0.014, -0.115 + pi * 0.025, sw);              // RJ45 ports
-          if (pi % 3 !== 2) led(0x22ff66, -0.72 + 0.062, LOW + 0.025, -0.258 - 0.115 + pi * 0.025, 0.004);
+          if (pi % 3 !== 2) ledIn(sw, 0x22ff66, 0.062, 0.025, -0.115 + pi * 0.025, 0.004);
         }
         // Home Assistant Green sitting on the switch
-        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), -0.725, LOW + 0.046, -0.27, serverGroup);
-        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), -0.725, LOW + 0.063, -0.27, serverGroup);
-        led(0xffffff, -0.668, LOW + 0.05, -0.27);
-        // White power brick / PoE injector on the lower tier
-        box(0.09, 0.035, 0.06, mat(0xf4f4f2), -0.605, LOW + 0.0175, -0.26, serverGroup);
+        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), 0, 0.046, 0, sw);
+        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), 0, 0.063, 0, sw);
+        ledIn(sw, 0xffffff, 0.057, 0.05, 0);
+        // White power brick / PoE injector behind the switch, same direction
+        var brickP = onStand(0, 0.18);
+        var brick = grp(brickP.x, LOW, brickP.y, FRONT_RY, serverGroup);
+        box(0.06, 0.035, 0.09, mat(0xf4f4f2), 0, 0.0175, 0, brick);
 
         // Mac mini (197 x 197 x 36mm, silver) on top of the middle Alex, between its desk legs
         var macMini = grp(-0.22, DRAWER_H, -0.22, Math.PI / 4, serverGroup);
@@ -859,13 +875,14 @@
         var macLed = serverGroup.children[serverGroup.children.length - 1];
         macMini.add(macLed); macLed.position.set(0.07, 0.02, 0.1695);
 
-        // v1.18: surge protector sits on the carpet under the lower stand, along the wall
-        var surge = grp(-0.70, 0, -0.26, 0, serverGroup);
+        // Surge protector on the carpet under the lower stand, parallel to the front edge
+        var surgeP = onStand(0, 0.05);
+        var surge = grp(surgeP.x, 0, surgeP.y, FRONT_RY, serverGroup);
         box(0.06, 0.038, 0.36, mat(0xf4f4f2, { roughness: 0.6 }), 0, 0.019, 0, surge);
         for (var oi = 0; oi < 6; oi++) {
           box(0.024, 0.003, 0.03, 0x2a2b2f, 0, 0.039, -0.14 + oi * 0.055, surge);                  // outlets
         }
-        led(0xff5533, -0.70 + 0.031, 0.025, -0.26 + 0.165);                                          // power switch light
+        ledIn(surge, 0xff5533, 0.031, 0.025, 0.165);                                                 // power switch light
 
         // Cables: removed in v1.21 (to be added later); cable() helper kept for that
         function cable(color, pts) {
@@ -875,7 +892,7 @@
           serverGroup.add(m);
         }
 
-        stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.66, 0.6, -0.26);
+        stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.40, 0.6, 0.25);
         serverGroup.add(stationsGroup.children[stationsGroup.children.length - 1]);   // move the tag here
 
         // =====================================================================

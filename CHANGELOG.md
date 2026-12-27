@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.22 (2026-12-26)
+- Moved the stacked Allsop stands forward to the line Lou marked: the 20" front edge now continues the corner Alex's front face toward the window wall, right angle pointing back
+- Switch (with Home Assistant Green), power brick and surge protector rotated parallel to that front edge; Deco and DS218+ re-placed on the top stand
+- New `onStand()` / `ledIn()` helpers place gear relative to the stands' front edge; LEDs now live inside each device group
+- `Server` camera preset and tag moved to the new spot
+
 ## v1.21 (2026-12-26)
 - Removed all modeled power and network cables from the server space (to be added later); the `cable()` helper stays in place
 
