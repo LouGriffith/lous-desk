@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.47 (2026-12-27)
+- LG 24" card now has the Height slider and Reset (range 0.95–1.6 m, default 1.34 m); the monitor moves and its upper PUTORSEN gas arm rebuilds from the fixed collar (new `buildLgRig()`)
+- LG height is saved per browser with the ultrawide heights; the readout shows inches above the desk and vs. the default
+
 ## v1.46 (2026-12-27)
 - Printer corrected to the **HP ENVY Photo 7800 All-in-One series** (was a placeholder "Epson"): glossy black body at ENVY Photo 7855 size (454 x 410 x 161 mm), ADF and tray on top, tilted front panel with a 2.65" touchscreen and power button, extended output tray with a photo; overhangs the 30 cm shelf like the photo
 - Printer card updated (model, size, up to 15/10 ppm, touchscreen) and gets a power button; the touchscreen lights up when on

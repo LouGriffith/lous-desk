@@ -87,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.46 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.47 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -873,7 +873,8 @@
         var S2_X = -0.5, S2_Y = 1.101, S2_Z = WING_END - UW_W / 2 - 0.01;   // v1.35 default: 4 in above the original 1.0
         var S2_DEFAULT_Y = S2_Y;
 
-        var lgFlat = grp(-0.58, 1.34, 0.02, Math.PI / 2 - 0.3, stationsGroup);
+        var LG_Y = 1.34, LG_DEFAULT_Y = 1.34;                            // v1.47: adjustable
+        var lgFlat = grp(-0.58, LG_Y, 0.02, Math.PI / 2 - 0.3, stationsGroup);
         box(0.56, 0.34, 0.03, 0x141418, 0, 0, 0, lgFlat);
         var lgScreen = box(0.54, 0.31, 0.004, mat(0x060608, { roughness: 0.12, metalness: 0.45 }), 0, 0.005, 0.016, lgFlat);
         var lgOffMat = lgScreen.material;
@@ -920,8 +921,19 @@
           buildInto = null;
           return s2Rig;
         }
-        var flatBack = new THREE.Vector3(-0.58 - 0.055 * Math.sin(Math.PI / 2 - 0.3), 1.34, 0.02 - 0.055 * Math.cos(Math.PI / 2 - 0.3));
-        gasArm(POLE2, top + POLE2_H - 0.06, flatBack);                                             // upper -> LG flat
+        // v1.47: the LG moves with the height slider; its upper gas arm rebuilds from the fixed collar
+        var lgArm = null;
+        function buildLgRig(y) {
+          LG_Y = y;
+          lgFlat.position.y = y;
+          if (lgArm) stationsGroup.remove(lgArm);
+          lgArm = new THREE.Group(); stationsGroup.add(lgArm);
+          buildInto = lgArm;
+          var flatBack = new THREE.Vector3(-0.58 - 0.055 * Math.sin(Math.PI / 2 - 0.3), y, 0.02 - 0.055 * Math.cos(Math.PI / 2 - 0.3));
+          gasArm(POLE2, top + POLE2_H - 0.06, flatBack);                                           // upper -> LG flat
+          buildInto = null;
+          return lgFlat;
+        }
         stationTag('Station 2 · Creative', 'rgba(217,119,87,.9)', -0.45, 1.62, (0.02 + S2_Z) / 2);
 
         // =====================================================================
@@ -1176,8 +1188,9 @@
           },
           lg: {
             icon: 'display', kicker: 'Station 2 · Display', title: 'LG 24" monitor', model: '24" flat panel',
-            role: 'Second screen on the upper PUTORSEN arm.',
-            specs: [['Size', '~0.56 × 0.34 m'], ['Mount', 'PUTORSEN dual arm, upper arm'], ['Spot', 'Window wing, toward the corner']], power: true
+            role: 'Second screen on the upper PUTORSEN arm. Drag the slider to set its height.',
+            specs: [['Size', '~0.56 × 0.34 m'], ['Mount', 'PUTORSEN dual arm, upper arm'], ['Spot', 'Window wing, toward the corner']], power: true,
+            adjust: { rig: 'lg', min: 0.95, max: 1.6 }
           },
           ipadL: {
             icon: 'tablet', kicker: 'Station 1 · Tablet', title: 'iPad Pro 12.9" (left)', model: '2020 iPad Pro, portrait',
@@ -1249,8 +1262,9 @@
         function clampH(key, y) { var a = HARDWARE[key].adjust; return Math.min(a.max, Math.max(a.min, y)); }
         buildS1Rig(typeof savedH.s1 === 'number' ? clampH('uw1', savedH.s1) : S1_DEFAULT_Y);
         buildS2Rig(typeof savedH.s2 === 'number' ? clampH('uw2', savedH.s2) : S2_DEFAULT_Y);
+        buildLgRig(typeof savedH.lg === 'number' ? clampH('lg', savedH.lg) : LG_DEFAULT_Y);
         function saveHeights() {
-          try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y })); } catch (e) {}
+          try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
         var hwGroups = { printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
@@ -1282,7 +1296,7 @@
           if (info.adjust) {
             var sl = document.getElementById('hw-slider');
             sl.min = info.adjust.min; sl.max = info.adjust.max; sl.step = 0.005;
-            sl.value = info.adjust.rig === 's1' ? S1_Y : S2_Y;
+            sl.value = info.adjust.rig === 's1' ? S1_Y : info.adjust.rig === 'lg' ? LG_Y : S2_Y;
             updateHeightLabel(+sl.value);
             adj.classList.remove('hidden');
           } else {
@@ -1301,13 +1315,15 @@
         }
         function updateHeightLabel(y) {
           var aboveIn = (y - top) / 0.0254;
-          var deltaIn = (y - (hwCurrent === 'uw1' ? 1.03 : 1.0)) / 0.0254;
+          var deltaIn = (y - (hwCurrent === 'uw1' ? 1.03 : hwCurrent === 'lg' ? LG_DEFAULT_Y : 1.0)) / 0.0254;
           document.getElementById('hw-height').textContent = aboveIn.toFixed(1) + '" above desk (' + (deltaIn >= 0 ? '+' : '') + deltaIn.toFixed(1) + '" vs. original)';
         }
         function setRigHeight(y) {
           var info = HARDWARE[hwCurrent];
           if (!info || !info.adjust) return;
-          if (info.adjust.rig === 's1') hwGroups.uw1 = buildS1Rig(y); else hwGroups.uw2 = buildS2Rig(y);
+          if (info.adjust.rig === 's1') hwGroups.uw1 = buildS1Rig(y);
+          else if (info.adjust.rig === 'lg') hwGroups.lg = buildLgRig(y);
+          else hwGroups.uw2 = buildS2Rig(y);
           updateHeightLabel(y);
           outlineHw(hwCurrent);
           saveHeights();
@@ -1431,7 +1447,7 @@
         document.getElementById('hw-reset').addEventListener('click', function () {
           var info = HARDWARE[hwCurrent];
           if (!info || !info.adjust) return;
-          var d = info.adjust.rig === 's1' ? S1_DEFAULT_Y : S2_DEFAULT_Y;
+          var d = info.adjust.rig === 's1' ? S1_DEFAULT_Y : info.adjust.rig === 'lg' ? LG_DEFAULT_Y : S2_DEFAULT_Y;
           hwSlider.value = d;
           setRigHeight(d);
         });

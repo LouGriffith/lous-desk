@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.46)
+# Lou's Room & Desk (v1.47)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -38,7 +38,7 @@ Under the window wing, beside the corner Alex (front edges lined up):
 Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or right iPad (each has its own card), or the Samsung TV — and use the **power button** in its card. Everything starts off. Station 2's ultrawide shows a generic editing timeline when on; the LG shows a light reference panel. The TV powers on with a smart-TV style wake-up (dark panel, soft blue glow blooming from the center, then the home screen fades up — no brand logo) and powers off by dimming and collapsing to the center. Power states are remembered per browser.
 
 ## Monitor Height Slider (v1.36)
-Tap either curved ultrawide to open its card with a **Height** slider. Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
+Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
 
 ## Bookshelf + Printer (v1.43, section 5d, `bookGroup`)
 - Dark espresso 3-shelf bookcase (~30" x 42" x 12") just past the end of the window wing, back against the wall behind it (`JOG_Z` 2.04, x -0.8 to 0.44), front facing the chair; the window wall now ends at that wall
