@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.79)
+# Lou's Room & Desk (v1.80)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -41,7 +41,7 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
 
 ## Google Home Hubs (v1.76, reshaped v1.77, Station 1 added v1.78, section 5m)
-Two hubs share one `homeHub()` builder and one live clock texture: one under the Station 1 ultrawide (dark frame sticker over its white bezel), one under the Station 2 LG. Both ultrawides are the LG 38WK95C-W (since v1.79).
+One hub, under the Station 1 ultrawide (dark frame sticker over its white bezel), built by `homeHub()` with a live clock texture. The Station 2 hub was removed in v1.80. Both ultrawides are the LG 38WK95C-W (since v1.79).
 Google Home Hub (now Nest Hub; Charcoal, about 178 x 118 x 67 mm) on the window wing under the LG 38WK95C-W: rounded fabric speaker pod low behind a white-bezeled, rounded-corner screen whose bottom edge nearly touches the desk, so the display seems to float. Its screen is a live clock (the viewer's local time and date, redrawn every 15 s). Tap for its card.
 
 ## Station 2 Dock (v1.70, section 5l)

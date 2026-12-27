@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.80 (2026-12-27)
+- Removed the Google Home Hub from Station 2 (and its card); the Station 1 hub with the dark frame stays
+
 ## v1.79 (2026-12-27)
 - Station 1 ultrawide is also the LG 38WK95C-W: 880 x 367 mm panel, 2300R curve, silver front and chin, white back, with the same card as Station 2
 - Station 1 Home Hub gets Lou's dark frame sticker over its white bezel

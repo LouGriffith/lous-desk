@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.79 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.80 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1606,7 +1606,6 @@
           box(NH.w - 0.03, 0.012, NH.podR * 1.4, hubFabric, 0, 0.006, podZ, hub);                       // flat foot
           return hub;
         }
-        var nestHub = homeHub('nestHub', -0.40, S2_Z, Math.PI / 2);                                    // Station 2, under the LG 38WK95C-W, toward the chair (+x)
         var nestHub1 = homeHub('nestHub1', S1_X - 0.06, S1_Z + 0.075, 0.1, true);                     // dark frame sticker over the white bezel                           // Station 1, under the main ultrawide
 
         // =====================================================================
@@ -1636,12 +1635,6 @@
             role: 'Clock under the Station 1 ultrawide, with a dark frame sticker over the white bezel. The screen shows your local time.',
             specs: [['Display', '7" touchscreen, rounded corners, no camera'], ['Sensors', 'Ambient EQ light sensor on top'], ['Audio', 'Full-range speaker in the fabric base'],
                     ['Size', 'About 178 × 118 × 67 mm'], ['Spot', 'Main wing, under the Station 1 ultrawide']]
-          },
-          nestHub: {
-            icon: 'smarthome', kicker: 'Station 2 · Smart display', title: 'Google Home Hub', model: 'Now called Nest Hub · 7" smart display, Charcoal',
-            role: 'Clock and Google Home controls under the LG ultrawide. The screen shows your local time.',
-            specs: [['Display', '7" touchscreen, rounded corners, no camera'], ['Sensors', 'Ambient EQ light sensor on top'], ['Audio', 'Full-range speaker in the fabric base'],
-                    ['Colors', 'Chalk, Charcoal, Aqua, Sand'], ['Size', 'About 178 × 118 × 67 mm'], ['Spot', 'Window wing, under the LG 38WK95C-W']]
           },
           dellDock: {
             icon: 'outlet', kicker: 'Station 2 · Dock', title: 'Dell Thunderbolt Dock WD22TB4', model: 'Modular Thunderbolt 4 dock, black',
@@ -1804,7 +1797,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { nestHub1: nestHub1, nestHub: nestHub, dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { nestHub1: nestHub1, dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -2048,7 +2041,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock, nestHub, nestHub1);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock, nestHub1);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;
