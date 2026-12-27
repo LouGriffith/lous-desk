@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.42 (2026-12-27)
+- New 👁 eye button next to ☰ that opens a Views panel: Overview, Station 1 · Main, Station 2 · Creative, Server, each with an icon; the current view is highlighted and choosing one closes the panel
+- Bottom camera bar removed; on phones both buttons sit bottom-left (☰ then 👁) with panels opening upward, on desktop they sit top-right
+- Only one panel open at a time; tapping the scene closes both
+
 ## v1.41 (2026-12-27)
 - On phones (≤640px wide) the ☰ button moves to the bottom-left, just above the camera bar, for thumb reach; it's larger (56px) and the menu panel opens upward from it
 - Desktop keeps the ☰ button in the top-right; panel scrolls if the screen is short

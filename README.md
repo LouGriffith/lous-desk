@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.41)
+# Lou's Room & Desk (v1.42)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -44,11 +44,11 @@ Tap either curved ultrawide to open its card with a **Height** slider. Dragging 
 Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
 
 ## Controls
-- **☰ menu:** top right on desktop; on phones (≤640px wide) a larger 56px button sits bottom-left just above the camera bar, and the panel opens upward from it. opens a panel of switches with icons: Desk, Chair, Stations, Server (show/hide), plus **All screens** power. All screens shows on if any screen is on; tapping it turns everything off, or everything on if all are off (the TV plays its power-on animation).
+- **☰ menu + 👁 views:** two buttons — top right on desktop (👁 left of ☰); on phones (≤640px wide) larger 56px buttons sit bottom-left (☰ then 👁) and their panels open upward. The 👁 panel lists the camera views (Overview, Station 1, Station 2, Server) with icons; picking one flies the camera and closes the panel. Only one panel is open at a time. opens a panel of switches with icons: Desk, Chair, Stations, Server (show/hide), plus **All screens** power. All screens shows on if any screen is on; tapping it turns everything off, or everything on if all are off (the TV plays its power-on animation).
 - The chair starts hidden (`Show Chair` brings it back).
 - On narrow or portrait screens the camera presets pull straight back from their target (`fitPos()`, up to 3.2x) so the whole station fits; rotating the phone re-frames the last preset.
 - **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, `Hide/Show Stations`, and `Hide/Show Server` (independent of the desk).
-- **Camera presets (bottom bar):** `Overview`, `Station 1 · Main` (chair view of the right wing), `Station 2 · Creative` (chair view of the window wing), `Server` (crouched view under the window wing).
+- **Camera presets (👁 panel):** `Overview`, `Station 1 · Main` (chair view of the right wing), `Station 2 · Creative` (chair view of the window wing), `Server` (crouched view under the window wing).
 
 ## Running Locally
 Open `lou_desk_empty_shell.html` directly in any modern browser (internet required for Three.js and Tailwind CDNs).

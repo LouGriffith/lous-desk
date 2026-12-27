@@ -47,12 +47,18 @@
     .sw.bg-emerald-400 { background:#34d399; }
     .sw.bg-slate-400 { background:#64748b; }
     .sw.bg-emerald-400::after { left:calc(100% - 1.25rem + 2px); }
-    /* v1.41 menu placement: top-right on desktop; bottom-left above the camera bar on phones (thumb reach) */
-    #menu-btn { top:1rem; right:1rem; width:2.75rem; height:2.75rem; }
-    #menu-panel { top:4.25rem; right:1rem; width:min(16rem, calc(100vw - 2rem)); max-height:calc(100vh - 6rem); overflow-y:auto; }
+    /* v1.42 placement: desktop top-right (eye left of ☰); phones bottom-left, thumb reach (☰ then eye) */
+    #menu-btn, #views-btn { width:2.75rem; height:2.75rem; top:1rem; }
+    #menu-btn { right:1rem; }
+    #views-btn { right:4.25rem; }
+    #menu-panel, #views-panel { top:4.25rem; right:1rem; width:min(16rem, calc(100vw - 2rem)); max-height:calc(100vh - 6rem); overflow-y:auto; }
+    .preset-row.active { background:rgba(255,255,255,0.94); color:#0f172a; font-weight:600; }
+    .preset-row.active .ico { background:rgba(15,23,42,0.08); color:#0f172a; }
     @media (max-width: 640px) {
-      #menu-btn { top:auto; right:auto; left:1rem; bottom:calc(4.75rem + env(safe-area-inset-bottom)); width:3.5rem; height:3.5rem; border-radius:1.1rem; }
-      #menu-panel { top:auto; right:auto; left:1rem; bottom:calc(8.75rem + env(safe-area-inset-bottom)); max-height:calc(100vh - 12rem); }
+      #menu-btn, #views-btn { top:auto; right:auto; bottom:calc(1.25rem + env(safe-area-inset-bottom)); width:3.5rem; height:3.5rem; border-radius:1.1rem; }
+      #menu-btn { left:1rem; }
+      #views-btn { left:5.25rem; }
+      #menu-panel, #views-panel { top:auto; right:auto; left:1rem; bottom:calc(5.5rem + env(safe-area-inset-bottom)); max-height:calc(100vh - 9rem); }
     }
     .preset-btn {
       transition: all 0.16s ease;
@@ -81,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.41 · ☰ toggles · Tap screens &amp; gear · Drag to orbit</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.42 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -148,14 +154,28 @@
         </button>
     </div>
 
-    <!-- Bottom-Center Controls: camera focus bar -->
-    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 max-w-[96vw]">
-      <div class="glass rounded-2xl p-1.5 flex items-center gap-1 max-w-[96vw] overflow-x-auto">
-        <button data-preset="overview" class="preset-btn active px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Overview</button>
-        <button data-preset="station1" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Station 1 · Main</button>
-        <button data-preset="station2" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Station 2 · Creative</button>
-        <button data-preset="server" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Server</button>
-      </div>
+    <!-- v1.42: eye button with the camera views (replaces the bottom bar) -->
+    <button id="views-btn" class="glass fixed z-40 rounded-2xl text-slate-100 flex items-center justify-center" aria-label="Views" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <div id="views-panel" class="hidden glass fixed z-40 rounded-2xl p-2">
+      <div class="px-2 pt-1 pb-2 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Views</div>
+        <button data-preset="overview" class="menu-row preset-row active">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></span>
+          <span class="name">Overview</span>
+        </button>
+        <button data-preset="station1" class="menu-row preset-row">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1.5"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/></svg></span>
+          <span class="name">Station 1 · Main</span>
+        </button>
+        <button data-preset="station2" class="menu-row preset-row">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c6-2 12-2 18 0v8c-6-2-12-2-18 0z"/><line x1="12" y1="15" x2="12" y2="19"/></svg></span>
+          <span class="name">Station 2 · Creative</span>
+        </button>
+        <button data-preset="server" class="menu-row preset-row">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><line x1="8" y1="7" x2="8.01" y2="7"/><line x1="8" y1="17" x2="8.01" y2="17"/></svg></span>
+          <span class="name">Server</span>
+        </button>
     </div>
   </div>
 
@@ -1278,13 +1298,24 @@
         function setMenu(open) {
           menuPanel.classList.toggle('hidden', !open);
           menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          if (open) hideHwCard();
+          if (open) { hideHwCard(); if (typeof setViews === 'function') setViews(false); }
         }
         menuBtn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(menuPanel.classList.contains('hidden')); });
         ['pointerdown', 'touchstart'].forEach(function (ev) {
           menuPanel.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
         });
-        renderer.domElement.addEventListener('pointerdown', function () { setMenu(false); });
+        var viewsBtn = document.getElementById('views-btn'), viewsPanel = document.getElementById('views-panel');
+        function setViews(open) {
+          viewsPanel.classList.toggle('hidden', !open);
+          viewsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) { hideHwCard(); setMenu(false); }
+        }
+        viewsBtn.addEventListener('click', function (e) { e.stopPropagation(); setViews(viewsPanel.classList.contains('hidden')); });
+        ['pointerdown', 'touchstart'].forEach(function (ev) {
+          viewsPanel.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+        });
+        viewsPanel.querySelectorAll('[data-preset]').forEach(function (b) { b.addEventListener('click', function () { setViews(false); }); });
+        renderer.domElement.addEventListener('pointerdown', function () { setMenu(false); setViews(false); });
         function updateAllPowerSwitch() {
           var any = SCREEN_KEYS.some(function (k) { return POWER[k]; });
           var dot = document.getElementById('allpower-dot');
