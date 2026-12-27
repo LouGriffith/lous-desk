@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.36 · Tap a curved monitor or server gear · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.37 · Tap screens or server gear · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -76,7 +76,13 @@
           <h3 id="hw-title" class="text-base font-semibold leading-tight mt-0.5"></h3>
           <p id="hw-model" class="text-xs text-slate-400 mt-0.5"></p>
         </div>
-        <button id="hw-close" class="text-slate-300 hover:text-white text-lg leading-none px-1" aria-label="Close">&times;</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="hw-power" class="hidden flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold" style="border:1px solid rgba(148,163,184,0.4);" aria-label="Power" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+            <span id="hw-power-label">Off</span>
+          </button>
+          <button id="hw-close" class="text-slate-300 hover:text-white text-lg leading-none px-1" aria-label="Close">&times;</button>
+        </div>
       </div>
       <p id="hw-role" class="text-xs text-slate-200 mt-2"></p>
       <dl id="hw-specs" class="mt-3 text-[11px]" style="display:grid;grid-template-columns:auto 1fr;column-gap:0.75rem;row-gap:0.25rem;"></dl>
@@ -460,7 +466,9 @@
         // Matte black TV chassis (1.48m x 0.86m x 0.05m) with thin bezel
         box(1.48, 0.86, 0.05, mat(0x0c0c0f, { roughness: 0.35, metalness: 0.35 }), 0, 0, 0, tvGroup);
         // Subtle glossy off-screen panel
-        box(1.44, 0.82, 0.008, mat(0x08080c, { roughness: 0.08, metalness: 0.55 }), 0, 0, 0.024, tvGroup);
+        var tvScreen = box(1.44, 0.82, 0.008, mat(0x08080c, { roughness: 0.08, metalness: 0.55 }), 0, 0, 0.024, tvGroup);
+        var tvOffMat = tvScreen.material;
+        tvGroup.userData.hw = 'tv';
         // Subtle Samsung bottom bezel badge accent
         box(0.09, 0.012, 0.004, mat(0x94a3b8, { roughness: 0.3, metalness: 0.8 }), 0, -0.418, 0.027, tvGroup);
 
@@ -607,6 +615,32 @@
         // Curved ultrawide (identical on both stations). Origin = centre of the screen face; faces local +Z.
         // 34" 21:9 curved panel: ~0.86m wide x 0.37m tall, 1900R curve
         var UW_R = 1.9, UW_W = 0.86, UW_H = 0.37, UW_THETA = UW_W / UW_R;
+        // v1.37: power state for every screen (saved per browser)
+        var POWER = { uw1: true, uw2: false, lg: false, ipads: true, tv: false };
+        try { var savedP = JSON.parse(localStorage.getItem('lousDesk.power') || 'null'); if (savedP) Object.keys(POWER).forEach(function (k) { if (typeof savedP[k] === 'boolean') POWER[k] = savedP[k]; }); } catch (e) {}
+        function savePower() { try { localStorage.setItem('lousDesk.power', JSON.stringify(POWER)); } catch (e) {} }
+        // Station 2 ultrawide content: a dark video-editing timeline (generic)
+        var creativeTex = flipTex(tex(1600, 500, function (g, w, h) {
+          g.fillStyle = '#16171c'; g.fillRect(0, 0, w, h);
+          g.fillStyle = '#22242b'; g.fillRect(0, 0, w, 34);
+          g.fillStyle = '#0d0e12'; g.fillRect(470, 54, 660, 250);                 // viewer
+          var sky = g.createLinearGradient(0, 54, 0, 304); sky.addColorStop(0, '#f6a35b'); sky.addColorStop(1, '#5a2e6e');
+          g.fillStyle = sky; g.fillRect(490, 66, 620, 226);
+          g.fillStyle = '#1f2027'; g.fillRect(20, 54, 430, 250); g.fillRect(1150, 54, 430, 250);
+          for (var i = 0; i < 6; i++) { g.fillStyle = ['#3b82f6', '#d97757', '#34d399', '#a78bfa', '#f59e0b', '#ef4444'][i]; rr(g, 40 + (i % 3) * 135, 80 + Math.floor(i / 3) * 100, 115, 80, 8); }
+          g.fillStyle = '#111217'; g.fillRect(0, 320, w, 180);                     // timeline
+          [['#3b82f6', 340], ['#8b5cf6', 380], ['#34d399', 420], ['#f59e0b', 460]].forEach(function (tr, k) {
+            for (var x = 60 + k * 40; x < w - 80; x += 220) { g.fillStyle = tr[0]; rr(g, x, tr[1], 180, 28, 5); }
+          });
+          g.fillStyle = '#ef4444'; g.fillRect(800, 322, 3, 176);                  // playhead
+        }));
+        var lgTex = tex(540, 310, function (g, w, h) {                            // LG flat: reference / chat panel
+          g.fillStyle = '#f5f6f8'; g.fillRect(0, 0, w, h);
+          g.fillStyle = '#e4e7ec'; g.fillRect(0, 0, 130, h);
+          for (var i = 0; i < 7; i++) { g.fillStyle = i === 1 ? '#d97757' : '#c9ced6'; rr(g, 14, 18 + i * 38, 102, 24, 6); }
+          for (var j = 0; j < 6; j++) { g.fillStyle = j % 2 ? '#dfe7f7' : '#ffffff'; rr(g, 150 + (j % 2) * 90, 20 + j * 46, 280, 34, 10); }
+        });
+        var lgOnMat = new THREE.MeshStandardMaterial({ map: lgTex, emissive: 0xffffff, emissiveMap: lgTex, emissiveIntensity: 0.75, roughness: 0.3 });
         var buildInto = null;                          // v1.36: rigs rebuild into their own group
         function ultrawide(x, y, z, ry, screenTex) {
           var g = grp(x, y, z, ry, buildInto || stationsGroup);
@@ -667,7 +701,7 @@
           S1_Y = y;
           s1Rig = new THREE.Group(); s1Rig.userData.hw = 'uw1'; stationsGroup.add(s1Rig);
           buildInto = s1Rig;
-          ultrawide(S1_X, S1_Y, S1_Z, 0.1, mainTex);
+          ultrawide(S1_X, S1_Y, S1_Z, 0.1, POWER.uw1 ? mainTex : null);
           var V1_Y = S1_Y + 0.02;
           cyl(0.032, 0.032, 0.06, gearBlack, POLE1.x, V1_Y, POLE1.z, buildInto, 16);               // collar
           // Short arm: collar -> elbow -> VESA head at the back of the screen
@@ -729,9 +763,11 @@
           g.fillStyle = 'rgba(255,255,255,.25)'; rr(g, 60, 500, 310, 40, 14);
         });
         var ipadScreen = new THREE.MeshStandardMaterial({ map: ipadTex, emissive: 0xffffff, emissiveMap: ipadTex, emissiveIntensity: 0.55, roughness: 0.2 });
+        var ipadDisplays = [];
+        tray.userData.hw = 'ipads';
         [-0.109, 0.109].forEach(function (ix) {
           box(0.215, 0.281, 0.0064, mat(0xb9bcc2, { metalness: 0.8, roughness: 0.35 }), ix, -0.02, 0.004, tray); // silver body
-          box(0.200, 0.266, 0.002, ipadScreen, ix, -0.02, 0.0082, tray);                                       // display
+          ipadDisplays.push(box(0.200, 0.266, 0.002, ipadScreen, ix, -0.02, 0.0082, tray));                                       // display
         });
 
         // Spare silver monitor arm at the inner corner (main wing back edge), no screen on it
@@ -758,7 +794,9 @@
 
         var lgFlat = grp(-0.58, 1.34, 0.02, Math.PI / 2 - 0.3, stationsGroup);
         box(0.56, 0.34, 0.03, 0x141418, 0, 0, 0, lgFlat);
-        box(0.54, 0.31, 0.004, mat(0x060608, { roughness: 0.12, metalness: 0.45 }), 0, 0.005, 0.016, lgFlat);
+        var lgScreen = box(0.54, 0.31, 0.004, mat(0x060608, { roughness: 0.12, metalness: 0.45 }), 0, 0.005, 0.016, lgFlat);
+        var lgOffMat = lgScreen.material;
+        lgFlat.userData.hw = 'lg';
         box(0.06, 0.012, 0.004, mat(0x94a3b8, { metalness: 0.8, roughness: 0.3 }), 0, -0.155, 0.017, lgFlat);
         box(0.1, 0.1, 0.04, 0x1c1c20, 0, 0, -0.035, lgFlat);
 
@@ -796,7 +834,7 @@
           S2_Y = y;
           s2Rig = new THREE.Group(); s2Rig.userData.hw = 'uw2'; stationsGroup.add(s2Rig);
           buildInto = s2Rig;
-          ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, null);
+          ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, POWER.uw2 ? creativeTex : null);
           gasArm(POLE2, S2_Y + 0.02, new THREE.Vector3(S2_X - 0.08, S2_Y, S2_Z));                 // lower -> ultrawide
           buildInto = null;
           return s2Rig;
@@ -967,6 +1005,8 @@
           power:     '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
           outlet:    '<rect x="2" y="8" width="20" height="8" rx="2"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="8" y1="11" x2="8" y2="13"/><line x1="12" y1="11" x2="12" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/><circle cx="18.5" cy="12" r="1"/>',
           compute:   '<rect x="3" y="7" width="18" height="10" rx="3"/><line x1="7" y1="13.5" x2="7.01" y2="13.5"/><line x1="10" y1="17" x2="14" y2="17"/>',
+          tablet:    '<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="18" r="0.8"/>',
+          tv:        '<rect x="2" y="5" width="20" height="12" rx="1.5"/><line x1="8" y1="20" x2="16" y2="20"/>',
           display:   '<path d="M3 6c6-2 12-2 18 0v10c-6-2-12-2-18 0z"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/>',
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
@@ -975,13 +1015,28 @@
             icon: 'display', kicker: 'Station 1 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
             role: 'Main screen. Drag the slider to set its height.',
             specs: [['Size', '~0.86 × 0.37 m panel'], ['Mount', 'VIVO STAND-V002, one arm'], ['Spot', 'Main wing, under the TV']],
-            adjust: { rig: 's1', min: 0.965, max: 1.26 }
+            adjust: { rig: 's1', min: 0.965, max: 1.26 }, power: true
           },
           uw2: {
             icon: 'display', kicker: 'Station 2 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
             role: 'Creative screen. Drag the slider to set its height.',
             specs: [['Size', '~0.86 × 0.37 m panel'], ['Mount', 'PUTORSEN dual arm, lower arm'], ['Spot', 'Window wing']],
-            adjust: { rig: 's2', min: 0.965, max: 1.15 }
+            adjust: { rig: 's2', min: 0.965, max: 1.15 }, power: true
+          },
+          lg: {
+            icon: 'display', kicker: 'Station 2 · Display', title: 'LG 24" monitor', model: '24" flat panel',
+            role: 'Second screen on the upper PUTORSEN arm.',
+            specs: [['Size', '~0.56 × 0.34 m'], ['Mount', 'PUTORSEN dual arm, upper arm'], ['Spot', 'Window wing, toward the corner']], power: true
+          },
+          ipads: {
+            icon: 'tablet', kicker: 'Station 1 · Displays', title: 'iPad Pro 12.9" × 2', model: '2020 iPad Pro, side by side in portrait',
+            role: 'Side screens on the VIVO laptop tray.',
+            specs: [['Size', '280.6 × 214.9 × 6.4 mm each'], ['Mount', 'VIVO STAND-V002C laptop tray'], ['Spot', 'Right of the ultrawide']], power: true
+          },
+          tv: {
+            icon: 'tv', kicker: 'Station 1 · TV', title: 'Samsung TV', model: 'Wall-mounted, ~65" class (model TBD)',
+            role: 'Big screen above the main wing.',
+            specs: [['Size', '1.48 × 0.86 m'], ['Mount', 'Low-profile wall bracket'], ['Spot', 'Back wall, centered over the main wing']], power: true
           },
           nas: {
             icon: 'storage', kicker: 'Server · Storage', title: 'Synology DS218+', model: '2-bay NAS',
@@ -1041,7 +1096,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y })); } catch (e) {}
         }
-        var hwGroups = { uw1: s1Rig, uw2: s2Rig, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipads: tray, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1077,6 +1132,8 @@
           } else {
             adj.classList.add('hidden');
           }
+          document.getElementById('hw-power').classList.toggle('hidden', !info.power);
+          if (info.power) updatePowerBtn();
           outlineHw(key);
         }
         var hwCurrent = null;
@@ -1099,6 +1156,79 @@
           outlineHw(hwCurrent);
           saveHeights();
         }
+        // ---- v1.37 power ----
+        var ipadOnMat = ipadDisplays[0].material;
+        var ipadOffMat = mat(0x060608, { roughness: 0.1, metalness: 0.45 });
+        var tvCanvas = document.createElement('canvas'); tvCanvas.width = 1024; tvCanvas.height = 584;
+        var tvCtx = tvCanvas.getContext('2d');
+        var tvTex = new THREE.CanvasTexture(tvCanvas); tvTex.encoding = THREE.sRGBEncoding;
+        var tvOnMat = new THREE.MeshStandardMaterial({ map: tvTex, emissive: 0xffffff, emissiveMap: tvTex, emissiveIntensity: 0.9, roughness: 0.25 });
+        function drawTvHome(g, w, h, a) {                                         // generic smart-TV home screen
+          var bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#0b1630'); bg.addColorStop(1, '#1d0f2e');
+          g.globalAlpha = a; g.fillStyle = bg; g.fillRect(0, 0, w, h);
+          var hero = g.createLinearGradient(60, 60, w - 60, 330); hero.addColorStop(0, '#2563eb'); hero.addColorStop(1, '#7c3aed');
+          g.fillStyle = hero; rr(g, 60, 50, w - 120, 280, 18);
+          g.fillStyle = 'rgba(255,255,255,0.85)'; rr(g, 100, 220, 300, 26, 8); rr(g, 100, 260, 190, 18, 6);
+          var cols = ['#ef4444', '#f59e0b', '#22c55e', '#06b6d4', '#a855f7', '#ec4899', '#64748b'];
+          for (var i = 0; i < 7; i++) { g.fillStyle = cols[i]; rr(g, 60 + i * 132, 380, 116, 72, 12); }
+          g.fillStyle = 'rgba(255,255,255,0.35)'; for (var j = 0; j < 7; j++) rr(g, 60 + j * 132, 470, 116, 10, 4);
+          g.globalAlpha = 1;
+        }
+        // Power-on: dark panel wakes with a soft glow blooming from the center, then the home screen
+        // fades up (generic light-up; no brand logo). Power-off: picture dims and collapses to center.
+        var tvAnim = null;
+        function tvFrame(now) {
+          var g = tvCtx, w = tvCanvas.width, h = tvCanvas.height;
+          var t = (now - tvAnim.start) / 1000;
+          g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+          if (tvAnim.on) {
+            var bloom = Math.min(1, Math.max(0, (t - 0.25) / 0.6));
+            var home = Math.min(1, Math.max(0, (t - 0.75) / 0.8));
+            if (bloom > 0) {
+              var r = 40 + bloom * w * 0.75;
+              var grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, r);
+              grd.addColorStop(0, 'rgba(160,200,255,' + (0.9 * (1 - home)) + ')');
+              grd.addColorStop(0.5, 'rgba(60,110,230,' + (0.55 * (1 - home)) + ')');
+              grd.addColorStop(1, 'rgba(0,0,0,0)');
+              g.fillStyle = grd; g.fillRect(0, 0, w, h);
+            }
+            if (home > 0) drawTvHome(g, w, h, home);
+            tvOnMat.emissiveIntensity = 0.2 + 0.7 * Math.max(bloom * 0.6, home);
+            if (t > 1.6) { drawTvHome(g, w, h, 1); tvAnim = null; }
+          } else {
+            var k = Math.min(1, t / 0.4);
+            g.save(); g.translate(w / 2, h / 2); g.scale(1, Math.max(0.01, 1 - k)); g.translate(-w / 2, -h / 2);
+            drawTvHome(g, w, h, 1 - k * 0.6); g.restore();
+            if (t > 0.4) { tvScreen.material = tvOffMat; tvAnim = null; }
+          }
+          tvTex.needsUpdate = true;
+        }
+        function setPower(key, on, instant) {
+          POWER[key] = on;
+          if (key === 'uw1') hwGroups.uw1 = buildS1Rig(S1_Y);
+          else if (key === 'uw2') hwGroups.uw2 = buildS2Rig(S2_Y);
+          else if (key === 'lg') lgScreen.material = on ? lgOnMat : lgOffMat;
+          else if (key === 'ipads') ipadDisplays.forEach(function (d) { d.material = on ? ipadOnMat : ipadOffMat; });
+          else if (key === 'tv') {
+            if (instant) { if (on) { drawTvHome(tvCtx, tvCanvas.width, tvCanvas.height, 1); tvTex.needsUpdate = true; tvScreen.material = tvOnMat; } else tvScreen.material = tvOffMat; }
+            else { tvScreen.material = tvOnMat; tvAnim = { on: on, start: performance.now() }; }
+          }
+          savePower();
+          if (hwCurrent === key) { updatePowerBtn(); if (hwGroups[key]) outlineHw(key); }
+        }
+        var hwPower = document.getElementById('hw-power');
+        function updatePowerBtn() {
+          var on = !!POWER[hwCurrent];
+          hwPower.setAttribute('aria-pressed', on ? 'true' : 'false');
+          hwPower.style.color = on ? '#34d399' : '#94a3b8';
+          hwPower.style.borderColor = on ? 'rgba(52,211,153,0.6)' : 'rgba(148,163,184,0.4)';
+          hwPower.style.background = on ? 'rgba(52,211,153,0.14)' : 'transparent';
+          document.getElementById('hw-power-label').textContent = on ? 'On' : 'Off';
+        }
+        hwPower.addEventListener('click', function () { if (HARDWARE[hwCurrent] && HARDWARE[hwCurrent].power) setPower(hwCurrent, !POWER[hwCurrent]); });
+        // apply saved states without animation
+        ['lg', 'ipads', 'tv'].forEach(function (k) { setPower(k, POWER[k], true); });
+
         var hwSlider = document.getElementById('hw-slider');
         hwSlider.addEventListener('input', function () { setRigHeight(+hwSlider.value); });
         ['pointerdown', 'touchstart'].forEach(function (ev) {
@@ -1119,7 +1249,8 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray);
+          targets.push(tvGroup);
           if (!targets.length) return null;
           var r = renderer.domElement.getBoundingClientRect();
           pointerNdc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
@@ -1254,6 +1385,7 @@
               camGoalTarget = null;
             }
           }
+          if (tvAnim) tvFrame(performance.now());
           controls.update();
           renderer.render(scene, camera);
         }

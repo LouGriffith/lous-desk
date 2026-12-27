@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.37 (2026-12-27)
+- Power button on every screen card: Station 1 + Station 2 ultrawides, LG 24", the two iPads, and the Samsung TV (new tap targets and cards for the LG, iPads and TV, with tablet and TV icons)
+- Samsung TV power-on animation drawn live on a canvas texture: ~0.25s black, a blue glow blooming from the center, then a generic smart-TV home screen fades in; power-off dims and collapses the picture to the center line
+- New screen content when on: Station 2 ultrawide (editing timeline), LG (reference panel); iPads go dark when off
+- `POWER` state and `setPower()`; states saved per browser in localStorage (defaults: Station 1 + iPads on; Station 2, LG, TV off)
+
 ## v1.36 (2026-12-27)
 - Tap a curved ultrawide to open a display card with a Height slider and Reset; the screen and its arm (and the Station 1 light bar and webcam) move live
 - New `buildS1Rig()` / `buildS2Rig()` rebuild each rig into its own group (`buildInto` routes `ultrawide()`, `armSeg()`, `gasArm()` there)
