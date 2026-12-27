@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.71 (2026-12-27)
+- Dell WD22TB4 moved off the desk onto the cabinet: locked on the left Alex's knee-space side panel under the window wing, standing on end with its front ports toward the Station 2 chair (matches the Belkin at Station 1)
+
 ## v1.70 (2026-12-27)
 - New Dell Thunderbolt Dock WD22TB4 for Station 2: black, 205 x 90 x 29 mm, lying flat on the window wing beside the PUTORSEN pole with front USB-C / USB-A toward the chair, power button and light on top (spot to be confirmed)
 - Dock card: front and rear ports, four 4K displays, 130 W ExpressCharge to Dell laptops, size and weight

@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.70 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.71 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1527,19 +1527,21 @@
         box(TBD.w - 0.004, TBD.h - 0.006, 0.002, mat(0xffffff, { map: dockFront, roughness: 0.6 }), 0, dockY, TBD.d / 2 + 0.0012, tbDock);
 
         // =====================================================================
-        //  5l. STATION 2 DOCK (v1.70): Dell Thunderbolt Dock WD22TB4, black, 205 W x 90 D x 29 H mm, lying flat
-        //  on the window wing near the back, beside the PUTORSEN pole; front ports toward the Station 2 chair (+x).
-        //  Spot is a guess: Lou named the dock but not where it sits.
+        //  5l. STATION 2 DOCK (v1.70; moved v1.71): Dell Thunderbolt Dock WD22TB4, black, 205 x 90 x 29 mm.
+        //  Like the Belkin at Station 1, it's locked on the cabinet: the left Alex's knee-space side panel
+        //  (z = 1.33), standing on end just under the cabinet's top, front ports toward the Station 2 chair (+x).
         // =====================================================================
-        var dellDock = grp(-0.68, top, 0.28, Math.PI / 2, stationsGroup);                         // local +z (front) -> world +x
+        var DD = { t: 0.029, len: 0.205, d: 0.09 };                                                  // thickness · length (up) · depth
+        var dellDock = grp(-0.275, 0, 1.33 - DD.t / 2 - 0.005, Math.PI / 2, stationsGroup);           // local +z (front) -> world +x
         dellDock.userData.hw = 'dellDock';
-        var DD = { w: 0.205, d: 0.09, h: 0.029 };
-        box(DD.w, DD.h, DD.d, mat(0x1c1d20, { roughness: 0.55 }), 0, DD.h / 2, 0, dellDock);
-        box(DD.w - 0.02, 0.002, DD.d - 0.03, mat(0x2a2c30, { roughness: 0.4 }), 0, DD.h + 0.001, -0.005, dellDock);   // top inset
-        cyl(0.006, 0.006, 0.002, mat(0x3a3d42), 0.08, DD.h + 0.002, 0.03, dellDock, 16);                               // power / sleep button
-        ledIn(dellDock, 0xffffff, 0.08, DD.h + 0.001, 0.042, 0.002);
-        box(0.009, 0.0035, 0.002, 0x0b0b0d, -0.02, 0.014, DD.d / 2 + 0.001, dellDock);                                 // front USB-C
-        box(0.013, 0.0055, 0.002, 0x1d4ed8, 0.0, 0.014, DD.d / 2 + 0.001, dellDock);                                    // front USB-A (PowerShare)
+        var ddY = DRAWER_H - 0.012 - DD.len / 2;
+        box(DD.t, DD.len, DD.d, mat(0x1c1d20, { roughness: 0.55 }), 0, ddY, 0, dellDock);
+        box(0.006, DD.len - 0.02, DD.d - 0.02, mat(0x8a8e94, { metalness: 0.6, roughness: 0.5 }), -DD.t / 2 - 0.003, ddY, 0, dellDock); // mount bracket (cabinet side)
+        box(0.002, DD.len - 0.03, DD.d - 0.03, mat(0x2a2c30, { roughness: 0.4 }), DD.t / 2 + 0.001, ddY, 0, dellDock);                   // top-panel inset (faces the knee space)
+        cyl(0.006, 0.006, 0.002, mat(0x3a3d42), DD.t / 2 + 0.002, ddY + 0.08, 0.025, dellDock, 16).rotation.z = Math.PI / 2;             // power / sleep button
+        ledIn(dellDock, 0xffffff, DD.t / 2 + 0.002, ddY + 0.08, 0.038, 0.002);
+        box(0.0035, 0.009, 0.002, 0x0b0b0d, 0, ddY + 0.03, DD.d / 2 + 0.001, dellDock);                 // front USB-C
+        box(0.0055, 0.013, 0.002, 0x1d4ed8, 0, ddY + 0.01, DD.d / 2 + 0.001, dellDock);                 // front USB-A (PowerShare)
 
         // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
@@ -1565,11 +1567,11 @@
         var HARDWARE = {
           dellDock: {
             icon: 'outlet', kicker: 'Station 2 · Dock', title: 'Dell Thunderbolt Dock WD22TB4', model: 'Modular Thunderbolt 4 dock, black',
-            role: 'Station 2 dock: displays, USB and Ethernet over one Thunderbolt 4 cable.',
+            role: 'Station 2 dock: displays, USB and Ethernet over one Thunderbolt 4 cable. Locked on the cabinet beside Station 2.',
             specs: [['Front', 'USB-C 3.2 Gen 2, USB-A 3.2 Gen 1 with PowerShare'],
                     ['Rear', '2 × DisplayPort 1.4, HDMI 2.0, USB-C (DP 1.4 Alt Mode), 2 × Thunderbolt 4, 2 × USB-A 3.2 Gen 1, Gigabit Ethernet, power in'],
                     ['Displays', 'Up to four 4K'], ['Charging', 'Up to 130 W to Dell laptops (ExpressCharge)'],
-                    ['Size', '205 × 90 × 29 mm, about 650 g'], ['Spot', 'Window wing, by the PUTORSEN pole (placement TBC)']]
+                    ['Size', '205 × 90 × 29 mm, about 650 g'], ['Spot', 'Left Alex, knee-space side panel, under the desk']]
           },
           tbDock: {
             icon: 'outlet', kicker: 'Station 1 · Dock', title: 'Belkin Thunderbolt 3 Dock Pro', model: 'F4U097tt (certified refurbished), brushed aluminum',
