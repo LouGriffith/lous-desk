@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.69)
+# Lou's Room & Desk (v1.70)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -39,6 +39,9 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
+
+## Station 2 Dock (v1.70, section 5l)
+Dell Thunderbolt Dock WD22TB4 (black, 205 x 90 x 29 mm) lying flat on the window wing near the back, beside the PUTORSEN pole, front ports toward the Station 2 chair. Spot is a placeholder until Lou confirms it. Tap for its card (front and rear ports, up to four 4K displays, 130 W to Dell laptops).
 
 ## Station 1 NAS (v1.65, section 5i)
 UGREEN NASync DXP2800 (2-bay, dark grey aluminum, 109 x 177 x 231 mm) on the desk between the MacBook and the Legion, front toward the chair: silver bezel, bays 01 / 02, power button, status lights, front USB-C and USB-A. Tap for its card (N100, 8 GB DDR5, 2 bays + 2 M.2, 2.5GbE). Part of the Stations layer.

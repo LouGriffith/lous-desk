@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.70 (2026-12-27)
+- New Dell Thunderbolt Dock WD22TB4 for Station 2: black, 205 x 90 x 29 mm, lying flat on the window wing beside the PUTORSEN pole with front USB-C / USB-A toward the chair, power button and light on top (spot to be confirmed)
+- Dock card: front and rear ports, four 4K displays, 130 W ExpressCharge to Dell laptops, size and weight
+
 ## v1.69 (2026-12-27)
 - New Belkin Thunderbolt 3 Dock Pro (F4U097tt): brushed aluminum, 200 x 81 x 26 mm, locked on the right Alex's inner side panel under the desk, standing on end with its front ports (USB-A, USB-C, SD, audio) toward the chair
 - Dock card: front and back ports, Ethernet to the TL-SG105, 170 W supply, size and weight; desk-switch card now names the dock
