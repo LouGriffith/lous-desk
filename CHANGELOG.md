@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.81 (2026-12-27)
+- Monitors pulled closer to their walls: Station 1 LG ultrawide 12 cm toward the back wall, Station 2 LG ultrawide 10 cm and the LG 24" 6 cm toward the window wall (arms shorten to match)
+- Station 1 Home Hub moved back with its monitor, tucked just under the screen
+
 ## v1.80 (2026-12-27)
 - Removed the Google Home Hub from Station 2 (and its card); the Station 1 hub with the dark frame stays
 

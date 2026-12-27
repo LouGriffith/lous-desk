@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.80 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.81 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -799,7 +799,7 @@
         // VIVO STAND-V002 dual monitor desk mount (Amazon B009S750LA): black steel pole ~0.40m
         // (15.75") with C-clamp, two articulating arms off one collar. Arm 1 -> ultrawide;
         // arm 2 is folded back along the wall (not holding a screen in this model).
-        var S1_X = 0.47, S1_Y = 1.131, S1_Z = -0.48;                 // v1.35 default: 4 in above the original 1.03
+        var S1_X = 0.47, S1_Y = 1.131, S1_Z = -0.60;   // v1.81: 12 cm closer to the back wall (was -0.48)                 // v1.35 default: 4 in above the original 1.03
         var S1_DEFAULT_Y = S1_Y;
         // v1.14 (photos): pole stands at the back edge just right of the screen's center
         var POLE1 = new THREE.Vector3(S1_X + 0.2, 0, -0.73);
@@ -906,11 +906,11 @@
         // (Amazon B0F1TRLPPF): single black pole ~0.50m tall (19.69"), C-clamp, two gas-spring
         // arms on stacked collars. Lower arm -> curved ultrawide; upper arm -> LG 24" flat.
         // Ultrawide's left edge (as seen from the chair) lines up with the end of the window wing.
-        var S2_X = -0.5, S2_Y = 1.101, S2_Z = WING_END - LG38.w / 2 - 0.01;   // v1.35 default: 4 in above the original 1.0
+        var S2_X = -0.6, S2_Y = 1.101,   /* v1.81: 10 cm closer to the window wall (was -0.5) */ S2_Z = WING_END - LG38.w / 2 - 0.01;   // v1.35 default: 4 in above the original 1.0
         var S2_DEFAULT_Y = S2_Y;
 
         var LG_Y = 1.34, LG_DEFAULT_Y = 1.34;                            // v1.47: adjustable
-        var lgFlat = grp(-0.58, LG_Y, 0.02, Math.PI / 2 - 0.3, stationsGroup);
+        var lgFlat = grp(-0.64, LG_Y, 0.02,   /* v1.81: was -0.58 */ Math.PI / 2 - 0.3, stationsGroup);
         box(0.56, 0.34, 0.03, 0x141418, 0, 0, 0, lgFlat);
         var lgScreen = box(0.54, 0.31, 0.004, mat(0x060608, { roughness: 0.12, metalness: 0.45 }), 0, 0.005, 0.016, lgFlat);
         var lgOffMat = lgScreen.material;
@@ -965,7 +965,7 @@
           if (lgArm) stationsGroup.remove(lgArm);
           lgArm = new THREE.Group(); stationsGroup.add(lgArm);
           buildInto = lgArm;
-          var flatBack = new THREE.Vector3(-0.58 - 0.055 * Math.sin(Math.PI / 2 - 0.3), y, 0.02 - 0.055 * Math.cos(Math.PI / 2 - 0.3));
+          var flatBack = new THREE.Vector3(-0.64 - 0.055 * Math.sin(Math.PI / 2 - 0.3), y, 0.02 - 0.055 * Math.cos(Math.PI / 2 - 0.3));
           gasArm(POLE2, top + POLE2_H - 0.06, flatBack);                                           // upper -> LG flat
           buildInto = null;
           return lgFlat;
@@ -1606,7 +1606,7 @@
           box(NH.w - 0.03, 0.012, NH.podR * 1.4, hubFabric, 0, 0.006, podZ, hub);                       // flat foot
           return hub;
         }
-        var nestHub1 = homeHub('nestHub1', S1_X - 0.06, S1_Z + 0.075, 0.1, true);                     // dark frame sticker over the white bezel                           // Station 1, under the main ultrawide
+        var nestHub1 = homeHub('nestHub1', S1_X - 0.06, S1_Z + 0.04, 0.1, true);                     // dark frame sticker over the white bezel                           // Station 1, under the main ultrawide
 
         // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
