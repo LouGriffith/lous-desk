@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.20 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.21 · Stations + server space · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -867,19 +867,13 @@
         }
         led(0xff5533, -0.70 + 0.031, 0.025, -0.26 + 0.165);                                          // power switch light
 
-        // Cables: gear -> up into the basket
+        // Cables: removed in v1.21 (to be added later); cable() helper kept for that
         function cable(color, pts) {
           var curve = new THREE.CatmullRomCurve3(pts.map(function (q) { return new THREE.Vector3(q[0], q[1], q[2]); }));
           var m = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.0035, 6, false), mat(color, { roughness: 0.6 }));
           m.castShadow = true;
           serverGroup.add(m);
         }
-        cable(0x3b82f6, [[-0.70, LOW + 0.015, -0.12], [-0.70, 0.06, -0.02], [-0.66, 0.02, 0.15], [-0.58, 0.30, 0.32], [-0.6, under - 0.1, 0.40]]);
-        cable(0xffffff, [[-0.60, LOW + 0.015, -0.23], [-0.62, 0.06, -0.20], [-0.68, 0.04, -0.15]]);                       // brick -> surge
-        cable(0x111111, [[-0.70, 0.02, -0.08], [-0.72, 0.01, 0.20], [-0.78, 0.03, 0.55]]);                           // surge -> wall outlet
-        cable(0xffffff, [[-0.70, TOP + 0.19, -0.17], [-0.70, 0.52, -0.02], [-0.62, under - 0.1, 0.30]]);
-        cable(0x111111, [[-0.74, TOP + 0.08, -0.40], [-0.77, 0.45, -0.15], [-0.65, under - 0.1, 0.32]]);
-        cable(0x111111, [[-0.66, LOW + 0.015, -0.38], [-0.58, 0.01, -0.30], [-0.50, 0.02, 0.10], [-0.45, 0.01, 0.6]]);
 
         stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.66, 0.6, -0.26);
         serverGroup.add(stationsGroup.children[stationsGroup.children.length - 1]);   // move the tag here
