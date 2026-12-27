@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.54 (2026-12-27)
+- Port labels on both tower backs: a label and leader line for each port group (USB, Ethernet, audio, S/PDIF, GPU outputs, fan, lock slot, power inlet), shown once a tower has turned around via **Show back & ports**
+- New **Port labels** switch in the ☰ menu (on by default, remembered per browser)
+- View changes no longer hide port labels (only the overview tags), and labels don't enlarge the selection outline
+
 ## v1.53 (2026-12-27)
 - Phones: the 👁 views button now sits directly above ☰ in the bottom-left corner; menu and views panels open above the pair
 - Phones: hardware cards fill the bottom strip beside the two buttons (expanded or minimized), instead of stacking over them
