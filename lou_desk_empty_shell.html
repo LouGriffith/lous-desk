@@ -37,6 +37,16 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
+    /* v1.40 menu toggles: the *-dot spans render as switches (green = on) */
+    .menu-row { display:flex; align-items:center; gap:0.7rem; width:100%; padding:0.6rem 0.7rem; border-radius:0.8rem; color:#e2e8f0; font-size:0.8rem; font-weight:500; text-align:left; transition:background .15s; }
+    .menu-row:hover { background:rgba(255,255,255,0.08); }
+    .menu-row .ico { width:2rem; height:2rem; flex:none; display:flex; align-items:center; justify-content:center; border-radius:0.6rem; background:rgba(255,255,255,0.08); color:#cbd5e1; }
+    .menu-row .name { flex:1; }
+    .sw { position:relative; width:2.25rem; height:1.25rem; flex:none; border-radius:999px; transition:background .18s; }
+    .sw::after { content:''; position:absolute; top:2px; left:2px; width:calc(1.25rem - 4px); height:calc(1.25rem - 4px); border-radius:999px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.35); transition:left .18s; }
+    .sw.bg-emerald-400 { background:#34d399; }
+    .sw.bg-slate-400 { background:#64748b; }
+    .sw.bg-emerald-400::after { left:calc(100% - 1.25rem + 2px); }
     .preset-btn {
       transition: all 0.16s ease;
     }
@@ -62,9 +72,9 @@
     </div>
 
     <!-- Top-Left Title Pill -->
-    <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
+    <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 5.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.39 · Tap screens or server gear · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.40 · ☰ toggles · Tap screens &amp; gear · Drag to orbit</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -96,26 +106,43 @@
       </div>
     </div>
 
-    <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
+    <!-- v1.40: hamburger menu with show/hide toggles and an all-screens power switch -->
+    <button id="menu-btn" class="glass fixed top-4 right-4 z-40 rounded-2xl text-slate-100 flex items-center justify-center" style="width:2.75rem;height:2.75rem;" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <div id="menu-panel" class="hidden glass fixed z-40 right-4 rounded-2xl p-2" style="top:4.25rem;width:min(16rem, calc(100vw - 2rem));">
+      <div class="px-2 pt-1 pb-2 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Show</div>
+        <button id="desk-toggle" class="menu-row" role="switch">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18"/><path d="M5 8v11"/><path d="M19 8v11"/><path d="M14 8v6h5"/></svg></span>
+          <span id="desk-label" class="name">Desk</span>
+          <span id="desk-dot" class="sw bg-emerald-400"></span>
+        </button>
+        <button id="chair-toggle" class="menu-row" role="switch">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v8H7z"/><path d="M6 12h12"/><path d="M12 12v5"/><path d="M8 20l4-3 4 3"/></svg></span>
+          <span id="chair-label" class="name">Chair</span>
+          <span id="chair-dot" class="sw bg-slate-400"></span>
+        </button>
+        <button id="stations-toggle" class="menu-row" role="switch">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1.5"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/></svg></span>
+          <span id="stations-label" class="name">Stations</span>
+          <span id="stations-dot" class="sw bg-emerald-400"></span>
+        </button>
+        <button id="server-toggle" class="menu-row" role="switch">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><line x1="8" y1="7" x2="8.01" y2="7"/><line x1="8" y1="17" x2="8.01" y2="17"/></svg></span>
+          <span id="server-label" class="name">Server</span>
+          <span id="server-dot" class="sw bg-emerald-400"></span>
+        </button>
+      <div class="my-1 mx-2" style="border-top:1px solid rgba(255,255,255,0.12);"></div>
+      <div class="px-2 pt-1 pb-2 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Power</div>
+        <button id="allpower-toggle" class="menu-row" role="switch">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span>
+          <span class="name">All screens</span>
+          <span id="allpower-dot" class="sw bg-slate-400"></span>
+        </button>
+    </div>
+
+    <!-- Bottom-Center Controls: camera focus bar -->
     <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 max-w-[96vw]">
-      <div class="flex items-center gap-2">
-        <button id="desk-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-          <span id="desk-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="desk-label">Hide Desk</span>
-        </button>
-        <button id="chair-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-          <span id="chair-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-          <span id="chair-label">Show Chair</span>
-        </button>
-        <button id="stations-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-          <span id="stations-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="stations-label">Hide Stations</span>
-        </button>
-        <button id="server-toggle" class="glass rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-100 hover:bg-white/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-          <span id="server-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="server-label">Hide Server</span>
-        </button>
-      </div>
       <div class="glass rounded-2xl p-1.5 flex items-center gap-1 max-w-[96vw] overflow-x-auto">
         <button data-preset="overview" class="preset-btn active px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Overview</button>
         <button data-preset="station1" class="preset-btn px-3.5 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/10 whitespace-nowrap">Station 1 · Main</button>
@@ -616,6 +643,7 @@
         // 34" 21:9 curved panel: ~0.86m wide x 0.37m tall, 1900R curve
         var UW_R = 1.9, UW_W = 0.86, UW_H = 0.37, UW_THETA = UW_W / UW_R;
         // v1.37: power state for every screen (saved per browser)
+        var SCREEN_KEYS = ['uw1', 'uw2', 'lg', 'ipadL', 'ipadR', 'tv'];
         var POWER = { uw1: false, uw2: false, lg: false, ipadL: false, ipadR: false, tv: false };   // v1.38: everything off by default
         try { var savedP = JSON.parse(localStorage.getItem('lousDesk.power.v2') || 'null'); if (savedP) Object.keys(POWER).forEach(function (k) { if (typeof savedP[k] === 'boolean') POWER[k] = savedP[k]; }); } catch (e) {}
         function savePower() { try { localStorage.setItem('lousDesk.power.v2', JSON.stringify(POWER)); } catch (e) {} }
@@ -1222,6 +1250,7 @@
             else { tvScreen.material = tvOnMat; tvAnim = { on: on, start: performance.now() }; }
           }
           savePower();
+          if (typeof updateAllPowerSwitch === 'function') updateAllPowerSwitch();
           if (hwCurrent === key) { updatePowerBtn(); if (hwGroups[key]) outlineHw(key); }
         }
         var hwPower = document.getElementById('hw-power');
@@ -1236,6 +1265,31 @@
         hwPower.addEventListener('click', function () { if (HARDWARE[hwCurrent] && HARDWARE[hwCurrent].power) setPower(hwCurrent, !POWER[hwCurrent]); });
         // apply saved states without animation
         ['lg', 'ipadL', 'ipadR', 'tv'].forEach(function (k) { setPower(k, POWER[k], true); });
+
+        // ---- v1.40 hamburger menu + all-screens power ----
+        var menuBtn = document.getElementById('menu-btn'), menuPanel = document.getElementById('menu-panel');
+        function setMenu(open) {
+          menuPanel.classList.toggle('hidden', !open);
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) hideHwCard();
+        }
+        menuBtn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(menuPanel.classList.contains('hidden')); });
+        ['pointerdown', 'touchstart'].forEach(function (ev) {
+          menuPanel.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+        });
+        renderer.domElement.addEventListener('pointerdown', function () { setMenu(false); });
+        function updateAllPowerSwitch() {
+          var any = SCREEN_KEYS.some(function (k) { return POWER[k]; });
+          var dot = document.getElementById('allpower-dot');
+          dot.classList.toggle('bg-emerald-400', any); dot.classList.toggle('bg-slate-400', !any);
+          document.getElementById('allpower-toggle').setAttribute('aria-checked', any ? 'true' : 'false');
+        }
+        document.getElementById('allpower-toggle').addEventListener('click', function () {
+          var target = !SCREEN_KEYS.some(function (k) { return POWER[k]; });   // any on -> all off; all off -> all on
+          SCREEN_KEYS.forEach(function (k) { setPower(k, target); });
+          updateAllPowerSwitch();
+        });
+        updateAllPowerSwitch();
 
         var hwSlider = document.getElementById('hw-slider');
         hwSlider.addEventListener('input', function () { setRigHeight(+hwSlider.value); });
@@ -1299,7 +1353,7 @@
         if (deskToggleBtn && deskGroup) {
           deskToggleBtn.addEventListener('click', function () {
             deskGroup.visible = !deskGroup.visible;
-            if (deskLabel) deskLabel.textContent = deskGroup.visible ? 'Hide Desk' : 'Show Desk';
+            if (deskLabel) deskLabel.textContent = 'Desk';
             if (deskDot) {
               deskDot.classList.toggle('bg-emerald-400', deskGroup.visible);
               deskDot.classList.toggle('bg-slate-400', !deskGroup.visible);
@@ -1315,7 +1369,7 @@
         if (chairToggleBtn && chair) {
           chairToggleBtn.addEventListener('click', function () {
             chair.visible = !chair.visible;
-            if (chairLabel) chairLabel.textContent = chair.visible ? 'Hide Chair' : 'Show Chair';
+            if (chairLabel) chairLabel.textContent = 'Chair';
             if (chairDot) {
               chairDot.classList.toggle('bg-emerald-400', chair.visible);
               chairDot.classList.toggle('bg-slate-400', !chair.visible);
@@ -1331,7 +1385,7 @@
           if (typeof hideHwCard === 'function' && (!stationsOn || !deskGroup.visible) && (hwCurrent === 'uw1' || hwCurrent === 'uw2')) hideHwCard();
           // Stations sit on the desk, so they hide with it too
           stationsGroup.visible = stationsOn && deskGroup.visible;
-          if (stationsLabel) stationsLabel.textContent = stationsOn ? 'Hide Stations' : 'Show Stations';
+          if (stationsLabel) stationsLabel.textContent = 'Stations';
           if (stationsDot) {
             stationsDot.classList.toggle('bg-emerald-400', stationsOn);
             stationsDot.classList.toggle('bg-slate-400', !stationsOn);
@@ -1352,7 +1406,7 @@
             serverOn = !serverOn;
             serverGroup.visible = serverOn;
             if (!serverOn) hideHwCard();
-            if (serverLabel) serverLabel.textContent = serverOn ? 'Hide Server' : 'Show Server';
+            if (serverLabel) serverLabel.textContent = 'Server';
             if (serverDot) {
               serverDot.classList.toggle('bg-emerald-400', serverOn);
               serverDot.classList.toggle('bg-slate-400', !serverOn);

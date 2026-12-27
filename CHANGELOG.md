@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.40 (2026-12-27)
+- New hamburger menu (top right) replaces the bottom toggle row: Desk, Chair, Stations and Server rows, each with a line icon and an on/off switch
+- New **All screens** power switch in the menu: on if any screen is on; tap to turn all off, or all on when everything is off; stays in sync with each card's power button
+- Menu closes when you tap the scene; opening it closes any open card; title pill now leaves room for the menu button on phones
+- Bottom bar is now just the camera presets
+
 ## v1.39 (2026-12-27)
 - `Server` camera preset re-aimed to Lou's phone angle: low (just above the top stand), square-on to the stands' front edge, close enough that both stands, the gear and the surge strip fill the frame (phones pull back only up to 1.5x via a new per-preset `fitMax`)
 
