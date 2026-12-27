@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.64 (2026-12-27)
+- MacBook Pro turned parallel to the Legion tower (broad faces toward the window side and the Legion), lid toward the window side
+- Stickers on the lid: generic circles, badges and patches in the photo's colors (no logos or real artwork)
+
 ## v1.63 (2026-12-27)
 - MacBook Pro corrected to the 16" model (was 14"): 355.7 x 248.1 x 16.8 mm, 2.1 kg, standing taller in its stand
 - MacBook card: M1 Pro 10-core CPU / 16-core GPU, 16 GB, 1 TB SSD, 16.2" display, Amazon Renewed purchase (Jul 11, 2023)

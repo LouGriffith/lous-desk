@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.63 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.64 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1424,7 +1424,7 @@
         //  edge (landscape, hinge up) in a black VICOODA vertical stand, on the desk under the iPad tray.
         //  355.7 W x 248.1 H x 16.8 thick mm. Broad face toward the chair. No logo.
         // =====================================================================
-        var macbook = grp(1.13, top, -0.52, -0.35, stationsGroup);
+        var macbook = grp(1.13, top, -0.52, Math.PI / 2, stationsGroup);   // v1.64: broad faces parallel to the Legion's side; lid toward the window side, feet toward the Legion
         macbook.userData.hw = 'macbook';
         var MB = { w: 0.3557, h: 0.2481, t: 0.0168 };
         var standBlack = mat(0x1b1c1f, { metalness: 0.4, roughness: 0.5 });
@@ -1436,6 +1436,33 @@
         var mbGray = mat(0x55585d, { metalness: 0.85, roughness: 0.35 });                              // Space Gray aluminum
         box(MB.w, MB.h, MB.t, mbGray, 0, 0.014 + MB.h / 2, 0, macbook);
         box(MB.w - 0.01, 0.004, MB.t + 0.001, mat(0x2a2c30), 0, 0.014 + MB.h - 0.004, 0, macbook);      // hinge line (top)
+        // v1.64: stickers on the lid (generic shapes and colors, no logos or real artwork)
+        var stickerTex = tex(712, 496, function (g, w, h) {
+          g.clearRect(0, 0, w, h);
+          function shadow() { g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 4; }
+          shadow();
+          g.fillStyle = '#f8fafc'; g.beginPath(); g.arc(150, 130, 78, 0, 7); g.fill();            // white circle
+          g.shadowBlur = 0; g.fillStyle = '#0ea5e9'; g.beginPath(); g.arc(150, 130, 50, 0.6, 5.6); g.lineTo(150, 130); g.fill();
+          shadow(); g.fillStyle = '#d1d5db'; g.beginPath(); g.arc(330, 120, 62, 0, 7); g.fill();  // grey moon-ish circle
+          g.shadowBlur = 0; g.fillStyle = '#9ca3af'; [[310, 100, 12], [350, 140, 9], [325, 150, 6]].forEach(function (c) { g.beginPath(); g.arc(c[0], c[1], c[2], 0, 7); g.fill(); });
+          shadow(); g.fillStyle = '#f97316'; rr(g, 70, 250, 190, 110, 18);                          // orange badge
+          g.shadowBlur = 0; g.fillStyle = '#fff'; g.font = 'bold 54px sans-serif'; g.fillText('D D', 105, 325);
+          shadow(); g.fillStyle = '#1e3a8a'; g.beginPath();                                        // navy hexagon patch
+          for (var k = 0; k < 6; k++) { var a = Math.PI / 6 + k * Math.PI / 3; g.lineTo(380 + 88 * Math.cos(a), 300 + 88 * Math.sin(a)); }
+          g.closePath(); g.fill();
+          g.shadowBlur = 0; g.strokeStyle = '#e5e7eb'; g.lineWidth = 6; g.stroke();
+          g.fillStyle = '#ef4444'; g.beginPath(); g.moveTo(380, 255); g.lineTo(398, 320); g.lineTo(362, 320); g.closePath(); g.fill(); // little rocket
+          shadow(); g.fillStyle = '#dc2626'; rr(g, 520, 200, 120, 150, 40);                         // red blob
+          g.fillStyle = '#e0f2fe'; g.beginPath(); g.arc(560, 400, 60, 0, 7); g.fill();               // pale blue robot-ish circle
+          g.shadowBlur = 0; g.fillStyle = '#1e40af'; g.beginPath(); g.arc(545, 395, 7, 0, 7); g.arc(575, 395, 7, 0, 7); g.fill();
+          shadow(); g.fillStyle = '#111827'; g.beginPath(); g.arc(620, 110, 70, 0, 7); g.fill();     // dark mission patch
+          g.shadowBlur = 0; g.strokeStyle = '#f8fafc'; g.lineWidth = 5; g.beginPath(); g.arc(620, 110, 58, 0, 7); g.stroke();
+        });
+        var stickers = new THREE.Mesh(new THREE.PlaneGeometry(MB.w - 0.02, MB.h - 0.02),
+          new THREE.MeshStandardMaterial({ map: stickerTex, transparent: true, roughness: 0.6 }));
+        stickers.rotation.y = Math.PI;                                                              // on the lid (local -z)
+        stickers.position.set(0, 0.014 + MB.h / 2, -MB.t / 2 - 0.0006);
+        macbook.add(stickers);
         [[-1, 0.05], [1, 0.05], [-1, 0.195], [1, 0.195]].forEach(function (f) {                          // feet on the bottom case
           cyl(0.006, 0.006, 0.0015, mat(0x111214), f[0] * 0.15, 0.014 + f[1], MB.t / 2 + 0.0008, macbook, 12).rotation.x = Math.PI / 2;
         });
@@ -1464,7 +1491,7 @@
         var HARDWARE = {
           macbook: {
             icon: 'compute', kicker: 'Station 1 · Laptop', title: 'MacBook Pro 16"', model: 'Apple M1 Pro, Late 2021, Space Gray (Renewed)',
-            role: 'Closed in clamshell mode, standing on its long edge in a VICOODA vertical stand under the iPad tray.',
+            role: 'Closed in clamshell mode, standing on its long edge in a VICOODA vertical stand under the iPad tray, parallel to the Legion. Stickers on the lid.',
             specs: [['Chip', 'Apple M1 Pro, 10-core CPU, 16-core GPU'], ['Memory', '16 GB unified'], ['Storage', '1 TB SSD'], ['Display', '16.2" Liquid Retina XDR, 120 Hz (closed here)'],
                     ['Ports', '3 × Thunderbolt 4 (USB-C), HDMI, SDXC, MagSafe 3, 3.5 mm headphone'],
                     ['Size', '355.7 × 248.1 × 16.8 mm, 2.1 kg'], ['Bought', 'Jul 11, 2023 (Amazon Renewed)'], ['Stand', 'VICOODA vertical laptop stand, black'], ['Spot', 'Desk, under the iPad tray']]
