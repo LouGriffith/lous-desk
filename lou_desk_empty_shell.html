@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.61 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.62 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1420,6 +1420,27 @@
         }
 
         // =====================================================================
+        //  5h. STATION 1 LAPTOP (v1.62): 14" MacBook Pro (M1 Pro, Late 2021), closed, standing on its long
+        //  edge (landscape, hinge up) in a black VICOODA vertical stand, on the desk under the iPad tray.
+        //  312.6 W x 221.2 H x 15.5 thick mm. Broad face toward the chair. No logo.
+        // =====================================================================
+        var macbook = grp(1.13, top, -0.52, -0.35, stationsGroup);
+        macbook.userData.hw = 'macbook';
+        var MB = { w: 0.3126, h: 0.2212, t: 0.0155 };
+        var standBlack = mat(0x1b1c1f, { metalness: 0.4, roughness: 0.5 });
+        box(0.24, 0.012, 0.09, standBlack, 0, 0.006, 0, macbook);                                      // stand base
+        [-1, 1].forEach(function (side) {
+          box(0.06, 0.07, 0.006, standBlack, 0.05 * side, 0.047, side * (MB.t / 2 + 0.004), macbook);  // clamp walls
+        });
+        box(0.2, 0.004, 0.02, mat(0x5b5e64), 0, 0.0135, 0, macbook);                                   // rubber channel
+        var mbGray = mat(0x55585d, { metalness: 0.85, roughness: 0.35 });                              // Space Gray aluminum
+        box(MB.w, MB.h, MB.t, mbGray, 0, 0.014 + MB.h / 2, 0, macbook);
+        box(MB.w - 0.01, 0.004, MB.t + 0.001, mat(0x2a2c30), 0, 0.014 + MB.h - 0.004, 0, macbook);      // hinge line (top)
+        [[-1, 0.05], [1, 0.05], [-1, 0.17], [1, 0.17]].forEach(function (f) {                          // feet on the bottom case
+          cyl(0.006, 0.006, 0.0015, mat(0x111214), f[0] * 0.13, 0.014 + f[1], MB.t / 2 + 0.0008, macbook, 12).rotation.x = Math.PI / 2;
+        });
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1441,6 +1462,13 @@
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          macbook: {
+            icon: 'compute', kicker: 'Station 1 · Laptop', title: 'MacBook Pro 14"', model: 'Apple M1 Pro, Late 2021, Space Gray',
+            role: 'Closed in clamshell mode, standing on its long edge in a VICOODA vertical stand under the iPad tray.',
+            specs: [['Chip', 'Apple M1 Pro'], ['Display', '14.2" Liquid Retina XDR, 3024 × 1964, 120 Hz (closed here)'],
+                    ['Ports', '3 × Thunderbolt 4 (USB-C), HDMI, SDXC, MagSafe 3, 3.5 mm headphone'],
+                    ['Size', '312.6 × 221.2 × 15.5 mm, about 1.6 kg'], ['Stand', 'VICOODA vertical laptop stand, black'], ['Spot', 'Desk, under the iPad tray']]
+          },
           legion: {
             icon: 'tower', kicker: 'Station 1 · Desktop', title: 'Lenovo Legion Tower 5i', model: 'Gen 8 gaming desktop, Storm Grey (90UT001CUS)',
             role: 'Station 1 tower, standing on the right cabinet past the end of the desk.',
@@ -1566,7 +1594,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1810,7 +1838,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.62 (2026-12-27)
+- New 14" MacBook Pro (M1 Pro, Late 2021, Space Gray) at Station 1: closed, standing on its long edge in a black VICOODA vertical stand, on the desk under the iPad tray
+- MacBook card: chip, display, ports, size and weight, stand, spot
+
 ## v1.61 (2026-12-27)
 - Server network recorded on the cards: the satellite Deco's three ports go to the wall jack (backhaul), the printer and the TL-SG108; the switch's uplink is the Deco; the printer is wired to the Deco
 - Starling card note updated: it sits behind the satellite (via the switch), which Starling advises against but usually works with wired backhaul
