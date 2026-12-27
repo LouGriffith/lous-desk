@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.68 (2026-12-27)
+- New desk switch: TP-Link TL-SG105 (5-port gigabit, 100 x 98 x 25 mm) at the back of the Station 1 desk behind the MacBook and the UGREEN NAS, with link lights on the 4 ports in use
+- Desk-switch card: feeds the UGREEN NAS, the Legion and the USB-C dock, uplinks to the TL-SG108; one port free
+- TL-SG108 card: ports in use (Deco uplink, DS218+, HA Green, Starling, desk switch), 3 free
+
 ## v1.67 (2026-12-27)
 - Station 1 desk order fixed from Lou's marked screenshot: the MacBook moves into the NAS's old spot, and the UGREEN NAS moves right, next to the Legion (in front of the iPad-tray pole)
 

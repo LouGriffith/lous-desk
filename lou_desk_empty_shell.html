@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.67 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.68 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1491,6 +1491,21 @@
         box(UG.w - 0.016, UG.h - 0.016, 0.002, mat(0xffffff, { map: ugFront, roughness: 0.6 }), 0, UG.h / 2, UG.d / 2 + 0.0035, ugNas);
 
         // =====================================================================
+        //  5j. DESK SWITCH (v1.68): TP-Link TL-SG105 5-port gigabit switch, steel, 100 W x 98 D x 25 H mm, on the
+        //  desk at the back, behind the MacBook and the UGREEN NAS. Feeds the NAS, the Legion and the USB-C dock;
+        //  uplinks to the TL-SG108 on the server shelf. Ports toward the chair.
+        // =====================================================================
+        var deskSw = grp(1.4, top, -0.75, 0, stationsGroup);
+        deskSw.userData.hw = 'deskSw';
+        box(0.1, 0.025, 0.098, mat(0x1f3a5f, { metalness: 0.6, roughness: 0.4 }), 0, 0.0125, 0, deskSw);
+        for (var dp = 0; dp < 5; dp++) {
+          var dx = -0.034 + dp * 0.0145;
+          box(0.0115, 0.012, 0.004, 0x0a0a0c, dx, 0.012, 0.0495, deskSw);                                  // RJ45 ports
+          if (dp < 4) ledIn(deskSw, 0x22ff66, dx + 0.004, 0.0165, 0.0505, 0.0025);                          // 4 in use
+        }
+        ledIn(deskSw, 0x22ff66, -0.045, 0.013, 0.0505, 0.003);                                                // power light
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1512,6 +1527,12 @@
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          deskSw: {
+            icon: 'network', kicker: 'Station 1 · Network', title: 'TP-Link TL-SG105', model: '5-port Gigabit unmanaged desktop switch',
+            role: 'Desk switch: feeds the UGREEN NAS, the Legion and the USB-C dock, and uplinks to the TL-SG108 on the server shelf.',
+            specs: [['Ports', '5 × 10/100/1000 Mbps RJ-45, auto-MDI/MDIX'], ['In use', 'Uplink (TL-SG108), UGREEN NAS, Legion, USB-C dock; 1 free'],
+                    ['Power', 'External adapter, 5 V DC / 0.6 A'], ['Housing', 'Steel, fanless'], ['Size', '100 × 98 × 25 mm'], ['Spot', 'Desk, at the back behind the MacBook and NAS']]
+          },
           ugNas: {
             icon: 'storage', kicker: 'Station 1 · Storage', title: 'UGREEN NASync DXP2800', model: '2-bay NAS, dark grey aluminum',
             role: 'Desk-side NAS between the MacBook and the Legion (the DS218+ lives on the server shelf).',
@@ -1601,9 +1622,9 @@
           },
           sw: {
             icon: 'network', kicker: 'Server · Network', title: 'TP-Link TL-SG108', model: '8-port Gigabit unmanaged desktop switch',
-            role: 'Wired backbone: NAS, Home Assistant, Deco and the desk all plug in here.',
+            role: 'Wired backbone: uplink from the satellite Deco; the DS218+, Home Assistant Green, Starling hub and the desk switch (TL-SG105) plug in here.',
             specs: [['Ports', '8 × 10/100/1000 Mbps RJ-45, auto-MDI/MDIX'], ['Lights', 'Link/act in each port, power'], ['Features', 'Plug and play, QoS, IGMP snooping, fanless'],
-                    ['Uplink', 'Ethernet from the server-shelf Deco (satellite)'], ['Housing', 'Steel, desktop or wall mount'], ['Power', 'External adapter, 3.75 W max'], ['Size', '158 × 101 × 25 mm'], ['Spot', 'Lower stand, parallel to the front edge']]
+                    ['Uplink', 'Ethernet from the server-shelf Deco (satellite)'], ['In use', 'Deco uplink, DS218+, HA Green, Starling, desk TL-SG105; 3 free'], ['Housing', 'Steel, desktop or wall mount'], ['Power', 'External adapter, 3.75 W max'], ['Size', '158 × 101 × 25 mm'], ['Spot', 'Lower stand, parallel to the front edge']]
           },
           haGreen: {
             icon: 'smarthome', kicker: 'Server · Smart home', title: 'Home Assistant Green', model: 'Home Assistant hub',
@@ -1650,7 +1671,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1894,7 +1915,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;

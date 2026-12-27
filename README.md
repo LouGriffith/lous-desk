@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.67)
+# Lou's Room & Desk (v1.68)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -47,7 +47,7 @@ UGREEN NASync DXP2800 (2-bay, dark grey aluminum, 109 x 177 x 231 mm) on the des
 16" MacBook Pro (M1 Pro 10-core CPU / 16-core GPU, 16 GB, 1 TB, Late 2021, Space Gray; 355.7 x 248.1 x 16.8 mm) closed in clamshell mode, standing on its long edge in a black VICOODA vertical stand on the desk under the iPad tray, broad faces parallel to the Legion's side, stickers on the lid (generic shapes, no logos). Tap for its card. Part of the Stations layer.
 
 ## Server Network (v1.61)
-The server-shelf Deco XE75 is a satellite with Ethernet backhaul. Its three ports: the wall jack (backhaul to the main Deco), the HP printer, and the TL-SG108 switch. The switch feeds the DS218+, Home Assistant Green, Starling Home Hub and the desk. Recorded on the Deco, switch, printer and Starling cards (no cables modeled yet).
+The server-shelf Deco XE75 is a satellite with Ethernet backhaul. Its three ports: the wall jack (backhaul to the main Deco), the HP printer, and the TL-SG108 switch. The switch feeds the DS218+, Home Assistant Green, Starling Home Hub and the desk switch. The desk switch (TP-Link TL-SG105, 5-port, v1.68, section 5j) sits at the back of the Station 1 desk and feeds the UGREEN NAS, the Legion and the USB-C dock (one port free). Recorded on the Deco, switch, printer and Starling cards (no cables modeled yet).
 
 ## Port Labels (v1.54)
 After **Show back & ports**, each port group on the tower's back gets a floating label with a green leader line (drawn on top so they never hide behind the case). Labels sit in two columns beside the tower and turn with it. **Port labels** in the ☰ menu turns them on or off (on by default, remembered per browser). They're left out of the selection outline.
