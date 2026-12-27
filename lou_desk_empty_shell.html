@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.75 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.76 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1555,6 +1555,41 @@
         box(0.0055, 0.013, 0.002, 0x1d4ed8, 0, ddY + 0.01, DD.d / 2 + 0.001, dellDock);                 // front USB-A (PowerShare)
 
         // =====================================================================
+        //  5m. STATION 2 NEST HUB (v1.76): Google Nest Hub (2nd Gen), Charcoal, 177.4 W x 120.4 H x 69.5 D mm,
+        //  on the window wing under the LG 38WK95C-W, screen toward the Station 2 chair, showing a live clock
+        //  (the viewer's local time, refreshed every 15 s).
+        // =====================================================================
+        var nestHub = grp(-0.40, top, S2_Z, Math.PI / 2, stationsGroup);                            // local +z (screen) -> world +x
+        nestHub.userData.hw = 'nestHub';
+        var NH = { w: 0.1774, h: 0.1204, d: 0.0695 };
+        var fabric = mat(0x3b3d42, { roughness: 0.95 });                                             // charcoal fabric
+        var pod = box(NH.w - 0.004, 0.05, NH.d - 0.012, fabric, 0, 0.025, -0.006, nestHub);          // speaker base
+        cyl(0.006, 0.006, NH.w - 0.01, fabric, 0, 0.006, NH.d / 2 - 0.012, nestHub, 12).rotation.z = Math.PI / 2; // rounded front lip
+        var nhScreen = new THREE.Group();
+        nhScreen.position.set(0, 0.012, NH.d / 2 - 0.02);
+        nhScreen.rotation.x = -0.26;                                                                  // leans back ~15 degrees
+        nestHub.add(nhScreen);
+        box(NH.w, NH.h - 0.012, 0.008, mat(0xe7e7e3, { roughness: 0.5 }), 0, (NH.h - 0.012) / 2, 0, nhScreen);     // white bezel frame
+        var clockCanvas = document.createElement('canvas'); clockCanvas.width = 512; clockCanvas.height = 300;
+        var clockTex = new THREE.CanvasTexture(clockCanvas); clockTex.encoding = THREE.sRGBEncoding;
+        function drawClock() {
+          var g = clockCanvas.getContext('2d'), d = new Date();
+          var h = d.getHours() % 12 || 12, m = ('0' + d.getMinutes()).slice(-2);
+          g.fillStyle = '#000'; g.fillRect(0, 0, 512, 300);
+          g.fillStyle = '#f1f5f9'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.font = '300 150px Inter, system-ui, sans-serif'; g.fillText(h + ' ' + m, 256, 140);
+          g.fillStyle = '#f1f5f9'; g.beginPath(); g.arc(256 + (h > 9 ? 8 : -26), 110, 6, 0, 7); g.arc(256 + (h > 9 ? 8 : -26), 170, 6, 0, 7); g.fill();
+          g.font = '400 26px Inter, system-ui, sans-serif'; g.fillStyle = '#94a3b8';
+          g.fillText(d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), 256, 250);
+          clockTex.needsUpdate = true;
+        }
+        drawClock(); setInterval(drawClock, 15000);
+        var nhDisplay = new THREE.Mesh(new THREE.PlaneGeometry(NH.w - 0.026, NH.h - 0.034),
+          new THREE.MeshStandardMaterial({ map: clockTex, emissive: 0xffffff, emissiveMap: clockTex, emissiveIntensity: 0.9, roughness: 0.3 }));
+        nhDisplay.position.set(0, (NH.h - 0.012) / 2 + 0.002, 0.0042);
+        nhScreen.add(nhDisplay);
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1576,6 +1611,13 @@
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          nestHub: {
+            icon: 'smarthome', kicker: 'Station 2 · Smart display', title: 'Google Nest Hub (2nd Gen)', model: 'Charcoal',
+            role: 'Clock and Google Home controls under the LG ultrawide. The screen shows your local time.',
+            specs: [['Display', '7" touchscreen, 1024 × 600'], ['Sensors', 'Soli (Motion Sense), ambient light, temperature'],
+                    ['Smart home', 'Matter, Thread border router, Google Home hub'], ['Connectivity', 'Wi-Fi 5, Bluetooth 5.0, Chromecast built in'],
+                    ['Size', '177.4 × 120.4 × 69.5 mm, 558 g'], ['Spot', 'Window wing, under the LG 38WK95C-W']]
+          },
           dellDock: {
             icon: 'outlet', kicker: 'Station 2 · Dock', title: 'Dell Thunderbolt Dock WD22TB4', model: 'Modular Thunderbolt 4 dock, black',
             role: 'Station 2 dock for Lou\'s work MacBook Pro 16" (M3, 36 GB): displays, USB and Ethernet over one Thunderbolt 4 cable. Locked on the cabinet beside Station 2.',
@@ -1737,7 +1779,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { nestHub: nestHub, dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1981,7 +2023,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock, nestHub);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;

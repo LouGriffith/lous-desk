@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.76 (2026-12-27)
+- New Google Nest Hub (2nd Gen, Charcoal) under the Station 2 LG ultrawide: fabric speaker base, white-framed screen leaning back toward the chair
+- Its screen shows a live clock and date in the viewer's local time (redrawn every 15 s)
+- Nest Hub card: display, sensors, Matter / Thread, connectivity, size and weight
+
 ## v1.75 (2026-12-27)
 - Station 2 ultrawide identified as the LG 38WK95C-W: 880 x 367 mm panel (was a 34" 860 x 370 placeholder), gentler 2300R curve (was 1900R), silver front with a bottom chin, white back
 - `ultrawide()` takes optional size / curve / finish settings, so the two stations' screens can differ
