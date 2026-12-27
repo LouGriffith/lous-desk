@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.53 (2026-12-27)
+- Phones: the 👁 views button now sits directly above ☰ in the bottom-left corner; menu and views panels open above the pair
+- Phones: hardware cards fill the bottom strip beside the two buttons (expanded or minimized), instead of stacking over them
+
 ## v1.52 (2026-12-27)
 - Hardware cards moved to the bottom: bottom-right on desktop, full-width just above the ☰ / 👁 buttons on phones; tall cards scroll inside a capped height
 - New minimize chevron beside ✕: collapses the card to its header (icon, title, power button); tap the chevron or the title to expand. The choice is remembered per browser

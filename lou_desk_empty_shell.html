@@ -61,11 +61,11 @@
     #hw-card.min #hw-min-ico { transform:rotate(180deg); }
     #hw-card.min #hw-icon { width:2rem !important; height:2rem !important; }
     @media (max-width: 640px) {
-      #hw-card { left:1rem; right:1rem; width:auto !important; bottom:calc(5.5rem + env(safe-area-inset-bottom)); max-height:42vh; }
+      #hw-card { left:5.25rem; right:1rem; width:auto !important; bottom:calc(1.25rem + env(safe-area-inset-bottom)); max-height:42vh; } /* v1.53: fills the bottom beside the buttons */
       #menu-btn, #views-btn { top:auto; right:auto; bottom:calc(1.25rem + env(safe-area-inset-bottom)); width:3.5rem; height:3.5rem; border-radius:1.1rem; }
       #menu-btn { left:1rem; }
-      #views-btn { left:5.25rem; }
-      #menu-panel, #views-panel { top:auto; right:auto; left:1rem; bottom:calc(5.5rem + env(safe-area-inset-bottom)); max-height:calc(100vh - 9rem); }
+      #views-btn { left:1rem; bottom:calc(5.5rem + env(safe-area-inset-bottom)); }   /* v1.53: stacked above ☰ */
+      #menu-panel, #views-panel { top:auto; right:auto; left:1rem; bottom:calc(9.75rem + env(safe-area-inset-bottom)); max-height:calc(100vh - 13.5rem); }
     }
     .preset-btn {
       transition: all 0.16s ease;
@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.52 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.53 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
