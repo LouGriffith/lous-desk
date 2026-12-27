@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.33 (2026-12-27)
+- Raised both curved ultrawides by 1 ft (0.305m): Station 1 center 1.03 -> 1.335m, Station 2 center 1.00 -> 1.305m; arms, light bar and webcam follow
+- Poles lengthened so the raised arms still clamp below the pole top: VIVO (Station 1) 0.40 -> 0.70m, PUTORSEN (Station 2) 0.50 -> 0.68m
+- Station 1 and Station 2 camera presets raised 0.15m to keep the screens framed
+
 ## v1.32 (2026-12-27)
 - Chair hidden by default; the toggle starts as `Show Chair`
 - New `fitPos()`: on narrow/portrait screens presets pull the camera straight back from their target (factor 1.5 / aspect, clamped 1–3.2) so the whole station fits on a phone

@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.32 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.33 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -152,8 +152,8 @@
 
         var PRESETS = {
           overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
-          station1: { pos: new THREE.Vector3(0.78, 1.32, 0.98), target: new THREE.Vector3(0.62, 1.0, -0.5) },  // chair view of Station 1
-          station2: { pos: new THREE.Vector3(1.6, 1.4, 0.8), target: new THREE.Vector3(-0.55, 1.05, 0.62) },  // chair view of Station 2
+          station1: { pos: new THREE.Vector3(0.78, 1.47, 0.98), target: new THREE.Vector3(0.62, 1.15, -0.5) },  // chair view of Station 1
+          station2: { pos: new THREE.Vector3(1.6, 1.55, 0.8), target: new THREE.Vector3(-0.55, 1.2, 0.62) },  // chair view of Station 2
           server:   { pos: new THREE.Vector3(0.05, 0.72, 0.8), target: new THREE.Vector3(-0.32, 0.18, 0.1) }  // crouched view under the window wing
         };
 
@@ -642,11 +642,11 @@
         // VIVO STAND-V002 dual monitor desk mount (Amazon B009S750LA): black steel pole ~0.40m
         // (15.75") with C-clamp, two articulating arms off one collar. Arm 1 -> ultrawide;
         // arm 2 is folded back along the wall (not holding a screen in this model).
-        var S1_X = 0.47, S1_Y = 1.03, S1_Z = -0.48;
+        var S1_X = 0.47, S1_Y = 1.335, S1_Z = -0.48;                 // v1.33: raised 1 ft (was 1.03)
         ultrawide(S1_X, S1_Y, S1_Z, 0.1, mainTex);
         // v1.14 (photos): pole stands at the back edge just right of the screen's center
         var POLE1 = new THREE.Vector3(S1_X + 0.2, 0, -0.73);
-        var POLE1_H = 0.40;
+        var POLE1_H = 0.70;                                                                   // v1.33: taller so the raised arm still has pole above it
         cyl(0.019, 0.019, POLE1_H, gearBlack, POLE1.x, top + POLE1_H / 2, POLE1.z, stationsGroup);   // VIVO pole
         cyl(0.07, 0.075, 0.012, gearBlack, POLE1.x, top + 0.006, POLE1.z, stationsGroup, 24);        // round base plate
         box(0.09, 0.05, 0.02, gearBlack, POLE1.x, under - 0.03, POLE1.z, stationsGroup);             // clamp jaw
@@ -733,7 +733,7 @@
         // (Amazon B0F1TRLPPF): single black pole ~0.50m tall (19.69"), C-clamp, two gas-spring
         // arms on stacked collars. Lower arm -> curved ultrawide; upper arm -> LG 24" flat.
         // Ultrawide's left edge (as seen from the chair) lines up with the end of the window wing.
-        var S2_X = -0.5, S2_Y = 1.0, S2_Z = WING_END - UW_W / 2 - 0.01;
+        var S2_X = -0.5, S2_Y = 1.305, S2_Z = WING_END - UW_W / 2 - 0.01;   // v1.33: raised 1 ft (was 1.0)
         ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, null);
 
         var lgFlat = grp(-0.58, 1.34, 0.02, Math.PI / 2 - 0.3, stationsGroup);
@@ -764,7 +764,7 @@
         }
 
         var POLE2 = new THREE.Vector3(-0.73, 0, 0.5);
-        var POLE2_H = 0.50;                                                                  // 19.69" overall height
+        var POLE2_H = 0.68;                                                                  // v1.33: taller (was 19.69") for the raised ultrawide
         cyl(0.022, 0.022, POLE2_H, gearBlack, POLE2.x, top + POLE2_H / 2, POLE2.z, stationsGroup);
         box(0.1, 0.012, 0.1, gearBlack, POLE2.x, top + 0.006, POLE2.z, stationsGroup);           // clamp plate
         box(0.1, 0.05, 0.02, gearBlack, POLE2.x, under - 0.03, POLE2.z, stationsGroup);          // clamp jaw under the desk
