@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.67 (2026-12-27)
+- Station 1 desk order fixed from Lou's marked screenshot: the MacBook moves into the NAS's old spot, and the UGREEN NAS moves right, next to the Legion (in front of the iPad-tray pole)
+
 ## v1.66 (2026-12-27)
 - MacBook Pro moved about 12 cm toward the Legion, so it stands right beside the UGREEN NAS (order from the window side: MacBook, NAS, Legion)
 
