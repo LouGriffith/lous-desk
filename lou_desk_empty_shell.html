@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.59 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.60 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1511,8 +1511,8 @@
           },
           deco: {
             icon: 'wifi', kicker: 'Server · Wi-Fi', title: 'TP-Link Deco XE75', model: 'AXE5400 Tri-Band Mesh Wi-Fi 6E',
-            role: 'Mesh Wi-Fi node for the office.',
-            specs: [['Wi-Fi', 'Wi-Fi 6E, tri-band'], ['Speeds', '6 GHz 2402 + 5 GHz 2402 + 2.4 GHz 574 Mbps'], ['Ports', '3 × Gigabit Ethernet (WAN/LAN auto-sensing)'],
+            role: 'Satellite mesh node for the office, with wired (Ethernet) backhaul to the main Deco.',
+            specs: [['Mesh role', 'Satellite · Ethernet backhaul'], ['Wi-Fi', 'Wi-Fi 6E, tri-band'], ['Speeds', '6 GHz 2402 + 5 GHz 2402 + 2.4 GHz 574 Mbps'], ['Ports', '3 × Gigabit Ethernet (WAN/LAN auto-sensing)'],
                     ['Antennas', '4 internal'], ['Size', '105 × 105 × 169 mm (4.1 × 4.1 × 6.7 in)'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, front-left corner']]
           },
           sw: {
@@ -1532,7 +1532,7 @@
             icon: 'smarthome', kicker: 'Server · Smart home', title: 'Starling Home Hub', model: 'Nest-to-HomeKit bridge',
             role: 'Brings the Google Nest cameras, doorbell and thermostat into Apple Home and Siri, over the local network.',
             specs: [['Bridges', 'Nest Thermostat, Temperature Sensor, Protect, cameras, doorbells, Nest × Yale Lock'], ['Also', 'Nest speakers to AirPlay'],
-                    ['Network', 'Ethernet (wired to the switch, on the main router\'s network)'], ['Power', 'Micro-USB adapter'],
+                    ['Network', 'Ethernet to the switch; should trace back to the main Deco over the backhaul cable, not through this satellite'], ['Power', 'Micro-USB adapter'],
                     ['Size', '52 × 55.5 × 25 mm, 30 g'], ['Spot', 'Lower stand, at the back']]
           },
           surge: {

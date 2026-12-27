@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.60 (2026-12-27)
+- Deco card: this XE75 is a satellite node with Ethernet backhaul to the main Deco
+- Starling card: network note that its path should reach the main Deco over the backhaul cable (Starling asks to be on the gateway router or a switch wired to it)
+
 ## v1.59 (2026-12-27)
 - Starling Home Hub resized to its real 52 x 55.5 x 25 mm, 30 g (was a 90 x 60 x 35 mm photo guess), from the dimensions Lou found
 - Reshaped to match product photos: frosted top, Ethernet port and vent slots toward the chair, Micro-USB on the side (no logo); card size updated
