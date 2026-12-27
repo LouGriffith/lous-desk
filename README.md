@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.64)
+# Lou's Room & Desk (v1.65)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -39,6 +39,9 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
+
+## Station 1 NAS (v1.65, section 5i)
+UGREEN NASync DXP2800 (2-bay, dark grey aluminum, 109 x 177 x 231 mm) on the desk between the MacBook and the Legion, front toward the chair: silver bezel, bays 01 / 02, power button, status lights, front USB-C and USB-A. Tap for its card (N100, 8 GB DDR5, 2 bays + 2 M.2, 2.5GbE). Part of the Stations layer.
 
 ## Station 1 Laptop (v1.62, section 5h)
 16" MacBook Pro (M1 Pro 10-core CPU / 16-core GPU, 16 GB, 1 TB, Late 2021, Space Gray; 355.7 x 248.1 x 16.8 mm) closed in clamshell mode, standing on its long edge in a black VICOODA vertical stand on the desk under the iPad tray, broad faces parallel to the Legion's side, stickers on the lid (generic shapes, no logos). Tap for its card. Part of the Stations layer.

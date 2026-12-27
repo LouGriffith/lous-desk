@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.64 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.65 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1468,6 +1468,29 @@
         });
 
         // =====================================================================
+        //  5i. STATION 1 NAS (v1.65): UGREEN NASync DXP2800, 2-bay, dark grey aluminum, 109 W x 177 H x 231 D mm,
+        //  on the desk between the MacBook and the Legion, front (bays 01 / 02) toward the chair.
+        // =====================================================================
+        var ugNas = grp(1.36, top, -0.55, 0, stationsGroup);
+        ugNas.userData.hw = 'ugNas';
+        var UG = { w: 0.109, h: 0.177, d: 0.231 };
+        box(UG.w, UG.h, UG.d, mat(0x3d4046, { metalness: 0.7, roughness: 0.4 }), 0, UG.h / 2, 0, ugNas);         // body
+        box(UG.w - 0.008, UG.h - 0.008, 0.004, mat(0x9ca0a6, { metalness: 0.85, roughness: 0.3 }), 0, UG.h / 2, UG.d / 2 + 0.001, ugNas); // silver bezel
+        var ugFront = tex(200, 330, function (g, w, h) {
+          g.fillStyle = '#0d0e10'; rr(g, 6, 6, w - 12, h - 12, 14);
+          [[22, '01'], [104, '02']].forEach(function (b) {
+            g.fillStyle = '#16181c'; rr(g, b[0], 20, 74, 230, 8);
+            g.strokeStyle = '#3a3d44'; g.lineWidth = 3; g.strokeRect(b[0] + 2, 22, 70, 226);
+            g.fillStyle = '#d9dce0'; g.font = 'bold 30px sans-serif'; g.fillText(b[1], b[0] + 18, 62);
+            g.fillStyle = '#2a2d33'; g.beginPath(); g.arc(b[0] + 37, 222, 9, 0, 7); g.fill();          // tray release
+          });
+          g.fillStyle = '#2a2d33'; rr(g, 22, 268, 40, 12, 4);                                          // power button
+          [[96, '#22c55e'], [110, '#22c55e'], [124, '#38bdf8']].forEach(function (l) { g.fillStyle = l[1]; g.fillRect(l[0], 272, 8, 4); }); // LAN / disk / status lights
+          g.fillStyle = '#9aa0a8'; rr(g, 140, 266, 14, 7, 3); g.fillRect(160, 266, 16, 7);             // front USB-C + USB-A
+        });
+        box(UG.w - 0.016, UG.h - 0.016, 0.002, mat(0xffffff, { map: ugFront, roughness: 0.6 }), 0, UG.h / 2, UG.d / 2 + 0.0035, ugNas);
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1489,6 +1512,12 @@
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          ugNas: {
+            icon: 'storage', kicker: 'Station 1 · Storage', title: 'UGREEN NASync DXP2800', model: '2-bay NAS, dark grey aluminum',
+            role: 'Desk-side NAS between the MacBook and the Legion (the DS218+ lives on the server shelf).',
+            specs: [['CPU', 'Intel N100, 4 cores, up to 3.4 GHz'], ['Memory', '8 GB DDR5 (up to 16 GB)'], ['Storage', '2 × 3.5"/2.5" SATA bays + 2 × M.2 NVMe; 32 GB eMMC system'],
+                    ['Network', '1 × 2.5GbE'], ['Front ports', 'USB-C + USB-A, both 10 Gb/s'], ['Size', '109 × 177 × 231 mm (W × H × D), about 2.5 kg'], ['Spot', 'Desk, between the MacBook and the Legion']]
+          },
           macbook: {
             icon: 'compute', kicker: 'Station 1 · Laptop', title: 'MacBook Pro 16"', model: 'Apple M1 Pro, Late 2021, Space Gray (Renewed)',
             role: 'Closed in clamshell mode, standing on its long edge in a VICOODA vertical stand under the iPad tray, parallel to the Legion. Stickers on the lid.',
@@ -1621,7 +1650,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1865,7 +1894,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;
