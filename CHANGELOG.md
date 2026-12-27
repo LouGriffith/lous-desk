@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.24 (2026-12-26)
+- Hardware cards now show a type icon in a green tile next to the title
+- New `HW_ICONS` set of inline line icons: storage (DS218+), Wi-Fi (Deco), network (switch), smart home (Home Assistant Green), power (brick), outlet (surge protector), compute (Mac mini), furniture (Allsop stands)
+- Each `HARDWARE` entry gains an `icon` field
+
 ## v1.23 (2026-12-26)
 - New section 5c: tap/click hardware in the server space to open a glass details card (kicker, name, model, role, spec table) with a green Box3Helper outline on the selection
 - `HARDWARE` data object holds every card; entries attach to device groups via `userData.hw`

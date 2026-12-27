@@ -64,13 +64,14 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.23 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.24 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
     <div id="hw-card" class="hidden glass fixed z-30 top-24 right-4 rounded-2xl p-4 text-slate-100" style="width:min(22rem, calc(100vw - 2rem));">
       <div class="flex items-start justify-between gap-3">
-        <div>
+        <div id="hw-icon" class="shrink-0 flex items-center justify-center rounded-xl text-emerald-300" style="width:2.5rem;height:2.5rem;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);"></div>
+        <div class="flex-1 min-w-0">
           <div id="hw-kicker" class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold"></div>
           <h3 id="hw-title" class="text-base font-semibold leading-tight mt-0.5"></h3>
           <p id="hw-model" class="text-xs text-slate-400 mt-0.5"></p>
@@ -917,52 +918,63 @@
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
+        // v1.24: one simple line icon per hardware type (24x24 viewBox, stroke = currentColor)
+        var HW_ICONS = {
+          storage:   '<rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><circle cx="12" cy="17" r="1"/>',
+          wifi:      '<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+          network:   '<rect x="2" y="8" width="20" height="8" rx="1.5"/><line x1="6" y1="12" x2="6" y2="12.01"/><line x1="10" y1="12" x2="10" y2="12.01"/><line x1="14" y1="12" x2="14" y2="12.01"/><line x1="18" y1="12" x2="18" y2="12.01"/>',
+          smarthome: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0"/><circle cx="12" cy="18" r="0.8"/>',
+          power:     '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+          outlet:    '<rect x="2" y="8" width="20" height="8" rx="2"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="8" y1="11" x2="8" y2="13"/><line x1="12" y1="11" x2="12" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/><circle cx="18.5" cy="12" r="1"/>',
+          compute:   '<rect x="3" y="7" width="18" height="10" rx="3"/><line x1="7" y1="13.5" x2="7.01" y2="13.5"/><line x1="10" y1="17" x2="14" y2="17"/>',
+          furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
+        };
         var HARDWARE = {
           nas: {
-            kicker: 'Server · Storage', title: 'Synology DS218+', model: '2-bay NAS',
+            icon: 'storage', kicker: 'Server · Storage', title: 'Synology DS218+', model: '2-bay NAS',
             role: 'Network storage and backups for the house.',
             specs: [['CPU', 'Intel Celeron J3355, dual-core 2.0 GHz'], ['Memory', '2 GB DDR3L (expandable to 6 GB)'],
                     ['Bays', '2 × 3.5"/2.5" SATA'], ['Network', '1 × Gigabit LAN'], ['Ports', '2 × USB 3.0, eSATA'],
                     ['Size', '165 × 108 × 233 mm'], ['Spot', 'Top stand, middle, front toward the chair']]
           },
           deco: {
-            kicker: 'Server · Wi-Fi', title: 'TP-Link Deco', model: 'Mesh Wi-Fi unit (model TBD)',
+            icon: 'wifi', kicker: 'Server · Wi-Fi', title: 'TP-Link Deco', model: 'Mesh Wi-Fi unit (model TBD)',
             role: 'Mesh Wi-Fi node for the office.',
             specs: [['Type', 'Mesh Wi-Fi router / node'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, window end']]
           },
           sw: {
-            kicker: 'Server · Network', title: 'TP-Link Gigabit Switch', model: '10-port desktop switch (model TBD)',
+            icon: 'network', kicker: 'Server · Network', title: 'TP-Link Gigabit Switch', model: '10-port desktop switch (model TBD)',
             role: 'Wired backbone: NAS, Home Assistant, Deco and the desk all plug in here.',
             specs: [['Ports', '10 × Gigabit RJ45'], ['Housing', 'Blue metal desktop case'], ['Spot', 'Lower stand, parallel to the front edge']]
           },
           haGreen: {
-            kicker: 'Server · Smart home', title: 'Home Assistant Green', model: 'Home Assistant hub',
+            icon: 'smarthome', kicker: 'Server · Smart home', title: 'Home Assistant Green', model: 'Home Assistant hub',
             role: 'Runs Home Assistant for the whole house.',
             specs: [['CPU', 'Rockchip RK3566, quad-core'], ['Memory', '4 GB RAM'], ['Storage', '32 GB eMMC'],
                     ['Network', 'Gigabit Ethernet'], ['Size', '112 × 112 × 32 mm'], ['Spot', 'On top of the switch']]
           },
           brick: {
-            kicker: 'Server · Power', title: 'Power brick', model: 'White adapter / injector (TBD)',
+            icon: 'power', kicker: 'Server · Power', title: 'Power brick', model: 'White adapter / injector (TBD)',
             role: 'Power adapter behind the switch.',
             specs: [['Spot', 'Lower stand, behind the switch'], ['Feeds', 'TBD']]
           },
           surge: {
-            kicker: 'Server · Power', title: 'Surge protector', model: '6-outlet strip (model TBD)',
+            icon: 'outlet', kicker: 'Server · Power', title: 'Surge protector', model: '6-outlet strip (model TBD)',
             role: 'Powers everything in the server space.',
             specs: [['Outlets', '6 (as modeled)'], ['Spot', 'Carpet under the lower stand']]
           },
           macMini: {
-            kicker: 'Server · Compute', title: 'Mac mini', model: 'Silver, 197 mm body (model TBD)',
+            icon: 'compute', kicker: 'Server · Compute', title: 'Mac mini', model: 'Silver, 197 mm body (model TBD)',
             role: 'Headless Mac under the desk corner.',
             specs: [['Size', '197 × 197 × 36 mm'], ['Spot', 'On top of the middle Alex, between the desk legs']]
           },
           standTop: {
-            kicker: 'Server · Furniture', title: 'Allsop Metal Art Corner Stand', model: 'Upper stand (B000FNPNO0)',
+            icon: 'furniture', kicker: 'Server · Furniture', title: 'Allsop Metal Art Corner Stand', model: 'Upper stand (B000FNPNO0)',
             role: 'Holds the Deco and the DS218+.',
             specs: [['Size', '20" × 11.5" × 5" (508 × 292 × 127 mm)'], ['Capacity', '40 lb'], ['Build', 'Steel, pewter powder coat, perforated top']]
           },
           standLow: {
-            kicker: 'Server · Furniture', title: 'Allsop Metal Art Corner Stand', model: 'Lower stand (B000FNPNO0)',
+            icon: 'furniture', kicker: 'Server · Furniture', title: 'Allsop Metal Art Corner Stand', model: 'Lower stand (B000FNPNO0)',
             role: 'Holds the switch, Home Assistant Green and power brick; surge strip sits under it.',
             specs: [['Size', '20" × 11.5" × 5" (508 × 292 × 127 mm)'], ['Capacity', '40 lb'], ['Build', 'Steel, pewter powder coat, perforated top']]
           }
@@ -979,6 +991,7 @@
         function showHwCard(key) {
           var info = HARDWARE[key];
           if (!info || !hwCard) return;
+          document.getElementById('hw-icon').innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (HW_ICONS[info.icon] || '') + '</svg>';
           document.getElementById('hw-kicker').textContent = info.kicker;
           document.getElementById('hw-title').textContent = info.title;
           document.getElementById('hw-model').textContent = info.model;
