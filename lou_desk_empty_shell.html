@@ -87,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.50 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.51 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -109,6 +109,14 @@
       </div>
       <p id="hw-role" class="text-xs text-slate-200 mt-2"></p>
       <dl id="hw-specs" class="mt-3 text-[11px]" style="display:grid;grid-template-columns:auto 1fr;column-gap:0.75rem;row-gap:0.25rem;"></dl>
+      <button id="hw-spin" class="hidden mt-3 w-full flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-emerald-300" style="border:1px solid rgba(52,211,153,0.4);background:rgba(52,211,153,0.08);" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        <span id="hw-spin-label">Show back &amp; ports</span>
+      </button>
+      <div id="hw-rear" class="hidden mt-3 pt-3" style="border-top:1px solid rgba(255,255,255,0.12);">
+        <div class="text-[11px] text-slate-300 font-medium mb-1.5">Rear ports</div>
+        <dl id="hw-rear-list" class="text-[11px]" style="display:grid;grid-template-columns:auto 1fr;column-gap:0.75rem;row-gap:0.25rem;"></dl>
+      </div>
       <div id="hw-adjust" class="hidden mt-3 pt-3" style="border-top:1px solid rgba(255,255,255,0.12);">
         <div class="flex items-center justify-between text-[11px]">
           <span class="text-slate-300 font-medium">Height</span>
@@ -1205,6 +1213,128 @@
         });
 
         // =====================================================================
+        //  5g. TOWER REAR PANELS (v1.51): port layouts drawn on the back of both towers, from the
+        //  makers' rear-panel lists. Positions are approximate; port counts and types follow the specs.
+        //  Canvas is in mm (K px per mm), seen from behind: canvas left = the viewer's left.
+        // =====================================================================
+        var K = 3;
+        function rearTex(wmm, hmm, draw) {
+          return tex(Math.round(wmm * K), Math.round(hmm * K), function (g) { g.scale(K, K); draw(g); });
+        }
+        var P = {
+          plate: function (g, x, y, w, h, c) { g.fillStyle = c || '#17181c'; g.fillRect(x, y, w, h); },
+          usbA: function (g, x, y, c) { g.fillStyle = '#9aa0a8'; g.fillRect(x, y, 13, 5.6); g.fillStyle = '#0b0b0d'; g.fillRect(x + 0.8, y + 0.8, 11.4, 4); g.fillStyle = c || '#111'; g.fillRect(x + 1.2, y + 1, 10.6, 1.8); },
+          usbC: function (g, x, y) { g.fillStyle = '#9aa0a8'; rr(g, x, y, 9, 3.4, 1.7); g.fillStyle = '#0b0b0d'; rr(g, x + 0.6, y + 0.6, 7.8, 2.2, 1.1); g.fillStyle = '#555'; g.fillRect(x + 2, y + 1.4, 5, 0.6); },
+          rj45: function (g, x, y) { g.fillStyle = '#9aa0a8'; g.fillRect(x, y, 16, 13.5); g.fillStyle = '#0b0b0d'; g.fillRect(x + 1, y + 1, 14, 11); g.fillRect(x + 5.5, y + 12, 5, 1.5); g.fillStyle = '#22c55e'; g.fillRect(x + 1.2, y + 1.2, 2.5, 1.5); g.fillStyle = '#f59e0b'; g.fillRect(x + 12.3, y + 1.2, 2.5, 1.5); },
+          jack: function (g, x, y, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fill(); g.fillStyle = '#050505'; g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); },
+          dp: function (g, x, y) { g.fillStyle = '#9aa0a8'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 16, y); g.lineTo(x + 16, y + 5); g.lineTo(x + 1.6, y + 5); g.lineTo(x, y + 3.4); g.closePath(); g.fill(); g.fillStyle = '#0b0b0d'; g.fillRect(x + 1.5, y + 0.8, 13.5, 3.2); },
+          hdmi: function (g, x, y) { g.fillStyle = '#9aa0a8'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 15, y); g.lineTo(x + 15, y + 3.8); g.lineTo(x + 13.5, y + 5.6); g.lineTo(x + 1.5, y + 5.6); g.lineTo(x, y + 3.8); g.closePath(); g.fill(); g.fillStyle = '#0b0b0d'; g.fillRect(x + 1.2, y + 0.9, 12.6, 3); },
+          dvi: function (g, x, y) { g.fillStyle = '#e8e8e8'; g.fillRect(x, y, 37, 9); g.fillStyle = '#d4d4d4'; g.fillRect(x + 4, y + 1.5, 29, 6); g.fillStyle = '#222'; for (var r = 0; r < 3; r++) for (var c = 0; c < 8; c++) g.fillRect(x + 6 + c * 3, y + 2.2 + r * 1.8, 1, 0.9); g.fillStyle = '#888'; g.beginPath(); g.arc(x + 2, y + 4.5, 1.2, 0, 7); g.arc(x + 35, y + 4.5, 1.2, 0, 7); g.fill(); },
+          optical: function (g, x, y) { g.fillStyle = '#2a2a2a'; g.fillRect(x, y, 7, 7); g.fillStyle = '#7f1d1d'; g.fillRect(x + 1.8, y + 1.8, 3.4, 3.4); },
+          coax: function (g, x, y) { g.fillStyle = '#f97316'; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fill(); g.fillStyle = '#cbd5e1'; g.beginPath(); g.arc(x, y, 1.4, 0, 7); g.fill(); },
+          led: function (g, x, y) { g.fillStyle = '#334155'; g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); },
+          toggle: function (g, x, y) { g.fillStyle = '#9aa0a8'; rr(g, x, y, 9, 4.5, 1.5); g.fillStyle = '#111'; rr(g, x + 1, y + 1, 3.5, 2.5, 1); },
+          lock: function (g, x, y) { g.fillStyle = '#0b0b0d'; rr(g, x, y, 7, 3.2, 1); },
+          fan: function (g, cx, cy, r) {
+            g.fillStyle = '#101114'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+            g.strokeStyle = '#3a3d44'; g.lineWidth = 1.2;
+            for (var rr2 = r * 0.25; rr2 < r; rr2 += r * 0.16) { g.beginPath(); g.arc(cx, cy, rr2, 0, 7); g.stroke(); }
+            for (var a = 0; a < 4; a++) { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a * 1.571 + 0.78) * r, cy + Math.sin(a * 1.571 + 0.78) * r); g.stroke(); }
+          },
+          slots: function (g, x, y, w, n, pitch) {
+            for (var i = 0; i < n; i++) {
+              g.fillStyle = '#2b2e34'; g.fillRect(x, y + i * pitch, w, pitch - 2);
+              g.fillStyle = '#16171b'; for (var v = 6; v < w - 6; v += 5) g.fillRect(x + v, y + i * pitch + 3, 2.6, pitch - 8);
+            }
+          },
+          bracket: function (g, x, y, w, h) { g.fillStyle = '#3a3d44'; g.fillRect(x, y, w, h); g.fillStyle = '#23252a'; for (var v = x + 4; v < x + w - 4; v += 4) g.fillRect(v, y + h - 6, 2, 4); },
+          psu: function (g, x, y, w, h) {
+            g.fillStyle = '#1b1c20'; g.fillRect(x, y, w, h);
+            g.fillStyle = '#0d0e10'; rr(g, x + 8, y + h / 2 - 12, 30, 24, 3);                       // C14 inlet
+            g.fillStyle = '#9aa0a8'; [[16, -4], [30, -4], [23, 5]].forEach(function (p) { g.fillRect(x + p[0] - 1, y + h / 2 + p[1] - 2.5, 2, 5); });
+            g.fillStyle = '#111'; rr(g, x + 46, y + h / 2 - 7, 8, 14, 2);                           // rocker switch
+            for (var hx = x + 66; hx < x + w - 6; hx += 7) for (var hy = y + 6; hy < y + h - 6; hy += 7) { g.fillStyle = '#060607'; g.beginPath(); g.arc(hx, hy, 2.4, 0, 7); g.fill(); }
+          }
+        };
+
+        // Lenovo Legion Tower 5i Gen 8 rear (glass side is the viewer's right from behind)
+        var LR = { w: 195, h: 416 };
+        var legionRearTex = rearTex(LR.w, LR.h, function (g) {
+          P.plate(g, 0, 0, LR.w, LR.h, '#43464c');
+          P.plate(g, 10, 18, 46, 172, '#141518');                                    // I/O shield
+          P.toggle(g, 28.5, 24);                                                      // lighting switch
+          [38, 46, 58, 66].forEach(function (y) { P.usbA(g, 26.5, y); });             // 4x USB 2.0
+          P.usbC(g, 28.5, 82);                                                        // USB-C 3.2 Gen 2
+          [92, 100].forEach(function (y) { P.usbA(g, 26.5, y, '#1d4ed8'); });         // 2x USB 3.2 Gen 1
+          P.rj45(g, 25, 114);                                                         // 2.5GbE
+          [['#60a5fa', 145], ['#4ade80', 157], ['#f472b6', 169]].forEach(function (j) { P.jack(g, 33, j[1], j[0]); }); // line-in, out, mic
+          P.fan(g, 125, 92, 56);                                                      // rear exhaust fan
+          P.slots(g, 14, 214, 118, 4, 20);                                            // PCIe area
+          P.bracket(g, 14, 212, 118, 40);                                             // RTX 4070 SUPER (dual-slot)
+          P.dp(g, 22, 222); P.dp(g, 42, 222); P.dp(g, 62, 222); P.hdmi(g, 86, 221.6);
+          P.lock(g, 160, 236);                                                        // security-lock slot
+          P.psu(g, 10, 318, 150, 84);
+        });
+
+        // Alienware Aurora R7 rear (between the silver side shells)
+        var AR = { w: 171, h: 452 };
+        var auroraRearTex = rearTex(AR.w, AR.h, function (g) {
+          P.plate(g, 0, 0, AR.w, AR.h, '#1a1b1f');
+          P.plate(g, 8, 14, 52, 196, '#0e0f12');                                     // motherboard I/O
+          P.led(g, 16, 22); P.optical(g, 32, 18);                                     // HDD light, optical S/PDIF
+          [32, 41, 50].forEach(function (y) { P.usbA(g, 14, y); P.usbA(g, 31, y); }); // 6x USB 2.0
+          P.plate(g, 14, 64, 16, 5, '#4b5563');                                       // DisplayPort (covered)
+          P.usbC(g, 35, 64.8);                                                        // USB 3.1 Gen 2 Type-C
+          P.usbA(g, 14, 76, '#0d9488');                                               // USB 3.1 Gen 2 Type-A
+          [[96, '#9ca3af', '#f472b6'], [108, '#4ade80', '#60a5fa'], [120, '#f97316', '#111827']].forEach(function (r) {
+            P.jack(g, 22, r[0], r[1]); P.jack(g, 38, r[0], r[2]);                    // 6 audio jacks
+          });
+          [138, 146, 154].forEach(function (y) { P.usbA(g, 12, y, '#1d4ed8'); });     // 3x USB 3.1 Gen 1
+          P.rj45(g, 30, 139);                                                         // Killer Gigabit Ethernet
+          P.coax(g, 34, 172);                                                         // coaxial S/PDIF
+          P.fan(g, 116, 96, 46);                                                      // rear exhaust fan
+          P.slots(g, 10, 236, 120, 5, 20);
+          P.bracket(g, 10, 234, 120, 40);                                             // GTX 1080 (dual-slot)
+          P.dvi(g, 14, 243); P.hdmi(g, 55, 244.7); P.dp(g, 74, 245); P.dp(g, 92, 245); P.dp(g, 110, 245);
+          P.psu(g, 10, 356, 150, 86);
+        });
+        function rearPanel(group, texr, wm, hm, z, y0) {
+          var m = new THREE.MeshStandardMaterial({ map: texr, roughness: 0.55, metalness: 0.25 });
+          var panel = new THREE.Mesh(new THREE.PlaneGeometry(wm, hm), m);
+          panel.rotation.y = Math.PI;                                                  // faces local -z (the back)
+          panel.position.set(0, y0 + hm / 2, z);
+          group.add(panel);
+          return panel;
+        }
+        rearPanel(legion, legionRearTex, LR.w / 1000, LR.h / 1000, -LG5.d / 2 - 0.0015, 0.005);
+        rearPanel(tower, auroraRearTex, AR.w / 1000, AR.h / 1000, -TW.d / 2 + 0.0085, 0.01);
+
+        // Spin a tower to show its back: lifts, turns 180 degrees, settles (clears the desk edge)
+        var SPIN = {};
+        [['legion', legion], ['aurora', tower]].forEach(function (e) {
+          SPIN[e[0]] = { g: e[1], baseRy: e[1].rotation.y, baseY: e[1].position.y, cur: 0, goal: 0, t0: 0, from: 0 };
+        });
+        var SPIN_MS = 1100;
+        function setSpin(key, back) {
+          var s = SPIN[key]; if (!s) return;
+          var goal = back ? 1 : 0;
+          if (s.goal === goal) return;
+          s.from = s.cur; s.goal = goal; s.t0 = performance.now();
+        }
+        function spinTick(now) {
+          Object.keys(SPIN).forEach(function (k) {
+            var s = SPIN[k];
+            if (s.cur === s.goal) return;
+            var p = Math.min(1, (now - s.t0) / (SPIN_MS * Math.abs(s.goal - s.from)));
+            var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            s.cur = p >= 1 ? s.goal : s.from + (s.goal - s.from) * e;
+            s.g.rotation.y = s.baseRy + Math.PI * s.cur;
+            s.g.position.y = s.baseY + Math.sin(Math.PI * s.cur) * 0.17;
+            if (hwCurrent === k) outlineHw(k);
+          });
+        }
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1230,13 +1360,19 @@
             icon: 'tower', kicker: 'Station 1 · Desktop', title: 'Lenovo Legion Tower 5i', model: 'Gen 8 gaming desktop, Storm Grey (90UT001CUS)',
             role: 'Station 1 tower, standing on the right cabinet past the end of the desk.',
             specs: [['CPU', 'Intel Core i7-14700F'], ['Memory', '32 GB'], ['Graphics', 'NVIDIA GeForce RTX 4070 SUPER'],
-                    ['Storage', '1 TB SSD'], ['Size', '205 × 397 × 426 mm (W × D × H)'], ['Spot', 'Top of the right Alex']], power: true
+                    ['Storage', '1 TB SSD'], ['Size', '205 × 397 × 426 mm (W × D × H)'], ['Spot', 'Top of the right Alex']], power: true,
+            rear: [['USB-A', '4 × USB 2.0, 2 × USB 3.2 Gen 1 (5 Gbps)'], ['USB-C', '1 × USB-C 3.2 Gen 2 (10 Gbps, 5V/3A)'], ['Network', '2.5GbE RJ-45'],
+                   ['Audio', '3 × 3.5 mm (line-in, line-out, mic)'], ['Video (GPU)', '3 × DisplayPort 1.4a, 1 × HDMI 2.1a'], ['Video (board)', 'None (the i7-14700F has no integrated graphics)'],
+                   ['Other', 'Lighting switch, security-lock slot, power inlet'], ['Top panel', '2 × USB 3.2 Gen 1, headphone, mic']]
           },
           aurora: {
             icon: 'tower', kicker: 'Station 2 · Desktop', title: 'Alienware Aurora R7', model: 'Gaming desktop, Epic Silver',
             role: 'Station 2 tower, standing on the left cabinet past the end of the window wing.',
             specs: [['CPU', 'Intel Core i7-8700'], ['Memory', '16 GB'], ['Graphics', 'NVIDIA GeForce GTX 1080'],
-                    ['Storage', '2 TB HDD + Intel Optane memory'], ['Size', '18.6" × 8.3" × 14.2" (H × W × D)'], ['Spot', 'Top of the left Alex']], power: true
+                    ['Storage', '2 TB HDD + Intel Optane memory'], ['Size', '18.6" × 8.3" × 14.2" (H × W × D)'], ['Spot', 'Top of the left Alex']], power: true,
+            rear: [['USB-A', '6 × USB 2.0, 3 × USB 3.1 Gen 1, 1 × USB 3.1 Gen 2'], ['USB-C', '1 × USB 3.1 Gen 2 Type-C'], ['Network', 'Gigabit RJ-45 (with lights)'],
+                   ['Audio', '6 jacks: mic, line-in, front / rear / side L-R, center-sub'], ['S/PDIF', 'Optical + coaxial'],
+                   ['Video (GPU)', 'GTX 1080: 3 × DisplayPort, 1 × HDMI, 1 × DVI-D'], ['Video (board)', 'DisplayPort, covered (use the GPU)'], ['Other', 'Hard-drive activity light, power inlet']]
           },
           printer: {
             icon: 'printer', kicker: 'Office · Printer', title: 'HP ENVY Photo 7800', model: 'All-in-One Printer series',
@@ -1346,6 +1482,7 @@
         var hwCard = document.getElementById('hw-card');
         var hwHighlight = null;
         function hideHwCard() {
+          if (hwCurrent && SPIN[hwCurrent]) setSpin(hwCurrent, false);              // v1.51: turn the tower back around
           if (hwCard) hwCard.classList.add('hidden');
           if (hwHighlight) { scene.remove(hwHighlight); hwHighlight = null; }
         }
@@ -1364,8 +1501,17 @@
             var dd = document.createElement('dd'); dd.textContent = row[1]; dd.className = 'text-slate-100';
             dl.appendChild(dt); dl.appendChild(dd);
           });
+          if (hwCurrent && hwCurrent !== key && SPIN[hwCurrent]) setSpin(hwCurrent, false);
           hwCard.classList.remove('hidden');
           hwCurrent = key;
+          document.getElementById('hw-spin').classList.toggle('hidden', !info.rear);
+          var rl = document.getElementById('hw-rear-list'); rl.innerHTML = '';
+          (info.rear || []).forEach(function (row) {
+            var dt = document.createElement('dt'); dt.textContent = row[0]; dt.className = 'text-slate-400';
+            var dd = document.createElement('dd'); dd.textContent = row[1]; dd.className = 'text-slate-100';
+            rl.appendChild(dt); rl.appendChild(dd);
+          });
+          updateSpinBtn();
           var adj = document.getElementById('hw-adjust');
           if (info.adjust) {
             var sl = document.getElementById('hw-slider');
@@ -1528,6 +1674,26 @@
           setRigHeight(d);
         });
         document.getElementById('hw-close').addEventListener('click', hideHwCard);
+        // v1.51: show the back of a tower
+        function updateSpinBtn() {
+          var s = SPIN[hwCurrent]; var back = !!(s && s.goal === 1);
+          document.getElementById('hw-spin-label').textContent = back ? 'Show front' : 'Show back & ports';
+          document.getElementById('hw-spin').setAttribute('aria-pressed', back ? 'true' : 'false');
+          document.getElementById('hw-rear').classList.toggle('hidden', !back);
+        }
+        document.getElementById('hw-spin').addEventListener('click', function () {
+          var s = SPIN[hwCurrent]; if (!s) return;
+          var back = s.goal !== 1;
+          setSpin(hwCurrent, back);
+          updateSpinBtn();
+          if (back) {                                                                // frame the tower from where its front used to face
+            var g = s.g, c = new THREE.Vector3(g.position.x, s.baseY + 0.22, g.position.z);
+            var f = new THREE.Vector3(Math.sin(s.baseRy), 0, Math.cos(s.baseRy));
+            camGoalTarget = c.clone();
+            camGoalPos = c.clone().add(f.multiplyScalar(0.8)).add(new THREE.Vector3(0, 0.18, 0));
+            lastPreset = null;
+          }
+        });
 
         var raycaster = new THREE.Raycaster();
         raycaster.camera = camera;
@@ -1674,6 +1840,7 @@
 
         function animate() {
           requestAnimationFrame(animate);
+          spinTick(performance.now());
           if (camGoalPos && camGoalTarget) {
             camera.position.lerp(camGoalPos, 0.08);
             controls.target.lerp(camGoalTarget, 0.08);

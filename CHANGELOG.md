@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.51 (2026-12-27)
+- Rear panels on both towers, drawn from the makers' rear-port lists (Lenovo PSREF for the Legion Tower 5i Gen 8, Dell's Aurora R7 setup guide), including GPU outputs, rear fans and PSU inlets
+- New **Show back & ports** button on both tower cards: the tower lifts, spins 180 degrees and the camera frames its back; a **Rear ports** list appears in the card. **Show front** or closing the card turns it back
+
 ## v1.50 (2026-12-27)
 - Alienware Aurora R7 moved from the floor under the main wing to Station 2: on top of the left Alex past the end of the window wing, front facing the Station 2 chair
 - Printer output tray folded in so it clears the tower

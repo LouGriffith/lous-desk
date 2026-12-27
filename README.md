@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.50)
+# Lou's Room & Desk (v1.51)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -39,6 +39,11 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
+
+## Tower Rear Ports (v1.51, section 5g)
+Both tower cards have a **Show back & ports** button. The tower lifts, turns 180 degrees to show its rear panel, and the camera frames it; the card adds a **Rear ports** list. **Show front** (or closing the card) turns it back. Rear panels are canvas textures drawn in mm from the makers' rear-panel lists (positions approximate):
+- Legion Tower 5i Gen 8: lighting switch, 4 x USB 2.0, USB-C 3.2 Gen 2, 2 x USB 3.2 Gen 1, 2.5GbE, 3 audio jacks, rear fan, RTX 4070 SUPER (3 x DP 1.4a, HDMI 2.1a), lock slot, PSU inlet
+- Aurora R7: HDD light, optical S/PDIF, 6 x USB 2.0, covered DP, USB-C 3.1 Gen 2, USB-A 3.1 Gen 2, 6 audio jacks, 3 x USB 3.1 Gen 1, Gigabit RJ-45, coaxial S/PDIF, rear fan, GTX 1080 (DVI-D, HDMI, 3 x DP), PSU inlet
 
 ## Station 2 Tower (v1.50, section 5e)
 Alienware Aurora R7 (Epic Silver; i7-8700, 16 GB, GTX 1080, 2 TB HDD + Optane; 18.6" x 8.3" x 14.2") standing on the exposed top of the left Alex past the end of the window wing, front toward the Station 2 chair. Tap for its card; power lights the blue front strip; included in **All devices**.
