@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.52 (2026-12-27)
+- Hardware cards moved to the bottom: bottom-right on desktop, full-width just above the ☰ / 👁 buttons on phones; tall cards scroll inside a capped height
+- New minimize chevron beside ✕: collapses the card to its header (icon, title, power button); tap the chevron or the title to expand. The choice is remembered per browser
+
 ## v1.51 (2026-12-27)
 - Rear panels on both towers, drawn from the makers' rear-port lists (Lenovo PSREF for the Legion Tower 5i Gen 8, Dell's Aurora R7 setup guide), including GPU outputs, rear fans and PSU inlets
 - New **Show back & ports** button on both tower cards: the tower lifts, spins 180 degrees and the camera frames its back; a **Rear ports** list appears in the card. **Show front** or closing the card turns it back

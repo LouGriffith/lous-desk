@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.51)
+# Lou's Room & Desk (v1.52)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -39,6 +39,9 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
+
+## Card Placement (v1.52)
+Hardware cards open at the bottom of the screen (bottom-right on desktop; full-width above the ☰ / 👁 buttons on phones) and scroll if they're tall. The chevron next to ✕ minimizes a card to its header (icon, title, power); tap the chevron or the title to expand. The minimized/expanded choice is remembered per browser.
 
 ## Tower Rear Ports (v1.51, section 5g)
 Both tower cards have a **Show back & ports** button. The tower lifts, turns 180 degrees to show its rear panel, and the camera frames it; the card adds a **Rear ports** list. **Show front** (or closing the card) turns it back. Rear panels are canvas textures drawn in mm from the makers' rear-panel lists (positions approximate):
