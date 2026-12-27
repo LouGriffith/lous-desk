@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.29 (2026-12-26)
+- Reverted v1.28: removed the right side of the room (right wall, sloped and flat ceiling, fan, arcade, stool, bins, cube shelves); back to the v1.27 scene
+
+## v1.28 (2026-12-26) — reverted in v1.29
+- Right side of the room: arcade, stool, cube shelves, bins, sloped ceiling, fan
+
 ## v1.27 (2026-12-26)
 - Reverted v1.26: server stands are back to the v1.25 layout (flush against the side of the corner Alex, front edge on Lou's blue line)
 
