@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.24 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.25 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -154,7 +154,7 @@
           overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
           station1: { pos: new THREE.Vector3(0.78, 1.32, 0.98), target: new THREE.Vector3(0.62, 1.0, -0.5) },  // chair view of Station 1
           station2: { pos: new THREE.Vector3(1.6, 1.4, 0.8), target: new THREE.Vector3(-0.55, 1.05, 0.62) },  // chair view of Station 2
-          server:   { pos: new THREE.Vector3(0.35, 0.6, 0.85), target: new THREE.Vector3(-0.40, 0.18, 0.25) }  // crouched view under the window wing
+          server:   { pos: new THREE.Vector3(0.05, 0.72, 0.8), target: new THREE.Vector3(-0.32, 0.18, 0.1) }  // crouched view under the window wing
         };
 
         var camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 60);
@@ -792,11 +792,12 @@
         // all-steel, pewter powder coat, perforated triangular platform 20" x 11.5" x 5" tall
         // (0.508 x 0.292 x 0.127m), 40 lb capacity.
         var ALLSOP_H = 0.127;
-        // v1.22: moved forward so the 20" front edge continues the corner Alex's front face toward
-        // the window wall (the line Lou marked); the right angle points back into the gap.
-        var SR = new THREE.Vector2(-0.522, 0.131);                  // right-angle corner (back)
-        var SA = new THREE.Vector2(-0.163, 0.131);                  // front edge, Alex end
-        var SB = new THREE.Vector2(-0.522, 0.490);                  // front edge, window end
+        // v1.25 (close-up photo): one short side sits flush against the side of the corner Alex,
+        // the other short side is the front edge, in line with the Alex's front (Lou's blue line);
+        // the right angle sits at the Alex's front corner and the long side runs behind.
+        var SR = new THREE.Vector2(-0.149, 0.117);                  // right angle, at the Alex front corner
+        var SA = new THREE.Vector2(-0.403, -0.137);                 // back end of the side along the Alex
+        var SB = new THREE.Vector2(-0.403, 0.371);                  // window end of the front edge
         function insetPt(p, k) {                                    // pull a corner toward the centroid
           var c = new THREE.Vector2((SR.x + SA.x + SB.x) / 3, (SR.y + SA.y + SB.y) / 3);
           return p.clone().lerp(c, k);
@@ -840,24 +841,24 @@
 
         // v1.22: everything lines up with the stands' front edge (direction FRONT_DIR, facing the chair)
         var FRONT_RY = -Math.PI / 4;                                  // local +x -> toward the chair, local z -> along the edge
-        var MID = new THREE.Vector2((SA.x + SB.x) / 2, (SA.y + SB.y) / 2);
-        function onStand(along, depth) {                              // along: + toward the window end; depth: back from the edge
-          return new THREE.Vector2(MID.x - 0.7071 * along - 0.7071 * depth, MID.y + 0.7071 * along - 0.7071 * depth);
+        // onStand(t, depth): t = distance from the Alex corner along the front edge, depth = back from it
+        function onStand(t, depth) {
+          return new THREE.Vector2(SR.x - 0.7071 * t - 0.7071 * depth, SR.y + 0.7071 * t - 0.7071 * depth);
         }
         function ledIn(g, color, x, y, z, s2) {
           var m = new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 1.6 });
           box(s2 || 0.006, s2 || 0.006, 0.004, m, x, y, z, g);
         }
 
-        // TP-Link Deco mesh unit: white cylinder, dark grey top, green status LED (window end, top stand)
-        var decoP = onStand(0.12, 0.075);
+        // TP-Link Deco mesh unit: white cylinder, dark grey top, green status LED (front-left of top stand)
+        var decoP = onStand(0.18, 0.062);                              // front, window end
         var deco = grp(decoP.x, TOP, decoP.y, FRONT_RY, serverGroup);
         cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), 0, 0.095, 0, deco, 32);
         cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), 0, 0.191, 0, deco, 32);
         ledIn(deco, 0x22ff66, 0.057, 0.008, 0);
 
-        // Synology DS218+ (108 W x 165 H x 233 D mm) on the middle of the top stand, front toward the chair
-        var nasP = onStand(-0.02, 0.1265);
+        // Synology DS218+ (108 W x 165 H x 233 D mm), side flush against the Alex, front toward the chair
+        var nasP = onStand(0.064, 0.1265);                             // flush against the Alex, front to the chair
         var nas = grp(nasP.x, TOP, nasP.y, FRONT_RY, serverGroup);
         box(0.233, 0.165, 0.108, mat(0x141416, { roughness: 0.35, metalness: 0.2 }), 0, 0.0825, 0, nas);
         box(0.004, 0.15, 0.1, mat(0x050506, { roughness: 0.08, metalness: 0.5 }), 0.1175, 0.0825, 0, nas); // glossy front
@@ -869,7 +870,7 @@
         box(0.004, 0.008, 0.006, blue, 0.12, 0.03, -0.042, nas);                                     // power
 
         // TP-Link gigabit desktop switch (blue metal), parallel to the front edge, ports facing the chair
-        var swP = onStand(0, 0.07);
+        var swP = onStand(0.15, 0.068);
         var sw = grp(swP.x, LOW, swP.y, FRONT_RY, serverGroup);
         box(0.12, 0.03, 0.29, mat(0x1f3a5f, { metalness: 0.6, roughness: 0.4 }), 0, 0.015, 0, sw);
         for (var pi = 0; pi < 10; pi++) {
@@ -881,8 +882,8 @@
         box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), 0, 0.046, 0, haGreen);
         box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), 0, 0.063, 0, haGreen);
         ledIn(haGreen, 0xffffff, 0.057, 0.05, 0);
-        // White power brick / PoE injector behind the switch, same direction
-        var brickP = onStand(0, 0.18);
+        // White power brick / PoE injector at the back of the lower stand, same direction
+        var brickP = onStand(0.08, 0.19);
         var brick = grp(brickP.x, LOW, brickP.y, FRONT_RY, serverGroup);
         box(0.06, 0.035, 0.09, mat(0xf4f4f2), 0, 0.0175, 0, brick);
 
@@ -895,7 +896,7 @@
         macMini.add(macLed); macLed.position.set(0.07, 0.02, 0.1695);
 
         // Surge protector on the carpet under the lower stand, parallel to the front edge
-        var surgeP = onStand(0, 0.05);
+        var surgeP = onStand(0.18, 0.05);
         var surge = grp(surgeP.x, 0, surgeP.y, FRONT_RY, serverGroup);
         box(0.06, 0.038, 0.36, mat(0xf4f4f2, { roughness: 0.6 }), 0, 0.019, 0, surge);
         for (var oi = 0; oi < 6; oi++) {
@@ -911,7 +912,7 @@
           serverGroup.add(m);
         }
 
-        stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.40, 0.6, 0.25);
+        stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.32, 0.62, 0.12);
         serverGroup.add(stationsGroup.children[stationsGroup.children.length - 1]);   // move the tag here
 
         // =====================================================================
@@ -935,12 +936,12 @@
             role: 'Network storage and backups for the house.',
             specs: [['CPU', 'Intel Celeron J3355, dual-core 2.0 GHz'], ['Memory', '2 GB DDR3L (expandable to 6 GB)'],
                     ['Bays', '2 × 3.5"/2.5" SATA'], ['Network', '1 × Gigabit LAN'], ['Ports', '2 × USB 3.0, eSATA'],
-                    ['Size', '165 × 108 × 233 mm'], ['Spot', 'Top stand, middle, front toward the chair']]
+                    ['Size', '165 × 108 × 233 mm'], ['Spot', 'Top stand, side flush against the corner Alex']]
           },
           deco: {
             icon: 'wifi', kicker: 'Server · Wi-Fi', title: 'TP-Link Deco', model: 'Mesh Wi-Fi unit (model TBD)',
             role: 'Mesh Wi-Fi node for the office.',
-            specs: [['Type', 'Mesh Wi-Fi router / node'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, window end']]
+            specs: [['Type', 'Mesh Wi-Fi router / node'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, front-left corner']]
           },
           sw: {
             icon: 'network', kicker: 'Server · Network', title: 'TP-Link Gigabit Switch', model: '10-port desktop switch (model TBD)',
@@ -956,7 +957,7 @@
           brick: {
             icon: 'power', kicker: 'Server · Power', title: 'Power brick', model: 'White adapter / injector (TBD)',
             role: 'Power adapter behind the switch.',
-            specs: [['Spot', 'Lower stand, behind the switch'], ['Feeds', 'TBD']]
+            specs: [['Spot', 'Lower stand, at the back'], ['Feeds', 'TBD']]
           },
           surge: {
             icon: 'outlet', kicker: 'Server · Power', title: 'Surge protector', model: '6-outlet strip (model TBD)',

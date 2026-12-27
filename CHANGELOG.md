@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.25 (2026-12-26)
+- From the close-up photo: the stacked Allsop stands now sit flush against the side of the corner Alex. The right angle is at the Alex's front corner, one short side runs along the Alex, the other short side is the front edge (still on the line Lou marked), and the long side is at the back
+- DS218+ moved flush against the Alex (front toward the chair); Deco at the front-left; switch along the front of the lower stand; power brick at the back of the lower stand; surge strip under it
+- `onStand()` now measures from the Alex corner along the front edge; `Server` camera, tag and card "Spot" text updated
+
 ## v1.24 (2026-12-26)
 - Hardware cards now show a type icon in a green tile next to the title
 - New `HW_ICONS` set of inline line icons: storage (DS218+), Wi-Fi (Deco), network (switch), smart home (Home Assistant Green), power (brick), outlet (surge protector), compute (Mac mini), furniture (Allsop stands)
