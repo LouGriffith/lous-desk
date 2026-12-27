@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.92 (2026-12-27)
+- Wiring guide: HDHomeRun is in the attic too; the office network is now fully mapped (only the planned Station 2 switch is open), and the to-confirm list drops to four items
+
 ## v1.91 (2026-12-27)
 - Wiring guide: Homey Pro mini, Chamberlain MyQ and Aqara Hub M3 are in the attic by the main Deco, so they're listed as outside the office wiring; only the HDHomeRun's room is still unknown
 
