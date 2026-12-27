@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.45 (2026-12-27)
+- New views in the 👁 panel: **Station 3 · Mac mini** (low, square-on to the Mac mini on the middle Alex, under the desk corner) and **Bookshelf** (bookcase + Epson printer from the chair side), each with an icon
+- Floating station/server tags now show only in the Overview, so they don't block the close-up views
+
 ## v1.44 (2026-12-27)
 - Added the wall behind the bookshelf (the floor plan's jog): z 2.04 from the window wall to x 0.44, with baseboard; window wall and its baseboard now end there instead of running to z 2.75
 - Bookcase moved back so it sits against that wall
