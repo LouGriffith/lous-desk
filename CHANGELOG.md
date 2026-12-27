@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.39 (2026-12-27)
+- `Server` camera preset re-aimed to Lou's phone angle: low (just above the top stand), square-on to the stands' front edge, close enough that both stands, the gear and the surge strip fill the frame (phones pull back only up to 1.5x via a new per-preset `fitMax`)
+
 ## v1.38 (2026-12-27)
 - The two iPads are now separate: each has its own group, card ("iPad Pro 12.9\" (left)" / "(right)") and power button
 - Every screen starts off (both ultrawides, LG, both iPads, TV); saved power states moved to a new storage key so old "on" states don't carry over

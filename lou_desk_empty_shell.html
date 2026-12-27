@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.38 · Tap screens or server gear · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.39 · Tap screens or server gear · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -168,7 +168,7 @@
           overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
           station1: { pos: new THREE.Vector3(0.78, 1.37, 0.98), target: new THREE.Vector3(0.62, 1.05, -0.5) },  // chair view of Station 1
           station2: { pos: new THREE.Vector3(1.6, 1.45, 0.8), target: new THREE.Vector3(-0.55, 1.1, 0.62) },  // chair view of Station 2
-          server:   { pos: new THREE.Vector3(0.05, 0.72, 0.8), target: new THREE.Vector3(-0.32, 0.18, 0.1) }  // crouched view under the window wing
+          server:   { pos: new THREE.Vector3(0.05, 0.31, 0.51), target: new THREE.Vector3(-0.31, 0.2, 0.15), fitMax: 1.5 }  // v1.39: low, square-on to the stands' front edge (Lou's phone angle)
         };
 
         var camera = new THREE.PerspectiveCamera(50, width / height, 0.05, 60);
@@ -176,7 +176,7 @@
         // whole station still fits across the screen (presets were framed for a 3:2 desktop view)
         function fitPos(p) {
           var aspect = camera.aspect || 1.5;
-          var k = Math.min(3.2, Math.max(1, 1.5 / aspect));
+          var k = Math.min(p.fitMax || 3.2, Math.max(1, 1.5 / aspect));   // fitMax: close-up presets pull back less
           return p.target.clone().add(p.pos.clone().sub(p.target).multiplyScalar(k));
         }
         var lastPreset = 'overview';
