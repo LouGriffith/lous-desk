@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lou's Desk · Wiring Guide (v1.83)</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+  :root { --bg:#0b0f17; --panel:#131a26; --line:rgba(255,255,255,0.10); --text:#e5e7eb; --dim:#94a3b8; --ok:#34d399; --guess:#fbbf24; --tbd:#f87171; --accent:#60a5fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(11,15,23,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .bar { max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .bar h1 { font-size:17px; margin:0; font-weight:700; }
+  .bar .ver { color:var(--dim); font-size:12px; }
+  nav { display:flex; gap:6px; flex-wrap:wrap; }
+  nav a { color:var(--text); text-decoration:none; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; }
+  nav a:hover { background:rgba(255,255,255,0.06); }
+  main { max-width:1100px; margin:0 auto; padding:18px 16px 60px; }
+  section { margin:26px 0 34px; }
+  h2 { font-size:20px; margin:0 0 4px; }
+  h3 { font-size:15px; margin:22px 0 8px; color:var(--accent); }
+  p.lead { color:var(--dim); margin:0 0 12px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--dim); margin:10px 0 0; }
+  .chip { display:inline-flex; align-items:center; gap:6px; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .ok { background:var(--ok); } .guess { background:var(--guess); } .tbd { background:var(--tbd); }
+  .diagram { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; overflow-x:auto; }
+  .diagram .mermaid { min-width:640px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--dim); background:rgba(255,255,255,0.03); }
+  tr:last-child td { border-bottom:none; }
+  td .s { white-space:nowrap; font-size:12px; font-weight:600; }
+  .s.ok { color:var(--ok); background:none; } .s.guess { color:var(--guess); background:none; } .s.tbd { color:var(--tbd); background:none; }
+  .tablewrap { overflow-x:auto; }
+  .note { background:rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.35); border-radius:12px; padding:10px 12px; font-size:14px; margin-top:12px; }
+  .ports { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-top:10px; }
+  .port { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:13px; }
+  .port b { display:block; font-size:12px; color:var(--dim); font-weight:600; }
+  .port.free { border-style:dashed; color:var(--dim); }
+  a.back { color:var(--accent); }
+  footer { color:var(--dim); font-size:12px; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.83 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
+    <nav>
+      <a href="#network">Network</a><a href="#displays">Displays</a><a href="#hubs">Docks &amp; hubs</a><a href="#power">Power</a><a href="#todo">To confirm</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="legend">
+    <span class="chip"><span class="dot ok"></span>Confirmed by Lou</span>
+    <span class="chip"><span class="dot guess"></span>Likely (inferred, check it)</span>
+    <span class="chip"><span class="dot tbd"></span>Unknown / to be confirmed</span>
+  </div>
+
+  <!-- ================= NETWORK ================= -->
+  <section id="network">
+    <h2>Network</h2>
+    <p class="lead">Wired backbone from the main Deco, through the wall, to the server shelf and on to the Station 1 desk.</p>
+    <div class="diagram"><pre class="mermaid">
+flowchart LR
+  MAIN["Main Deco<br/>(gateway router)"]:::tbd -- "wall jack · Ethernet backhaul" --> SAT["Deco XE75 satellite<br/>server shelf · 3 ports"]:::ok
+  SAT --> PRN["HP ENVY Photo 7800<br/>bookcase"]:::ok
+  SAT --> SG108["TL-SG108 · 8-port<br/>server shelf"]:::ok
+  SG108 --> DS["Synology DS218+"]:::ok
+  SG108 --> HAG["Home Assistant Green"]:::ok
+  SG108 --> STR["Starling Home Hub"]:::ok
+  SG108 --> SG105["TL-SG105 · 5-port<br/>Station 1 desk"]:::ok
+  SG105 --> UG["UGREEN DXP2800"]:::ok
+  SG105 --> LEG["Lenovo Legion 5i"]:::ok
+  SG105 --> BEL["Belkin TB3 Dock Pro"]:::ok
+  BEL -. "Thunderbolt" .-> MBP1["MacBook Pro 16 M1 Pro"]:::guess
+  DELL["Dell WD22TB4<br/>Station 2"]:::tbd -. "Ethernet ?" .-> SG105
+  AUR["Alienware Aurora R7"]:::tbd -. "Wi-Fi or Ethernet ?" .-> SG105
+  MINI["Mac mini"]:::tbd -. "? " .-> SG108
+  classDef ok fill:#0f2a22,stroke:#34d399,color:#e5e7eb;
+  classDef guess fill:#2a2410,stroke:#fbbf24,color:#e5e7eb;
+  classDef tbd fill:#2a1416,stroke:#f87171,color:#e5e7eb,stroke-dasharray:4 3;
+    </pre></div>
+
+    <h3>Port map</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Device</th><th>Port use</th><th>Free</th><th>Status</th></tr>
+      <tr><td>Deco XE75 (satellite)</td><td>Wall jack (backhaul) · HP printer · TL-SG108</td><td>0 of 3</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>TP-Link TL-SG108</td><td>Deco uplink · DS218+ · HA Green · Starling · TL-SG105</td><td>3 of 8</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>TP-Link TL-SG105</td><td>Uplink (TL-SG108) · UGREEN NAS · Legion · Belkin dock</td><td>1 of 5</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>Dell WD22TB4</td><td>Gigabit Ethernet: not on either switch list yet</td><td>—</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>Alienware Aurora R7 · Mac mini</td><td>Wired or Wi-Fi unknown</td><td>—</td><td><span class="s tbd">To confirm</span></td></tr>
+    </table></div>
+    <div class="ports" aria-label="TL-SG105 desk switch ports">
+      <div class="port"><b>SG105 · 1</b>Uplink → TL-SG108</div>
+      <div class="port"><b>SG105 · 2</b>UGREEN DXP2800</div>
+      <div class="port"><b>SG105 · 3</b>Lenovo Legion</div>
+      <div class="port"><b>SG105 · 4</b>Belkin dock</div>
+      <div class="port free"><b>SG105 · 5</b>Free (Dell dock?)</div>
+    </div>
+    <div class="note"><b>Mesh note:</b> Starling asks to sit on the gateway router or a switch wired to it. Here it reaches the main Deco through the satellite. It usually works with wired backhaul; if Nest devices drop out of Apple Home, move the wall cable to the TL-SG108 and hang the Deco and printer off the switch.</div>
+  </section>
+
+  <!-- ================= DISPLAYS ================= -->
+  <section id="displays">
+    <h2>Displays</h2>
+    <p class="lead">Which computer drives which screen, and through which port.</p>
+    <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph S2["Station 2 · window wing"]
+    WMB["Work MacBook Pro 16<br/>M3 · 36 GB"]:::ok -- "Thunderbolt 4" --> DELL["Dell WD22TB4"]:::ok
+    DELL -- "DisplayPort" --> LG38B["LG 38WK95C-W"]:::guess
+    DELL -- "rear TB4 / USB-C → DP or HDMI" --> LG24["LG 24in"]:::guess
+    AUR["Aurora R7 · GTX 1080<br/>3 DP · HDMI · DVI-D"]:::tbd -. "second input ?" .-> LG38B
+  end
+  subgraph S1["Station 1 · main wing"]
+    LEG["Legion 5i · RTX 4070 SUPER<br/>3 DP · 1 HDMI"]:::tbd -. "DP ?" .-> LG38A["LG 38WK95C-W"]:::tbd
+    MBP1["MacBook Pro 16 M1 Pro"]:::guess -- "Thunderbolt 3" --> BEL["Belkin TB3 Dock Pro<br/>DP · TB3"]:::guess
+    BEL -. "DP or USB-C ?" .-> LG38A
+    SRC["Source ?"]:::tbd -. "HDMI ?" .-> TV["Samsung TV"]:::tbd
+    IPAD["2 × iPad Pro M1<br/>tray"]:::tbd -. "Sidecar / USB-C ?" .-> MBP1
+  end
+  classDef ok fill:#0f2a22,stroke:#34d399,color:#e5e7eb;
+  classDef guess fill:#2a2410,stroke:#fbbf24,color:#e5e7eb;
+  classDef tbd fill:#2a1416,stroke:#f87171,color:#e5e7eb,stroke-dasharray:4 3;
+    </pre></div>
+    <div class="tablewrap"><table>
+      <tr><th>Screen</th><th>Source → port</th><th>Notes</th><th>Status</th></tr>
+      <tr><td>LG 38WK95C-W (Station 2)</td><td>Work MacBook → Dell dock → <b>DisplayPort</b></td><td>3840 × 1600; inputs 2 × HDMI, DP, USB-C</td><td><span class="s guess">Recommended</span></td></tr>
+      <tr><td>LG 24" (Station 2)</td><td>Work MacBook → Dell dock → <b>rear TB4 or USB-C (DP Alt)</b></td><td>Keeps it off the DP/HDMI pair so macOS extends instead of mirroring</td><td><span class="s guess">Recommended</span></td></tr>
+      <tr><td>LG 38WK95C-W (Station 1)</td><td>Legion (DP?) and/or MacBook via Belkin (DP or USB-C?)</td><td>The LG has 4 inputs, so both computers can stay plugged in</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>Samsung TV</td><td>Unknown</td><td>Legion HDMI is the obvious candidate</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>2 × iPad Pro M1</td><td>Unknown</td><td>Sidecar / Universal Control or standalone</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>Mac mini (Station 3)</td><td>Unknown</td><td>No screen of its own in the model</td><td><span class="s tbd">To confirm</span></td></tr>
+    </table></div>
+    <div class="note"><b>Dell dock + Mac:</b> Dell lists up to dual 4K @ 60 Hz (or one 5K) and no multi-stream on Macs. Both Station 2 screens fit (3840 × 1600 + 24"), as long as they're on separate outputs as above.</div>
+  </section>
+
+  <!-- ================= HUBS ================= -->
+  <section id="hubs">
+    <h2>Docks &amp; hubs</h2>
+    <p class="lead">Thunderbolt docks at each station, plus the smart-home hubs.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Hub</th><th>Host / uplink</th><th>Ports in use</th><th>Where</th><th>Status</th></tr>
+      <tr><td>Belkin Thunderbolt 3 Dock Pro (F4U097tt)</td><td>MacBook Pro 16 M1 Pro over TB3 (0.8 m cable)</td><td>Ethernet → TL-SG105. Front: USB-A, USB-C, SD, audio. Back: 2 × TB3, DP, 4 × USB-A</td><td>Right Alex, inner side, under the desk</td><td><span class="s guess">Host likely</span></td></tr>
+      <tr><td>Dell Thunderbolt Dock WD22TB4</td><td>Work MacBook Pro 16 M3 over TB4</td><td>DP → LG 38 · TB4/USB-C → LG 24 · Ethernet ?</td><td>Left Alex, knee-space side, under the desk</td><td><span class="s ok">Host confirmed</span></td></tr>
+      <tr><td>Home Assistant Green</td><td>Ethernet → TL-SG108</td><td>2 × USB 2.0 free (Zigbee / Thread dongle?)</td><td>On the TL-SG108</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>Starling Home Hub</td><td>Ethernet → TL-SG108</td><td>Nest → Apple Home bridge</td><td>Lower shelf, back</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>Google Home Hub (Station 1)</td><td>Wi-Fi</td><td>Power only</td><td>Under the Station 1 LG</td><td><span class="s guess">Wi-Fi assumed</span></td></tr>
+    </table></div>
+    <div class="note"><b>Charging watch-outs:</b> the Belkin gives a laptop up to about 85 W and the Dell up to 90 W to non-Dell laptops. Both 16" MacBooks ship with 140 W chargers, so expect slow charging under heavy load while docked.</div>
+  </section>
+
+  <!-- ================= POWER ================= -->
+  <section id="power">
+    <h2>Power</h2>
+    <p class="lead">What draws power and how. Outlet and surge-strip assignments are mostly unknown, so this is a checklist as much as a map.</p>
+    <div class="diagram"><pre class="mermaid">
+flowchart TB
+  WALL["Wall outlets ?"]:::tbd --> SURGE["Surge protector<br/>under the server shelf · model ?"]:::ok
+  SURGE -. "?" .-> SHELF["Server shelf:<br/>Deco · TL-SG108 · DS218+<br/>HA Green · Starling"]:::guess
+  WALL -. "?" .-> S1["Station 1:<br/>Legion · LG 38 · TV · Belkin 170 W<br/>TL-SG105 · UGREEN · Home Hub · iPads"]:::tbd
+  WALL -. "?" .-> S2["Station 2:<br/>Aurora · LG 38 · LG 24 · Dell dock"]:::tbd
+  WALL -. "?" .-> BK["Bookcase:<br/>HP printer"]:::tbd
+  classDef ok fill:#0f2a22,stroke:#34d399,color:#e5e7eb;
+  classDef guess fill:#2a2410,stroke:#fbbf24,color:#e5e7eb;
+  classDef tbd fill:#2a1416,stroke:#f87171,color:#e5e7eb,stroke-dasharray:4 3;
+    </pre></div>
+    <div class="tablewrap"><table>
+      <tr><th>Device</th><th>Power</th><th>Plugs into</th><th>Status</th></tr>
+      <tr><td>Deco XE75</td><td>External adapter</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>TL-SG108</td><td>External adapter, 3.75 W max</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>Synology DS218+</td><td>External adapter</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>Home Assistant Green</td><td>12 V DC barrel, ~1.7 W idle / 3 W load</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>Starling Home Hub</td><td>Micro-USB adapter</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>TL-SG105</td><td>5 V / 0.6 A adapter</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>Belkin TB3 Dock Pro</td><td>170 W brick</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>Dell WD22TB4</td><td>External brick (130 W to Dell laptops needs the 180 W one)</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>Lenovo Legion 5i · Alienware Aurora R7</td><td>Internal PSU, IEC power cord</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>2 × LG 38WK95C-W · LG 24" · Samsung TV</td><td>External brick (LGs) / power cord (TV)</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>UGREEN DXP2800 · HP printer · Google Home Hub · iPads</td><td>Adapter / cord / USB-C</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
+    </table></div>
+    <div class="note"><b>Worth knowing:</b> the network gear on the server shelf (Deco, both switches, Starling, HA Green, both NAS units) is what keeps the house online. If any of it ends up on a battery backup (UPS), do those first.</div>
+  </section>
+
+  <!-- ================= TODO ================= -->
+  <section id="todo">
+    <h2>To confirm</h2>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Question</th><th>Fills in</th></tr>
+      <tr><td>1</td><td>Which Legion port drives the Station 1 LG 38, and does the MacBook also plug into it (via the Belkin)?</td><td>Displays</td></tr>
+      <tr><td>2</td><td>What feeds the Samsung TV, and what are the iPads connected to?</td><td>Displays</td></tr>
+      <tr><td>3</td><td>Is the Aurora wired or on Wi-Fi, and does it share the Station 2 LG 38?</td><td>Network · Displays</td></tr>
+      <tr><td>4</td><td>Does the Dell dock's Ethernet go to the TL-SG105's free port?</td><td>Network</td></tr>
+      <tr><td>5</td><td>Surge protector model, and which outlets / strips feed each station?</td><td>Power</td></tr>
+    </table></div>
+  </section>
+</main>
+<footer>Generated with the lous-desk model · edit the HARDWARE cards and this page together when wiring changes.</footer>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'strict', flowchart: { curve: 'basis', htmlLabels: true }, themeVariables: { fontFamily: 'Inter, system-ui, sans-serif', fontSize: '14px', clusterBkg: '#0f1520', clusterBorder: '#334155', edgeLabelBackground: '#131a26' } });
+</script>
+</body>
+</html>

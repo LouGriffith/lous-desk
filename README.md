@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.82)
+# Lou's Room & Desk (v1.83)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -58,6 +58,9 @@ The server-shelf Deco XE75 is a satellite with Ethernet backhaul. Its three port
 
 ## Port Labels (v1.54)
 After **Show back & ports**, each port group on the tower's back gets a floating label with a green leader line (drawn on top so they never hide behind the case). Labels sit in two columns beside the tower and turn with it. **Port labels** in the ☰ menu turns them on or off (on by default, remembered per browser). They're left out of the selection outline.
+
+## Wiring Guide (v1.83, `wiring.html`)
+A companion page, opened from **☰ → Guides → Wiring guide**: Mermaid diagrams and tables for the network (Deco satellite → TL-SG108 → TL-SG105, with a port map), displays (which computer drives which screen, through which port), docks and smart-home hubs, and power. Every link is marked confirmed, likely, or to confirm, and a closing checklist lists what's still unknown. Update it alongside the `HARDWARE` cards when wiring changes.
 
 ## Card Placement (v1.52)
 Hardware cards open at the bottom of the screen (bottom-right on desktop; on phones it fills the bottom strip to the right of the stacked 👁 / ☰ buttons (👁 sits above ☰ since v1.53)) and scroll if they're tall. The chevron next to ✕ minimizes a card to its header (icon, title, power); tap the chevron or the title to expand. The minimized/expanded choice is remembered per browser.

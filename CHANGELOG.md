@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.83 (2026-12-27)
+- New `wiring.html` wiring guide: network diagram and port map, display paths, docks and smart-home hubs, power checklist, with confirmed / likely / to-confirm markings and a to-confirm list
+- New **Guides → Wiring guide** link at the bottom of the ☰ menu
+
 ## v1.82 (2026-12-27)
 - Fixed tap selection: the towers' hidden port-label leader lines were still being hit (three.js raycasts hidden objects, and its default line tolerance is 1 m), so taps near the bookshelf picked the Legion or Aurora instead of the printer
 - Picking now skips hidden objects, sprites and lines, and the line tolerance is 5 mm
