@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.72 (2026-12-27)
+- Dell WD22TB4 card: connects Lou's work MacBook Pro 16" (M3, 32 GB); Mac display limits (dual 4K @ 60 Hz or single 5K, extended mode needs a workaround) and 90 W charging to non-Dell laptops
+
 ## v1.71 (2026-12-27)
 - Dell WD22TB4 moved off the desk onto the cabinet: locked on the left Alex's knee-space side panel under the window wing, standing on end with its front ports toward the Station 2 chair (matches the Belkin at Station 1)
 
