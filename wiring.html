@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lou's Desk · Wiring Guide (v1.86)</title>
+<title>Lou's Desk · Wiring Guide (v1.87)</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <style>
   :root { --bg:#0b0f17; --panel:#131a26; --line:rgba(255,255,255,0.10); --text:#e5e7eb; --dim:#94a3b8; --ok:#34d399; --guess:#fbbf24; --tbd:#f87171; --accent:#60a5fa; }
@@ -46,7 +46,7 @@
 <body>
 <header>
   <div class="bar">
-    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.86 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
+    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.87 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
     <nav>
       <a href="#network">Network</a><a href="#displays">Displays</a><a href="#hubs">Docks &amp; hubs</a><a href="#power">Power</a><a href="#todo">To confirm</a>
     </nav>
@@ -57,6 +57,7 @@
     <span class="chip"><span class="dot ok"></span>Confirmed by Lou</span>
     <span class="chip"><span class="dot guess"></span>Likely (inferred, check it)</span>
     <span class="chip"><span class="dot tbd"></span>Unknown / to be confirmed</span>
+    <span class="chip"><span class="dot" style="background:#60a5fa"></span>Planned</span>
   </div>
 
   <!-- ================= NETWORK ================= -->
@@ -66,7 +67,10 @@
     <div class="diagram"><pre class="mermaid">
 flowchart LR
   MAIN["Main Deco · Attic<br/>(gateway router)"]:::ok -- "wall jack · Ethernet backhaul" --> SAT["Deco XE75 · Office<br/>satellite · server shelf · 3 ports"]:::ok
-  SAT --> PRN["HP ENVY Photo 7800<br/>bookcase"]:::ok
+  SAT -. "planned: printer's port ?" .-> SW2["NEW 5-port switch<br/>Station 2 · planned"]:::plan
+  SW2 -.-> PRN["HP ENVY Photo 7800<br/>bookcase"]:::ok
+  SW2 -.-> DELL["Dell WD22TB4<br/>Station 2"]:::plan
+  SW2 -.-> AUR["Alienware Aurora R7"]:::plan
   SAT --> SG108["TL-SG108 · 8-port<br/>server shelf"]:::ok
   SG108 --> DS["Synology DS218+"]:::ok
   SG108 --> HAG["Home Assistant Green"]:::ok
@@ -76,12 +80,11 @@ flowchart LR
   SG105 --> LEG["Lenovo Legion 5i"]:::ok
   SG105 --> BEL["Belkin TB3 Dock Pro"]:::ok
   BEL -. "Thunderbolt" .-> MBP1["MacBook Pro 16 M1 Pro"]:::guess
-  DELL["Dell WD22TB4<br/>Station 2"]:::tbd -. "Ethernet ?" .-> SG105
-  AUR["Alienware Aurora R7"]:::tbd -. "Wi-Fi or Ethernet ?" .-> SG105
-  MINI["Mac mini"]:::tbd -. "? " .-> SG108
+  MINI["Mac mini"]:::ok -. "Wi-Fi (for now)" .-> SAT
   classDef ok fill:#0f2a22,stroke:#34d399,color:#e5e7eb;
   classDef guess fill:#2a2410,stroke:#fbbf24,color:#e5e7eb;
   classDef tbd fill:#2a1416,stroke:#f87171,color:#e5e7eb,stroke-dasharray:4 3;
+  classDef plan fill:#111c33,stroke:#60a5fa,color:#e5e7eb,stroke-dasharray:6 3;
     </pre></div>
 
     <h3>Mesh nodes (Deco app, Dec 27)</h3>
@@ -101,16 +104,27 @@ flowchart LR
       <tr><td>Deco XE75 (satellite)</td><td>Wall jack (backhaul) · HP printer · TL-SG108</td><td>0 of 3</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>TP-Link TL-SG108</td><td>Deco uplink · DS218+ · HA Green · Starling · TL-SG105</td><td>3 of 8</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>TP-Link TL-SG105</td><td>Uplink (TL-SG108) · UGREEN NAS · Legion · Belkin dock</td><td>1 of 5</td><td><span class="s ok">Confirmed</span></td></tr>
-      <tr><td>Dell WD22TB4</td><td>Gigabit Ethernet: not on either switch list yet</td><td>—</td><td><span class="s tbd">To confirm</span></td></tr>
-      <tr><td>Alienware Aurora R7 · Mac mini</td><td>Wired or Wi-Fi unknown</td><td>—</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>New 5-port switch (Station 2)</td><td>Uplink · HP printer · Dell WD22TB4 · Aurora R7</td><td>1 of 5</td><td><span class="s" style="color:#60a5fa">Planned</span></td></tr>
+      <tr><td>Mac mini</td><td>Wi-Fi for now (no switch port)</td><td>—</td><td><span class="s ok">Confirmed</span></td></tr>
     </table></div>
     <div class="ports" aria-label="TL-SG105 desk switch ports">
       <div class="port"><b>SG105 · 1</b>Uplink → TL-SG108</div>
       <div class="port"><b>SG105 · 2</b>UGREEN DXP2800</div>
       <div class="port"><b>SG105 · 3</b>Lenovo Legion</div>
       <div class="port"><b>SG105 · 4</b>Belkin dock</div>
-      <div class="port free"><b>SG105 · 5</b>Free (Dell dock?)</div>
+      <div class="port free"><b>SG105 · 5</b>Free</div>
     </div>
+    <div class="note" style="background:rgba(96,165,250,0.08);border-color:rgba(96,165,250,0.4)"><b>Planned Station 2 switch:</b> a second 5-port switch for the printer, the Dell dock and the Aurora (all wired). Easiest uplink: the Office Deco port the printer frees up, so the Deco stays at 3 of 3 and the TL-SG108 keeps its 3 spare ports. A second TL-SG105 would match the desk switch.</div>
+    <h3>Wired clients the Deco app shows (office-related)</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Deco app name</th><th>Is</th><th>Status</th></tr>
+      <tr><td>Home Assistant</td><td>Home Assistant Green (TL-SG108)</td><td><span class="s ok">Matches</span></td></tr>
+      <tr><td>StarlingHomeHub</td><td>Starling Home Hub (TL-SG108)</td><td><span class="s ok">Matches</span></td></tr>
+      <tr><td>HP - Printer - HP9B0631</td><td>HP ENVY Photo 7800 (Office Deco, moving to the new switch)</td><td><span class="s ok">Matches</span></td></tr>
+      <tr><td>Legion</td><td>Lenovo Legion 5i (TL-SG105)</td><td><span class="s ok">Matches</span></td></tr>
+      <tr><td>Wheeljack · CPCRTNL217192B</td><td>Wired computers: a NAS, a Mac or the Belkin dock?</td><td><span class="s tbd">To identify</span></td></tr>
+      <tr><td>Aqara Hub M3 · Homey · HDHomeRun · Shelby</td><td>Wired smart-home / TV gear: in the office or elsewhere?</td><td><span class="s tbd">To locate</span></td></tr>
+    </table></div>
     <div class="note"><b>Mesh note:</b> Starling asks to sit on the gateway router or a switch wired to it. Here it reaches the main Deco (Attic) through the Office satellite. It usually works with wired backhaul; if Nest devices drop out of Apple Home, move the wall cable to the TL-SG108 and hang the Deco and printer off the switch.</div>
   </section>
 
@@ -158,7 +172,7 @@ flowchart LR
     <div class="tablewrap"><table>
       <tr><th>Hub</th><th>Host / uplink</th><th>Ports in use</th><th>Where</th><th>Status</th></tr>
       <tr><td>Belkin Thunderbolt 3 Dock Pro (F4U097tt)</td><td>MacBook Pro 16 M1 Pro over TB3 (0.8 m cable)</td><td>Ethernet → TL-SG105. Front: USB-A, USB-C, SD, audio. Back: 2 × TB3, DP, 4 × USB-A</td><td>Right Alex, inner side, under the desk</td><td><span class="s guess">Host likely</span></td></tr>
-      <tr><td>Dell Thunderbolt Dock WD22TB4</td><td>Work MacBook Pro 16 M3 over TB4</td><td>USB-C (DP Alt) → LG 38 USB-C in · HDMI → LG 24 · Ethernet ?</td><td>Left Alex, knee-space side, under the desk</td><td><span class="s ok">Host confirmed</span></td></tr>
+      <tr><td>Dell Thunderbolt Dock WD22TB4</td><td>Work MacBook Pro 16 M3 over TB4</td><td>USB-C (DP Alt) → LG 38 USB-C in · HDMI → LG 24 · Ethernet → new Station 2 switch (planned)</td><td>Left Alex, knee-space side, under the desk</td><td><span class="s ok">Host confirmed</span></td></tr>
       <tr><td>Home Assistant Green</td><td>Ethernet → TL-SG108</td><td>2 × USB 2.0 free (Zigbee / Thread dongle?)</td><td>On the TL-SG108</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>Starling Home Hub</td><td>Ethernet → TL-SG108</td><td>Nest → Apple Home bridge</td><td>Lower shelf, back</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>Google Home Hub (Station 1)</td><td>Wi-Fi</td><td>Power only</td><td>Under the Station 1 LG</td><td><span class="s guess">Wi-Fi assumed</span></td></tr>
@@ -205,8 +219,8 @@ flowchart TB
       <tr><th>#</th><th>Question</th><th>Fills in</th></tr>
       <tr><td>1</td><td>Does the MacBook also plug into the Station 1 LG 38 (via the Belkin), and on which input? (Legion → DP is confirmed.)</td><td>Displays</td></tr>
       <tr><td>2</td><td>What feeds the Samsung TV, and what are the iPads connected to?</td><td>Displays</td></tr>
-      <tr><td>3</td><td>Is the Aurora wired or on Wi-Fi? (Aurora → LG 38 DP is confirmed.)</td><td>Network</td></tr>
-      <tr><td>4</td><td>Does the Dell dock's Ethernet go to the TL-SG105's free port?</td><td>Network</td></tr>
+      <tr><td>3</td><td>New Station 2 switch: which model, and does it uplink to the Office Deco (printer's old port) or the TL-SG108?</td><td>Network</td></tr>
+      <tr><td>4</td><td>Which devices are "Wheeljack" and "CPCRTNL217192B", and are the Aqara M3, Homey and HDHomeRun in the office?</td><td>Network</td></tr>
       <tr><td>5</td><td>Surge protector model, and which outlets / strips feed each station?</td><td>Power</td></tr>
     </table></div>
   </section>

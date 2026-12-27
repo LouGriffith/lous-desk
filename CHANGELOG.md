@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.87 (2026-12-27)
+- Wiring guide: planned second 5-port switch for Station 2 (HP printer, Dell WD22TB4, Aurora R7, all wired), shown as "planned" (new blue marking) with an uplink suggestion
+- Wiring guide: wired-client table matched against the Deco app (HA Green, Starling, printer, Legion match; Wheeljack, CPCRTNL217192B, Aqara M3, Homey, HDHomeRun still to identify); to-confirm list updated
+- Printer and Dell dock cards: network notes point at the planned switch
+- Mac mini confirmed on Wi-Fi for now (Mac mini card too)
+
 ## v1.86 (2026-12-27)
 - Wiring guide: main Deco confirmed as "Attic"; new mesh-node table from the Deco app (Attic main, Office / Living Room / Study on Ethernet backhaul, Theatre Room offline) with a troubleshooting note for the offline node
 - Server-shelf Deco card: it's the "Office" satellite, 14 clients
