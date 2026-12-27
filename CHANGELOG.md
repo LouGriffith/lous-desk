@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.55 (2026-12-27)
+- Server Deco identified as the TP-Link Deco XE75 (AXE5400 Tri-Band Wi-Fi 6E): resized to 105 mm across x 169 mm tall (was 116 x 196 mm)
+- Deco card: model, Wi-Fi 6E tri-band speeds, 3 Gigabit ports, 4 internal antennas, size
+
 ## v1.54 (2026-12-27)
 - Port labels on both tower backs: a label and leader line for each port group (USB, Ethernet, audio, S/PDIF, GPU outputs, fan, lock slot, power inlet), shown once a tower has turned around via **Show back & ports**
 - New **Port labels** switch in the ☰ menu (on by default, remembered per browser)

@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.54 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.55 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1045,12 +1045,13 @@
           box(s2 || 0.006, s2 || 0.006, 0.004, m, x, y, z, g);
         }
 
-        // TP-Link Deco mesh unit: white cylinder, dark grey top, green status LED (front-left of top stand)
+        // TP-Link Deco XE75 (AXE5400 Wi-Fi 6E) mesh unit, v1.55: 105 mm across x 169 mm tall, white
+        // cylinder with a dark top, green status LED (front-left of top stand)
         var decoP = onStand(0.18, 0.062);                              // front, window end
         var deco = grp(decoP.x, TOP, decoP.y, FRONT_RY, serverGroup);
-        cyl(0.058, 0.058, 0.19, mat(0xf2f2f0, { roughness: 0.55 }), 0, 0.095, 0, deco, 32);
-        cyl(0.05, 0.05, 0.006, mat(0x4a4f57, { roughness: 0.4 }), 0, 0.191, 0, deco, 32);
-        ledIn(deco, 0x22ff66, 0.057, 0.008, 0);
+        cyl(0.0525, 0.0525, 0.163, mat(0xf2f2f0, { roughness: 0.55 }), 0, 0.0815, 0, deco, 40);
+        cyl(0.0505, 0.0525, 0.006, mat(0x4a4f57, { roughness: 0.4 }), 0, 0.166, 0, deco, 40);
+        ledIn(deco, 0x22ff66, 0.052, 0.008, 0);
 
         // Synology DS218+ (108 W x 165 H x 233 D mm), side flush against the Alex, front toward the chair
         var nasP = onStand(0.064, 0.1265);                             // flush against the Alex, front to the chair
@@ -1499,9 +1500,10 @@
                     ['Size', '165 × 108 × 233 mm'], ['Spot', 'Top stand, side flush against the corner Alex']]
           },
           deco: {
-            icon: 'wifi', kicker: 'Server · Wi-Fi', title: 'TP-Link Deco', model: 'Mesh Wi-Fi unit (model TBD)',
+            icon: 'wifi', kicker: 'Server · Wi-Fi', title: 'TP-Link Deco XE75', model: 'AXE5400 Tri-Band Mesh Wi-Fi 6E',
             role: 'Mesh Wi-Fi node for the office.',
-            specs: [['Type', 'Mesh Wi-Fi router / node'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, front-left corner']]
+            specs: [['Wi-Fi', 'Wi-Fi 6E, tri-band'], ['Speeds', '6 GHz 2402 + 5 GHz 2402 + 2.4 GHz 574 Mbps'], ['Ports', '3 × Gigabit Ethernet (WAN/LAN auto-sensing)'],
+                    ['Antennas', '4 internal'], ['Size', '105 × 105 × 169 mm (4.1 × 4.1 × 6.7 in)'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, front-left corner']]
           },
           sw: {
             icon: 'network', kicker: 'Server · Network', title: 'TP-Link Gigabit Switch', model: '10-port desktop switch (model TBD)',
