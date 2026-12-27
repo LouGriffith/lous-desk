@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.38 (2026-12-27)
+- The two iPads are now separate: each has its own group, card ("iPad Pro 12.9\" (left)" / "(right)") and power button
+- Every screen starts off (both ultrawides, LG, both iPads, TV); saved power states moved to a new storage key so old "on" states don't carry over
+
 ## v1.37 (2026-12-27)
 - Power button on every screen card: Station 1 + Station 2 ultrawides, LG 24", the two iPads, and the Samsung TV (new tap targets and cards for the LG, iPads and TV, with tablet and TV icons)
 - Samsung TV power-on animation drawn live on a canvas texture: ~0.25s black, a blue glow blooming from the center, then a generic smart-TV home screen fades in; power-off dims and collapses the picture to the center line
