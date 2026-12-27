@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.31 (2026-12-27)
+- Reverted v1.30: room shell is back to the original two walls (closet/TV wall and window wall), square floor and door at x 2.4; window back to -0.15 to 1.75
+
+## v1.30 (2026-12-26) — reverted in v1.31
+- Family Room shell from the floor plan
+
 ## v1.29 (2026-12-26)
 - Reverted v1.28: removed the right side of the room (right wall, sloped and flat ceiling, fan, arcade, stool, bins, cube shelves); back to the v1.27 scene
 
