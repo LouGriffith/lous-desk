@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.47)
+# Lou's Room & Desk (v1.48)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -39,6 +39,9 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
+
+## Station 1 Tower (v1.48, section 5e)
+Alienware Aurora R7 (Epic Silver; i7-8700, 16 GB, GTX 1080, 2 TB HDD + Optane; 18.6" x 8.3" x 14.2") on the floor under the main wing beside the right Alex, front toward the chair. Generic angled silver shell, no logos. Tap it for its card; the power button lights the blue front strip and it's included in **All devices**. Part of `stationsGroup`.
 
 ## Bookshelf + Printer (v1.43, section 5d, `bookGroup`)
 - Dark espresso 3-shelf bookcase (~30" x 42" x 12") just past the end of the window wing, back against the wall behind it (`JOG_Z` 2.04, x -0.8 to 0.44), front facing the chair; the window wall now ends at that wall

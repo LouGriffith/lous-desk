@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.48 (2026-12-27)
+- New Station 1 tower: Alienware Aurora R7 (Epic Silver) at its listed 18.6" x 8.3" x 14.2", on the floor under the main wing beside the right Alex; angled silver side shells, black core, top vent, front light strip (no logos)
+- Tap card (i7-8700, 16 GB, GTX 1080, 2 TB HDD + Optane) with a new tower icon and a power button that lights the front strip; included in All devices
+
 ## v1.47 (2026-12-27)
 - LG 24" card now has the Height slider and Reset (range 0.95–1.6 m, default 1.34 m); the monitor moves and its upper PUTORSEN gas arm rebuilds from the fixed collar (new `buildLgRig()`)
 - LG height is saved per browser with the ultrawide heights; the readout shows inches above the desk and vs. the default

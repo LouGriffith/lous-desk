@@ -87,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.47 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.48 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -693,8 +693,8 @@
         // 34" 21:9 curved panel: ~0.86m wide x 0.37m tall, 1900R curve
         var UW_R = 1.9, UW_W = 0.86, UW_H = 0.37, UW_THETA = UW_W / UW_R;
         // v1.37: power state for every screen (saved per browser)
-        var SCREEN_KEYS = ['uw1', 'uw2', 'lg', 'ipadL', 'ipadR', 'tv', 'printer'];   // v1.46: printer joins All devices
-        var POWER = { uw1: false, uw2: false, lg: false, ipadL: false, ipadR: false, tv: false, printer: false };   // v1.38: everything off by default
+        var SCREEN_KEYS = ['uw1', 'uw2', 'lg', 'ipadL', 'ipadR', 'tv', 'printer', 'aurora'];   // v1.46: printer joins All devices
+        var POWER = { uw1: false, uw2: false, lg: false, ipadL: false, ipadR: false, tv: false, printer: false, aurora: false };   // v1.38: everything off by default
         try { var savedP = JSON.parse(localStorage.getItem('lousDesk.power.v2') || 'null'); if (savedP) Object.keys(POWER).forEach(function (k) { if (typeof savedP[k] === 'boolean') POWER[k] = savedP[k]; }); } catch (e) {}
         function savePower() { try { localStorage.setItem('lousDesk.power.v2', JSON.stringify(POWER)); } catch (e) {} }
         // Station 2 ultrawide content: a dark video-editing timeline (generic)
@@ -1144,6 +1144,36 @@
         bookcase.userData.hw = 'bookcase';
 
         // =====================================================================
+        //  5e. STATION 1 TOWER (v1.48): Alienware Aurora R7, Epic Silver
+        //  18.6" H x 8.3" W x 14.2" D (0.472 x 0.211 x 0.361 m). On the floor under the main wing,
+        //  beside the right Alex, front toward the chair. Generic angled shell, no logos.
+        // =====================================================================
+        var tower = grp(1.30, 0, -0.45, 0, stationsGroup);
+        tower.userData.hw = 'aurora';
+        var TW = { h: 0.472, w: 0.211, d: 0.361 };
+        var epicSilver = mat(0xb9bcc1, { metalness: 0.75, roughness: 0.35 });
+        var awBlack = mat(0x15161a, { roughness: 0.45 });
+        // Black core with silver side shells that flare out at the middle (the R7's angled profile)
+        box(TW.w - 0.04, TW.h - 0.02, TW.d - 0.02, awBlack, 0, TW.h / 2, 0, tower);
+        [-1, 1].forEach(function (sd) {
+          var side = new THREE.Shape();
+          side.moveTo(-TW.d / 2, 0.02); side.lineTo(TW.d / 2, 0.02); side.lineTo(TW.d / 2 - 0.02, TW.h * 0.55);
+          side.lineTo(TW.d / 2, TW.h); side.lineTo(-TW.d / 2 + 0.03, TW.h); side.lineTo(-TW.d / 2, TW.h * 0.45); side.closePath();
+          var geo = new THREE.ExtrudeGeometry(side, { depth: 0.02, bevelEnabled: false });
+          var m = new THREE.Mesh(geo, epicSilver);
+          m.rotation.y = -Math.PI / 2;                                                   // shape x -> local z (depth)
+          m.position.set(sd > 0 ? TW.w / 2 : -TW.w / 2 + 0.02, 0, 0);
+          m.castShadow = true; tower.add(m);
+        });
+        box(TW.w - 0.05, 0.02, TW.d - 0.06, mat(0x0c0c0e), 0, TW.h - 0.005, -0.01, tower);     // top exhaust vent
+        for (var vi = 0; vi < 7; vi++) box(TW.w - 0.07, 0.003, 0.012, mat(0x2a2b30), 0, TW.h + 0.006, -0.13 + vi * 0.035, tower);
+        box(0.07, 0.36, 0.004, mat(0x0e0f12, { roughness: 0.2 }), 0, TW.h * 0.52, TW.d / 2 + 0.002, tower); // front panel
+        var awGlowOff = mat(0x1a2230, { roughness: 0.4 });
+        var awGlowOn = new THREE.MeshStandardMaterial({ color: 0x3fa9ff, emissive: 0x3fa9ff, emissiveIntensity: 1.4 });
+        var awGlow = box(0.012, 0.3, 0.004, awGlowOff, 0, TW.h * 0.52, TW.d / 2 + 0.005, tower);           // front light strip
+        [-1, 1].forEach(function (sd) { box(0.03, 0.015, TW.d - 0.04, mat(0x101114), sd * (TW.w / 2 - 0.03), 0.0075, 0, tower); }); // feet
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1160,10 +1190,17 @@
           tv:        '<rect x="2" y="5" width="20" height="12" rx="1.5"/><line x1="8" y1="20" x2="16" y2="20"/>',
           printer:   '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><rect x="7" y="14" width="10" height="7"/>',
           books:     '<path d="M4 4h4v16H4z"/><path d="M10 4h4v16h-4z"/><path d="M16 5l3.5-1 2 15.5-3.5 1z"/>',
+          tower:     '<rect x="7" y="2" width="10" height="20" rx="1.5"/><line x1="12" y1="6" x2="12" y2="14"/><circle cx="12" cy="17.5" r="0.8"/>',
           display:   '<path d="M3 6c6-2 12-2 18 0v10c-6-2-12-2-18 0z"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/>',
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          aurora: {
+            icon: 'tower', kicker: 'Station 1 · Desktop', title: 'Alienware Aurora R7', model: 'Gaming desktop, Epic Silver',
+            role: 'Station 1 tower, on the floor under the main wing.',
+            specs: [['CPU', 'Intel Core i7-8700'], ['Memory', '16 GB'], ['Graphics', 'NVIDIA GeForce GTX 1080'],
+                    ['Storage', '2 TB HDD + Intel Optane memory'], ['Size', '18.6" × 8.3" × 14.2" (H × W × D)'], ['Spot', 'Floor, beside the right Alex']], power: true
+          },
           printer: {
             icon: 'printer', kicker: 'Office · Printer', title: 'HP ENVY Photo 7800', model: 'All-in-One Printer series',
             role: 'Print, scan, copy, fax and photo printing on the bookcase.',
@@ -1266,7 +1303,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1381,6 +1418,7 @@
           else if (key === 'uw2') hwGroups.uw2 = buildS2Rig(S2_Y);
           else if (key === 'lg') lgScreen.material = on ? lgOnMat : lgOffMat;
           else if (key === 'ipadL' || key === 'ipadR') ipadDisplays[key].material = on ? ipadOnMat : ipadOffMat;
+          else if (key === 'aurora') awGlow.material = on ? awGlowOn : awGlowOff;
           else if (key === 'printer') prScreen.material = on ? prScreenOn : prScreenOff;
           else if (key === 'tv') {
             if (instant) { if (on) { drawTvHome(tvCtx, tvCanvas.width, tvCanvas.height, 1); tvTex.needsUpdate = true; tvScreen.material = tvOnMat; } else tvScreen.material = tvOffMat; }
@@ -1401,7 +1439,7 @@
         }
         hwPower.addEventListener('click', function () { if (HARDWARE[hwCurrent] && HARDWARE[hwCurrent].power) setPower(hwCurrent, !POWER[hwCurrent]); });
         // apply saved states without animation
-        ['lg', 'ipadL', 'ipadR', 'tv', 'printer'].forEach(function (k) { setPower(k, POWER[k], true); });
+        ['lg', 'ipadL', 'ipadR', 'tv', 'printer', 'aurora'].forEach(function (k) { setPower(k, POWER[k], true); });
 
         // ---- v1.40 hamburger menu + all-screens power ----
         var menuBtn = document.getElementById('menu-btn'), menuPanel = document.getElementById('menu-panel');
@@ -1459,7 +1497,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;
