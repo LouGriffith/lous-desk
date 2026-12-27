@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.56 (2026-12-27)
+- Server switch identified as the TP-Link TL-SG108: now 8 ports (was 10) and 158 x 101 x 25 mm (was 290 x 120 x 30 mm), with link/act lights in the ports and a power light
+- Home Assistant Green lowered to sit on the thinner switch
+- Switch card: model, ports, lights, features, steel housing, power, size
+
 ## v1.55 (2026-12-27)
 - Server Deco identified as the TP-Link Deco XE75 (AXE5400 Tri-Band Wi-Fi 6E): resized to 105 mm across x 169 mm tall (was 116 x 196 mm)
 - Deco card: model, Wi-Fi 6E tri-band speeds, 3 Gigabit ports, 4 internal antennas, size

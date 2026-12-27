@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.55 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.56 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1065,19 +1065,22 @@
         var blue = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x3b82f6, emissiveIntensity: 1.8 });
         box(0.004, 0.008, 0.006, blue, 0.12, 0.03, -0.042, nas);                                     // power
 
-        // TP-Link gigabit desktop switch (blue metal), parallel to the front edge, ports facing the chair
+        // TP-Link TL-SG108 8-port gigabit desktop switch (v1.56): steel case, 158 W x 101 D x 25 H mm,
+        // parallel to the front edge, ports facing the chair, link/act light in each port, power light
         var swP = onStand(0.15, 0.068);
         var sw = grp(swP.x, LOW, swP.y, FRONT_RY, serverGroup);
-        box(0.12, 0.03, 0.29, mat(0x1f3a5f, { metalness: 0.6, roughness: 0.4 }), 0, 0.015, 0, sw);
-        for (var pi = 0; pi < 10; pi++) {
-          box(0.004, 0.012, 0.016, 0x0a0a0c, 0.061, 0.014, -0.115 + pi * 0.025, sw);              // RJ45 ports
-          if (pi % 3 !== 2) ledIn(sw, 0x22ff66, 0.062, 0.025, -0.115 + pi * 0.025, 0.004);
+        box(0.101, 0.025, 0.158, mat(0x1f3a5f, { metalness: 0.6, roughness: 0.4 }), 0, 0.0125, 0, sw);
+        for (var pi = 0; pi < 8; pi++) {
+          var pz = -0.052 + pi * 0.0135;
+          box(0.004, 0.012, 0.0115, 0x0a0a0c, 0.0505, 0.012, pz, sw);                              // RJ45 ports
+          if (pi % 3 !== 2) ledIn(sw, 0x22ff66, 0.0515, 0.0165, pz + 0.004, 0.0025);               // link/act light in the port
         }
-        // Home Assistant Green sitting on the switch
+        ledIn(sw, 0x22ff66, 0.0515, 0.013, -0.068, 0.003);                                          // power light
+        // Home Assistant Green sitting on the switch (112 mm square, so it overhangs the 101 mm depth a little)
         var haGreen = grp(0, 0, 0, 0, sw);
-        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), 0, 0.046, 0, haGreen);
-        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), 0, 0.063, 0, haGreen);
-        ledIn(haGreen, 0xffffff, 0.057, 0.05, 0);
+        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), 0, 0.041, 0, haGreen);
+        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), 0, 0.058, 0, haGreen);
+        ledIn(haGreen, 0xffffff, 0.057, 0.045, 0);
         // White power brick / PoE injector at the back of the lower stand, same direction
         var brickP = onStand(0.08, 0.19);
         var brick = grp(brickP.x, LOW, brickP.y, FRONT_RY, serverGroup);
@@ -1506,9 +1509,10 @@
                     ['Antennas', '4 internal'], ['Size', '105 × 105 × 169 mm (4.1 × 4.1 × 6.7 in)'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, front-left corner']]
           },
           sw: {
-            icon: 'network', kicker: 'Server · Network', title: 'TP-Link Gigabit Switch', model: '10-port desktop switch (model TBD)',
+            icon: 'network', kicker: 'Server · Network', title: 'TP-Link TL-SG108', model: '8-port Gigabit unmanaged desktop switch',
             role: 'Wired backbone: NAS, Home Assistant, Deco and the desk all plug in here.',
-            specs: [['Ports', '10 × Gigabit RJ45'], ['Housing', 'Blue metal desktop case'], ['Spot', 'Lower stand, parallel to the front edge']]
+            specs: [['Ports', '8 × 10/100/1000 Mbps RJ-45, auto-MDI/MDIX'], ['Lights', 'Link/act in each port, power'], ['Features', 'Plug and play, QoS, IGMP snooping, fanless'],
+                    ['Housing', 'Steel, desktop or wall mount'], ['Power', 'External adapter, 3.75 W max'], ['Size', '158 × 101 × 25 mm'], ['Spot', 'Lower stand, parallel to the front edge']]
           },
           haGreen: {
             icon: 'smarthome', kicker: 'Server · Smart home', title: 'Home Assistant Green', model: 'Home Assistant hub',
