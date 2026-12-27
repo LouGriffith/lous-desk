@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.59 (2026-12-27)
+- Starling Home Hub resized to its real 52 x 55.5 x 25 mm, 30 g (was a 90 x 60 x 35 mm photo guess), from the dimensions Lou found
+- Reshaped to match product photos: frosted top, Ethernet port and vent slots toward the chair, Micro-USB on the side (no logo); card size updated
+
 ## v1.58 (2026-12-27)
 - The white box at the back of the lower stand is the Starling Home Hub (Nest to Apple Home bridge), not a power brick: renamed, given a status light and a smart-home card (what it bridges, Ethernet, Micro-USB power)
 - Its size stays the photo estimate (about 90 x 60 x 35 mm), since Starling doesn't publish dimensions

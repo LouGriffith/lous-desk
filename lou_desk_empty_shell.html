@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.58 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.59 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1083,12 +1083,15 @@
         ledIn(haGreen, 0xffffff, 0.057, 0.045, -0.012, 0.004);                                     // power (white)
         ledIn(haGreen, 0x22ff66, 0.057, 0.045, 0, 0.004);                                          // activity (green)
         ledIn(haGreen, 0xffcc00, 0.057, 0.045, 0.012, 0.004);                                      // system health (yellow)
-        // Starling Home Hub (v1.58; was a placeholder power brick): small white box at the back of the
-        // lower stand, same direction. Size is the photo estimate: Starling publishes no dimensions.
+        // Starling Home Hub (v1.59): 52 x 55.5 x 25 mm white cube-ish box with a frosted top, Ethernet port
+        // toward the chair, vent slots beside it, Micro-USB power on the side. No logo modeled.
         var brickP = onStand(0.08, 0.19);
         var brick = grp(brickP.x, LOW, brickP.y, FRONT_RY, serverGroup);
-        box(0.06, 0.035, 0.09, mat(0xf4f4f2, { roughness: 0.45 }), 0, 0.0175, 0, brick);
-        ledIn(brick, 0x38bdf8, 0.0305, 0.026, 0, 0.003);                                             // status light
+        box(0.052, 0.021, 0.0555, mat(0xf4f4f2, { roughness: 0.45 }), 0, 0.0105, 0, brick);           // body
+        box(0.05, 0.004, 0.0535, mat(0xe9edf1, { roughness: 0.2, transparent: true, opacity: 0.92 }), 0, 0.023, 0, brick); // frosted top
+        box(0.003, 0.011, 0.014, 0x1a1a1c, 0.0262, 0.009, -0.012, brick);                              // RJ45
+        for (var vi = 0; vi < 6; vi++) box(0.002, 0.009, 0.0012, 0xb8bcc2, 0.0262, 0.01, 0.004 + vi * 0.0032, brick); // vent slots
+        box(0.008, 0.003, 0.002, 0x1a1a1c, 0, 0.008, 0.0283, brick);                                   // Micro-USB power
 
         // Mac mini (197 x 197 x 36mm, silver) on top of the middle Alex, between its desk legs
         var macMini = grp(-0.22, DRAWER_H, -0.22, Math.PI / 4, serverGroup);
@@ -1530,7 +1533,7 @@
             role: 'Brings the Google Nest cameras, doorbell and thermostat into Apple Home and Siri, over the local network.',
             specs: [['Bridges', 'Nest Thermostat, Temperature Sensor, Protect, cameras, doorbells, Nest × Yale Lock'], ['Also', 'Nest speakers to AirPlay'],
                     ['Network', 'Ethernet (wired to the switch, on the main router\'s network)'], ['Power', 'Micro-USB adapter'],
-                    ['Size', 'About 90 × 60 × 35 mm (estimated from photos)'], ['Spot', 'Lower stand, at the back']]
+                    ['Size', '52 × 55.5 × 25 mm, 30 g'], ['Spot', 'Lower stand, at the back']]
           },
           surge: {
             icon: 'outlet', kicker: 'Server · Power', title: 'Surge protector', model: '6-outlet strip (model TBD)',
