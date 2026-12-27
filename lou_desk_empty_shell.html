@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.68 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.69 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1506,6 +1506,27 @@
         ledIn(deskSw, 0x22ff66, -0.045, 0.013, 0.0505, 0.003);                                                // power light
 
         // =====================================================================
+        //  5k. THUNDERBOLT DOCK (v1.69): Belkin Thunderbolt 3 Dock Pro (F4U097tt), brushed aluminum,
+        //  200 x 81 x 26 mm. Locked under the desk on the right Alex's inner side panel (knee-space side),
+        //  standing on end with its front ports toward the chair. Gigabit Ethernet to the TL-SG105.
+        // =====================================================================
+        var tbDock = grp(1.54 - 0.014, 0, -0.225, 0, stationsGroup);
+        tbDock.userData.hw = 'tbDock';
+        var TBD = { w: 0.026, h: 0.2, d: 0.081 };                                                  // thickness (x) · length (up) · depth (z)
+        var dockY = DRAWER_H - 0.012 - TBD.h / 2;                                                   // top just under the Alex's top edge
+        box(TBD.w, TBD.h, TBD.d, mat(0xb9bdc3, { metalness: 0.85, roughness: 0.35 }), 0, dockY, 0, tbDock);
+        box(0.006, TBD.h - 0.02, TBD.d - 0.02, mat(0x8a8e94, { metalness: 0.6, roughness: 0.5 }), 0.0105, dockY, 0, tbDock); // mount bracket
+        var dockFront = tex(64, 480, function (g, w, h) {
+          g.fillStyle = '#1a1b1f'; g.fillRect(0, 0, w, h);
+          g.fillStyle = '#9aa0a8'; g.fillRect(18, 40, 28, 64); g.fillStyle = '#0b0b0d'; g.fillRect(22, 46, 20, 52);      // USB-A
+          g.fillStyle = '#9aa0a8'; rr(g, 24, 130, 16, 40, 8); g.fillStyle = '#0b0b0d'; rr(g, 27, 134, 10, 32, 5);       // USB-C
+          g.fillStyle = '#0b0b0d'; g.fillRect(28, 200, 8, 90);                                                         // SD slot
+          [330, 380].forEach(function (y) { g.fillStyle = '#555'; g.beginPath(); g.arc(32, y, 10, 0, 7); g.fill(); g.fillStyle = '#050505'; g.beginPath(); g.arc(32, y, 5, 0, 7); g.fill(); }); // audio in / out
+          g.fillStyle = '#e5e7eb'; g.fillRect(28, 430, 8, 8);                                                          // status light
+        });
+        box(TBD.w - 0.004, TBD.h - 0.006, 0.002, mat(0xffffff, { map: dockFront, roughness: 0.6 }), 0, dockY, TBD.d / 2 + 0.0012, tbDock);
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1527,10 +1548,17 @@
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          tbDock: {
+            icon: 'outlet', kicker: 'Station 1 · Dock', title: 'Belkin Thunderbolt 3 Dock Pro', model: 'F4U097tt (certified refurbished), brushed aluminum',
+            role: 'Docks the MacBook: one Thunderbolt cable for displays, USB, Ethernet and charging. Locked under the desk on the right cabinet.',
+            specs: [['Front', 'USB-A 3.1, USB-C 3.1, SD card (UHS-II), audio in/out'], ['Back', '2 × Thunderbolt 3, DisplayPort, Gigabit Ethernet, 4 × USB-A 3.0, power in'],
+                    ['Network', 'Gigabit Ethernet to the TL-SG105 desk switch'], ['Power', '170 W external supply'],
+                    ['Size', '200 × 81 × 26 mm, 422 g'], ['Spot', 'Right Alex, inner side panel, under the desk']]
+          },
           deskSw: {
             icon: 'network', kicker: 'Station 1 · Network', title: 'TP-Link TL-SG105', model: '5-port Gigabit unmanaged desktop switch',
-            role: 'Desk switch: feeds the UGREEN NAS, the Legion and the USB-C dock, and uplinks to the TL-SG108 on the server shelf.',
-            specs: [['Ports', '5 × 10/100/1000 Mbps RJ-45, auto-MDI/MDIX'], ['In use', 'Uplink (TL-SG108), UGREEN NAS, Legion, USB-C dock; 1 free'],
+            role: 'Desk switch: feeds the UGREEN NAS, the Legion and the Belkin Thunderbolt dock, and uplinks to the TL-SG108 on the server shelf.',
+            specs: [['Ports', '5 × 10/100/1000 Mbps RJ-45, auto-MDI/MDIX'], ['In use', 'Uplink (TL-SG108), UGREEN NAS, Legion, Belkin TB3 dock; 1 free'],
                     ['Power', 'External adapter, 5 V DC / 0.6 A'], ['Housing', 'Steel, fanless'], ['Size', '100 × 98 × 25 mm'], ['Spot', 'Desk, at the back behind the MacBook and NAS']]
           },
           ugNas: {
@@ -1671,7 +1699,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1915,7 +1943,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;

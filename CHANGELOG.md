@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.69 (2026-12-27)
+- New Belkin Thunderbolt 3 Dock Pro (F4U097tt): brushed aluminum, 200 x 81 x 26 mm, locked on the right Alex's inner side panel under the desk, standing on end with its front ports (USB-A, USB-C, SD, audio) toward the chair
+- Dock card: front and back ports, Ethernet to the TL-SG105, 170 W supply, size and weight; desk-switch card now names the dock
+
 ## v1.68 (2026-12-27)
 - New desk switch: TP-Link TL-SG105 (5-port gigabit, 100 x 98 x 25 mm) at the back of the Station 1 desk behind the MacBook and the UGREEN NAS, with link lights on the 4 ports in use
 - Desk-switch card: feeds the UGREEN NAS, the Legion and the USB-C dock, uplinks to the TL-SG108; one port free
