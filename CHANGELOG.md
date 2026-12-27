@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.66 (2026-12-27)
+- MacBook Pro moved about 12 cm toward the Legion, so it stands right beside the UGREEN NAS (order from the window side: MacBook, NAS, Legion)
+
 ## v1.65 (2026-12-27)
 - New UGREEN NASync DXP2800 2-bay NAS on the Station 1 desk, between the MacBook and the Legion: 109 x 177 x 231 mm, silver bezel, bays 01 / 02, status lights, front USB-C and USB-A
 - NAS card: Intel N100, 8 GB DDR5, 2 SATA bays + 2 M.2 NVMe, 32 GB eMMC, 2.5GbE, front 10 Gb/s USB, size
