@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.79 (2026-12-27)
+- Station 1 ultrawide is also the LG 38WK95C-W: 880 x 367 mm panel, 2300R curve, silver front and chin, white back, with the same card as Station 2
+- Station 1 Home Hub gets Lou's dark frame sticker over its white bezel
+- LG38 settings moved up beside the default ultrawide size so both station rigs can use them
+
+## v1.78 (2026-12-27)
+- Second Google Home Hub under the Station 1 ultrawide, showing the same live clock (matches Lou's Station 1 photo)
+- Home Hub shape fixed: the fabric pod now sits fully behind the screen (it poked through the front in v1.77), with rounded ends; both hubs come from one `homeHub()` builder
+
+## v1.77 (2026-12-27)
+- Station 2 hub reshaped to the Google Home Hub look: a rounded fabric speaker pod sits low behind the screen, and the rounded-corner white-bezeled screen leans back with its bottom edge almost on the desk, so it seems to float (was a screen perched on a box)
+- Card renamed Google Home Hub (now Nest Hub): 7" rounded display, Ambient EQ sensor, full-range speaker, four colors
+
 ## v1.76 (2026-12-27)
 - New Google Nest Hub (2nd Gen, Charcoal) under the Station 2 LG ultrawide: fabric speaker base, white-framed screen leaning back toward the chair
 - Its screen shows a live clock and date in the viewer's local time (redrawn every 15 s)

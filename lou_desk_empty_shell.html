@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.76 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.79 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -717,6 +717,8 @@
         // Curved ultrawide (identical on both stations). Origin = centre of the screen face; faces local +Z.
         // 34" 21:9 curved panel: ~0.86m wide x 0.37m tall, 1900R curve
         var UW_R = 1.9, UW_W = 0.86, UW_H = 0.37, UW_THETA = UW_W / UW_R;
+        // v1.75/v1.79: both stations' ultrawides are the LG 38WK95C-W: 37.5" 21:9, 3840 x 1600, 2300R, silver front, white back
+        var LG38 = { w: 0.88, h: 0.367, r: 2.3, shell: 0xc9ccd1, back: 0xf2f2f2, chin: 0.022 };
         // v1.37: power state for every screen (saved per browser)
         var SCREEN_KEYS = ['uw1', 'uw2', 'lg', 'ipadL', 'ipadR', 'tv', 'printer', 'aurora', 'legion'];   // v1.46: printer joins All devices
         var POWER = { uw1: false, uw2: false, lg: false, ipadL: false, ipadR: false, tv: false, printer: false, aurora: false, legion: false };   // v1.38: everything off by default
@@ -813,7 +815,7 @@
           S1_Y = y;
           s1Rig = new THREE.Group(); s1Rig.userData.hw = 'uw1'; stationsGroup.add(s1Rig);
           buildInto = s1Rig;
-          ultrawide(S1_X, S1_Y, S1_Z, 0.1, POWER.uw1 ? mainTex : null);
+          ultrawide(S1_X, S1_Y, S1_Z, 0.1, POWER.uw1 ? mainTex : null, LG38);
           var V1_Y = S1_Y + 0.02;
           cyl(0.032, 0.032, 0.06, gearBlack, POLE1.x, V1_Y, POLE1.z, buildInto, 16);               // collar
           // Short arm: collar -> elbow -> VESA head at the back of the screen
@@ -904,8 +906,6 @@
         // (Amazon B0F1TRLPPF): single black pole ~0.50m tall (19.69"), C-clamp, two gas-spring
         // arms on stacked collars. Lower arm -> curved ultrawide; upper arm -> LG 24" flat.
         // Ultrawide's left edge (as seen from the chair) lines up with the end of the window wing.
-        // v1.75: Station 2's ultrawide is the LG 38WK95C-W: 37.5" 21:9, 3840 x 1600, 2300R, silver front, white back
-        var LG38 = { w: 0.88, h: 0.367, r: 2.3, shell: 0xc9ccd1, back: 0xf2f2f2, chin: 0.022 };
         var S2_X = -0.5, S2_Y = 1.101, S2_Z = WING_END - LG38.w / 2 - 0.01;   // v1.35 default: 4 in above the original 1.0
         var S2_DEFAULT_Y = S2_Y;
 
@@ -1555,21 +1555,12 @@
         box(0.0055, 0.013, 0.002, 0x1d4ed8, 0, ddY + 0.01, DD.d / 2 + 0.001, dellDock);                 // front USB-A (PowerShare)
 
         // =====================================================================
-        //  5m. STATION 2 NEST HUB (v1.76): Google Nest Hub (2nd Gen), Charcoal, 177.4 W x 120.4 H x 69.5 D mm,
-        //  on the window wing under the LG 38WK95C-W, screen toward the Station 2 chair, showing a live clock
-        //  (the viewer's local time, refreshed every 15 s).
+        //  5m. GOOGLE HOME HUBS (v1.76; Home Hub shape v1.77; second one at Station 1 v1.78): 7" smart display
+        //  about 178 W x 118 H x 67 D mm. A rounded fabric speaker pod sits low BEHIND the screen; the screen's
+        //  bottom edge comes almost down to the desk in front and leans back onto the pod, so it seems to float.
+        //  Both screens show a live clock (the viewer's local time, refreshed every 15 s).
         // =====================================================================
-        var nestHub = grp(-0.40, top, S2_Z, Math.PI / 2, stationsGroup);                            // local +z (screen) -> world +x
-        nestHub.userData.hw = 'nestHub';
-        var NH = { w: 0.1774, h: 0.1204, d: 0.0695 };
-        var fabric = mat(0x3b3d42, { roughness: 0.95 });                                             // charcoal fabric
-        var pod = box(NH.w - 0.004, 0.05, NH.d - 0.012, fabric, 0, 0.025, -0.006, nestHub);          // speaker base
-        cyl(0.006, 0.006, NH.w - 0.01, fabric, 0, 0.006, NH.d / 2 - 0.012, nestHub, 12).rotation.z = Math.PI / 2; // rounded front lip
-        var nhScreen = new THREE.Group();
-        nhScreen.position.set(0, 0.012, NH.d / 2 - 0.02);
-        nhScreen.rotation.x = -0.26;                                                                  // leans back ~15 degrees
-        nestHub.add(nhScreen);
-        box(NH.w, NH.h - 0.012, 0.008, mat(0xe7e7e3, { roughness: 0.5 }), 0, (NH.h - 0.012) / 2, 0, nhScreen);     // white bezel frame
+        var NH = { w: 0.1785, h: 0.118, t: 0.007, tilt: 0.3, podR: 0.032 };
         var clockCanvas = document.createElement('canvas'); clockCanvas.width = 512; clockCanvas.height = 300;
         var clockTex = new THREE.CanvasTexture(clockCanvas); clockTex.encoding = THREE.sRGBEncoding;
         function drawClock() {
@@ -1577,17 +1568,46 @@
           var h = d.getHours() % 12 || 12, m = ('0' + d.getMinutes()).slice(-2);
           g.fillStyle = '#000'; g.fillRect(0, 0, 512, 300);
           g.fillStyle = '#f1f5f9'; g.textAlign = 'center'; g.textBaseline = 'middle';
-          g.font = '300 150px Inter, system-ui, sans-serif'; g.fillText(h + ' ' + m, 256, 140);
-          g.fillStyle = '#f1f5f9'; g.beginPath(); g.arc(256 + (h > 9 ? 8 : -26), 110, 6, 0, 7); g.arc(256 + (h > 9 ? 8 : -26), 170, 6, 0, 7); g.fill();
+          g.font = '300 150px Inter, system-ui, sans-serif'; g.fillText(h + ':' + m, 256, 135);
           g.font = '400 26px Inter, system-ui, sans-serif'; g.fillStyle = '#94a3b8';
-          g.fillText(d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), 256, 250);
+          g.fillText(d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), 256, 245);
           clockTex.needsUpdate = true;
         }
         drawClock(); setInterval(drawClock, 15000);
-        var nhDisplay = new THREE.Mesh(new THREE.PlaneGeometry(NH.w - 0.026, NH.h - 0.034),
-          new THREE.MeshStandardMaterial({ map: clockTex, emissive: 0xffffff, emissiveMap: clockTex, emissiveIntensity: 0.9, roughness: 0.3 }));
-        nhDisplay.position.set(0, (NH.h - 0.012) / 2 + 0.002, 0.0042);
-        nhScreen.add(nhDisplay);
+        var hubFabric = mat(0x3b3d42, { roughness: 0.95 });                                          // charcoal fabric
+        var hubBezelMat = mat(0xf1f1ee, { roughness: 0.45 });
+        var hubBezelGeo = new THREE.ShapeGeometry((function () {                                      // rounded-corner bezel
+          var sh = new THREE.Shape(), w = NH.w, h = NH.h, r = 0.012;
+          sh.moveTo(-w / 2 + r, 0); sh.lineTo(w / 2 - r, 0); sh.quadraticCurveTo(w / 2, 0, w / 2, r);
+          sh.lineTo(w / 2, h - r); sh.quadraticCurveTo(w / 2, h, w / 2 - r, h); sh.lineTo(-w / 2 + r, h);
+          sh.quadraticCurveTo(-w / 2, h, -w / 2, h - r); sh.lineTo(-w / 2, r); sh.quadraticCurveTo(-w / 2, 0, -w / 2 + r, 0);
+          return sh;
+        })());
+        function homeHub(key, x, z, ry, darkFrame) {
+          var hub = grp(x, top, z, ry, stationsGroup);                                                 // local +z = screen side
+          hub.userData.hw = key;
+          var frontZ = 0.03, baseY = 0.005;
+          var scr = new THREE.Group();
+          scr.position.set(0, baseY, frontZ);
+          scr.rotation.x = -NH.tilt;                                                                   // top leans back
+          hub.add(scr);
+          var bz = new THREE.Mesh(hubBezelGeo, darkFrame ? mat(0x17181b, { roughness: 0.5 }) : hubBezelMat); bz.position.z = 0.0001; scr.add(bz);   // v1.79: optional dark frame sticker
+          box(NH.w - 0.006, NH.h - 0.006, NH.t, mat(0xe2e2de, { roughness: 0.6 }), 0, NH.h / 2, -NH.t / 2, scr); // thin screen body
+          var disp = new THREE.Mesh(new THREE.PlaneGeometry(NH.w - 0.026, NH.h - 0.03),
+            new THREE.MeshStandardMaterial({ map: clockTex, emissive: 0xffffff, emissiveMap: clockTex, emissiveIntensity: 0.9, roughness: 0.3 }));
+          disp.position.set(0, NH.h / 2 + 0.002, 0.0006); scr.add(disp);
+          // speaker pod behind the lower part of the screen
+          var podY = NH.podR, podZ = frontZ - (podY - baseY) * Math.tan(NH.tilt) - NH.t - NH.podR - 0.001;
+          var pod = cyl(NH.podR, NH.podR, NH.w - 0.03, hubFabric, 0, podY, podZ, hub, 28); pod.rotation.z = Math.PI / 2;
+          [-1, 1].forEach(function (sd) {
+            var cap = new THREE.Mesh(new THREE.SphereGeometry(NH.podR, 20, 14), hubFabric);
+            cap.scale.set(0.45, 1, 1); cap.position.set(sd * (NH.w - 0.03) / 2, podY, podZ); hub.add(cap);
+          });
+          box(NH.w - 0.03, 0.012, NH.podR * 1.4, hubFabric, 0, 0.006, podZ, hub);                       // flat foot
+          return hub;
+        }
+        var nestHub = homeHub('nestHub', -0.40, S2_Z, Math.PI / 2);                                    // Station 2, under the LG 38WK95C-W, toward the chair (+x)
+        var nestHub1 = homeHub('nestHub1', S1_X - 0.06, S1_Z + 0.075, 0.1, true);                     // dark frame sticker over the white bezel                           // Station 1, under the main ultrawide
 
         // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
@@ -1611,12 +1631,17 @@
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          nestHub1: {
+            icon: 'smarthome', kicker: 'Station 1 · Smart display', title: 'Google Home Hub', model: 'Now called Nest Hub · 7" smart display, Charcoal',
+            role: 'Clock under the Station 1 ultrawide, with a dark frame sticker over the white bezel. The screen shows your local time.',
+            specs: [['Display', '7" touchscreen, rounded corners, no camera'], ['Sensors', 'Ambient EQ light sensor on top'], ['Audio', 'Full-range speaker in the fabric base'],
+                    ['Size', 'About 178 × 118 × 67 mm'], ['Spot', 'Main wing, under the Station 1 ultrawide']]
+          },
           nestHub: {
-            icon: 'smarthome', kicker: 'Station 2 · Smart display', title: 'Google Nest Hub (2nd Gen)', model: 'Charcoal',
+            icon: 'smarthome', kicker: 'Station 2 · Smart display', title: 'Google Home Hub', model: 'Now called Nest Hub · 7" smart display, Charcoal',
             role: 'Clock and Google Home controls under the LG ultrawide. The screen shows your local time.',
-            specs: [['Display', '7" touchscreen, 1024 × 600'], ['Sensors', 'Soli (Motion Sense), ambient light, temperature'],
-                    ['Smart home', 'Matter, Thread border router, Google Home hub'], ['Connectivity', 'Wi-Fi 5, Bluetooth 5.0, Chromecast built in'],
-                    ['Size', '177.4 × 120.4 × 69.5 mm, 558 g'], ['Spot', 'Window wing, under the LG 38WK95C-W']]
+            specs: [['Display', '7" touchscreen, rounded corners, no camera'], ['Sensors', 'Ambient EQ light sensor on top'], ['Audio', 'Full-range speaker in the fabric base'],
+                    ['Colors', 'Chalk, Charcoal, Aqua, Sand'], ['Size', 'About 178 × 118 × 67 mm'], ['Spot', 'Window wing, under the LG 38WK95C-W']]
           },
           dellDock: {
             icon: 'outlet', kicker: 'Station 2 · Dock', title: 'Dell Thunderbolt Dock WD22TB4', model: 'Modular Thunderbolt 4 dock, black',
@@ -1683,9 +1708,9 @@
             specs: [['Size', '~30" × 42" × 12" (76 × 107 × 30 cm)'], ['Spot', 'Past the end of the window wing, facing the chair']]
           },
           uw1: {
-            icon: 'display', kicker: 'Station 1 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
-            role: 'Main screen. Drag the slider to set its height.',
-            specs: [['Size', '~0.86 × 0.37 m panel'], ['Mount', 'VIVO STAND-V002, one arm'], ['Spot', 'Main wing, under the TV']],
+            icon: 'display', kicker: 'Station 1 · Display', title: 'LG 38WK95C-W', model: '38" (37.5") curved UltraWide, 21:9 IPS, HDR10',
+            role: 'Main screen (same model as Station 2). Drag the slider to set its height.',
+            specs: [['Resolution', '3840 × 1600 @ 75 Hz'], ['Curve', '2300R'], ['Inputs', '2 × HDMI, DisplayPort, USB-C'], ['Size', '897 × 394 × 92 mm without stand, 7.7 kg'], ['Finish', 'Silver front, glossy white back'], ['Mount', 'VIVO STAND-V002, one arm'], ['Spot', 'Main wing, under the TV']],
             adjust: { rig: 's1', min: 0.965, max: 1.26 }, power: true
           },
           uw2: {
@@ -1779,7 +1804,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { nestHub: nestHub, dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { nestHub1: nestHub1, nestHub: nestHub, dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -2023,7 +2048,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock, nestHub);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock, nestHub, nestHub1);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;

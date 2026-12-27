@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.76)
+# Lou's Room & Desk (v1.79)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -40,8 +40,9 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
 
-## Station 2 Nest Hub (v1.76, section 5m)
-Google Nest Hub (2nd Gen, Charcoal, 177.4 x 120.4 x 69.5 mm) on the window wing under the LG 38WK95C-W, screen leaning back toward the Station 2 chair. Its screen is a live clock (the viewer's local time and date, redrawn every 15 s). Tap for its card.
+## Google Home Hubs (v1.76, reshaped v1.77, Station 1 added v1.78, section 5m)
+Two hubs share one `homeHub()` builder and one live clock texture: one under the Station 1 ultrawide (dark frame sticker over its white bezel), one under the Station 2 LG. Both ultrawides are the LG 38WK95C-W (since v1.79).
+Google Home Hub (now Nest Hub; Charcoal, about 178 x 118 x 67 mm) on the window wing under the LG 38WK95C-W: rounded fabric speaker pod low behind a white-bezeled, rounded-corner screen whose bottom edge nearly touches the desk, so the display seems to float. Its screen is a live clock (the viewer's local time and date, redrawn every 15 s). Tap for its card.
 
 ## Station 2 Dock (v1.70, section 5l)
 Dell Thunderbolt Dock WD22TB4 (black, 205 x 90 x 29 mm) locked on the left Alex's knee-space side panel under the desk (like the Belkin at Station 1), standing on end with its front ports toward the Station 2 chair. It serves Lou's work MacBook Pro 16" (M3, 36 GB) and drives both Station 2 screens (LG 38WK95C-W ultrawide + LG 24"). Tap for its card (front and rear ports, Mac display limits, 90 W to the Mac).
