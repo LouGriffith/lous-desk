@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.27 (2026-12-26)
+- Reverted v1.26: server stands are back to the v1.25 layout (flush against the side of the corner Alex, front edge on Lou's blue line)
+
+## v1.26 (2026-12-26) — reverted in v1.27
+- Server stands spanned from the corner Alex to the window wall
+
 ## v1.25 (2026-12-26)
 - From the close-up photo: the stacked Allsop stands now sit flush against the side of the corner Alex. The right angle is at the Alex's front corner, one short side runs along the Alex, the other short side is the front edge (still on the line Lou marked), and the long side is at the back
 - DS218+ moved flush against the Alex (front toward the chair); Deco at the front-left; switch along the front of the lower stand; power brick at the back of the lower stand; surge strip under it
