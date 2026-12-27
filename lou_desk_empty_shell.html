@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.35 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.36 · Tap a curved monitor or server gear · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -80,6 +80,14 @@
       </div>
       <p id="hw-role" class="text-xs text-slate-200 mt-2"></p>
       <dl id="hw-specs" class="mt-3 text-[11px]" style="display:grid;grid-template-columns:auto 1fr;column-gap:0.75rem;row-gap:0.25rem;"></dl>
+      <div id="hw-adjust" class="hidden mt-3 pt-3" style="border-top:1px solid rgba(255,255,255,0.12);">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-slate-300 font-medium">Height</span>
+          <button id="hw-reset" class="text-emerald-300 hover:text-emerald-200">Reset</button>
+        </div>
+        <input id="hw-slider" type="range" class="w-full mt-2" style="accent-color:#34d399;touch-action:none;" />
+        <div id="hw-height" class="text-[11px] text-slate-200 mt-1"></div>
+      </div>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -599,8 +607,9 @@
         // Curved ultrawide (identical on both stations). Origin = centre of the screen face; faces local +Z.
         // 34" 21:9 curved panel: ~0.86m wide x 0.37m tall, 1900R curve
         var UW_R = 1.9, UW_W = 0.86, UW_H = 0.37, UW_THETA = UW_W / UW_R;
+        var buildInto = null;                          // v1.36: rigs rebuild into their own group
         function ultrawide(x, y, z, ry, screenTex) {
-          var g = grp(x, y, z, ry, stationsGroup);
+          var g = grp(x, y, z, ry, buildInto || stationsGroup);
           var arc = new THREE.Group();
           arc.position.z = UW_R;
           g.add(arc);
@@ -642,8 +651,8 @@
         // VIVO STAND-V002 dual monitor desk mount (Amazon B009S750LA): black steel pole ~0.40m
         // (15.75") with C-clamp, two articulating arms off one collar. Arm 1 -> ultrawide;
         // arm 2 is folded back along the wall (not holding a screen in this model).
-        var S1_X = 0.47, S1_Y = 1.131, S1_Z = -0.48;                 // v1.35: raised 4 in (was 1.03)
-        ultrawide(S1_X, S1_Y, S1_Z, 0.1, mainTex);
+        var S1_X = 0.47, S1_Y = 1.131, S1_Z = -0.48;                 // v1.35 default: 4 in above the original 1.03
+        var S1_DEFAULT_Y = S1_Y;
         // v1.14 (photos): pole stands at the back edge just right of the screen's center
         var POLE1 = new THREE.Vector3(S1_X + 0.2, 0, -0.73);
         var POLE1_H = 0.55;                                                                   // v1.34: taller so the raised arm still has pole above it
@@ -651,17 +660,28 @@
         cyl(0.07, 0.075, 0.012, gearBlack, POLE1.x, top + 0.006, POLE1.z, stationsGroup, 24);        // round base plate
         box(0.09, 0.05, 0.02, gearBlack, POLE1.x, under - 0.03, POLE1.z, stationsGroup);             // clamp jaw
         cyl(0.024, 0.024, 0.02, gearBlack, POLE1.x, top + POLE1_H + 0.01, POLE1.z, stationsGroup);   // end cap
-        var V1_Y = S1_Y + 0.02;
-        cyl(0.032, 0.032, 0.06, gearBlack, POLE1.x, V1_Y, POLE1.z, stationsGroup, 16);               // collar
-        // Short arm: collar -> elbow -> VESA head at the back of the screen
-        var v1Elbow = new THREE.Vector3(S1_X + 0.08, V1_Y, -0.66);
-        var v1Head = new THREE.Vector3(S1_X - 0.08 * Math.sin(0.1), S1_Y, S1_Z - 0.08 * Math.cos(0.1));
-        armSeg(new THREE.Vector3(POLE1.x, V1_Y, POLE1.z), v1Elbow, 0.04, gearBlack);
-        cyl(0.024, 0.024, 0.05, gearBlack, v1Elbow.x, V1_Y, v1Elbow.z, stationsGroup, 14);
-        armSeg(v1Elbow, v1Head, 0.04, gearBlack);
-        box(0.11, 0.11, 0.015, gearBlack, v1Head.x, v1Head.y, v1Head.z, stationsGroup);
-        box(0.42, 0.025, 0.04, 0x16161a, S1_X - 0.12, S1_Y + UW_H / 2 + 0.03, S1_Z - 0.03, stationsGroup);  // light bar
-        box(0.05, 0.05, 0.05, 0x1a1a1e, S1_X + 0.18, S1_Y + UW_H / 2 + 0.05, S1_Z - 0.05, stationsGroup);   // webcam
+        // v1.36: the ultrawide, its arm, light bar and webcam rebuild together when the height slider moves
+        var s1Rig = null;
+        function buildS1Rig(y) {
+          if (s1Rig) stationsGroup.remove(s1Rig);
+          S1_Y = y;
+          s1Rig = new THREE.Group(); s1Rig.userData.hw = 'uw1'; stationsGroup.add(s1Rig);
+          buildInto = s1Rig;
+          ultrawide(S1_X, S1_Y, S1_Z, 0.1, mainTex);
+          var V1_Y = S1_Y + 0.02;
+          cyl(0.032, 0.032, 0.06, gearBlack, POLE1.x, V1_Y, POLE1.z, buildInto, 16);               // collar
+          // Short arm: collar -> elbow -> VESA head at the back of the screen
+          var v1Elbow = new THREE.Vector3(S1_X + 0.08, V1_Y, -0.66);
+          var v1Head = new THREE.Vector3(S1_X - 0.08 * Math.sin(0.1), S1_Y, S1_Z - 0.08 * Math.cos(0.1));
+          armSeg(new THREE.Vector3(POLE1.x, V1_Y, POLE1.z), v1Elbow, 0.04, gearBlack);
+          cyl(0.024, 0.024, 0.05, gearBlack, v1Elbow.x, V1_Y, v1Elbow.z, buildInto, 14);
+          armSeg(v1Elbow, v1Head, 0.04, gearBlack);
+          box(0.11, 0.11, 0.015, gearBlack, v1Head.x, v1Head.y, v1Head.z, buildInto);
+          box(0.42, 0.025, 0.04, 0x16161a, S1_X - 0.12, S1_Y + UW_H / 2 + 0.03, S1_Z - 0.03, buildInto);  // light bar
+          box(0.05, 0.05, 0.05, 0x1a1a1e, S1_X + 0.18, S1_Y + UW_H / 2 + 0.05, S1_Z - 0.05, buildInto);   // webcam
+          buildInto = null;
+          return s1Rig;
+        }
         // iPad tower right of the ultrawide: VIVO STAND-V002C monitor + laptop desk mount combo
         // (Amazon B00FOTABWY). Black pole with a laptop-tray arm; the vented tray is tilted up toward
         // the chair and holds two 2020 iPad Pro 12.9" (280.6 x 214.9mm) stacked in landscape.
@@ -733,8 +753,8 @@
         // (Amazon B0F1TRLPPF): single black pole ~0.50m tall (19.69"), C-clamp, two gas-spring
         // arms on stacked collars. Lower arm -> curved ultrawide; upper arm -> LG 24" flat.
         // Ultrawide's left edge (as seen from the chair) lines up with the end of the window wing.
-        var S2_X = -0.5, S2_Y = 1.101, S2_Z = WING_END - UW_W / 2 - 0.01;   // v1.35: raised 4 in (was 1.0)
-        ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, null);
+        var S2_X = -0.5, S2_Y = 1.101, S2_Z = WING_END - UW_W / 2 - 0.01;   // v1.35 default: 4 in above the original 1.0
+        var S2_DEFAULT_Y = S2_Y;
 
         var lgFlat = grp(-0.58, 1.34, 0.02, Math.PI / 2 - 0.3, stationsGroup);
         box(0.56, 0.34, 0.03, 0x141418, 0, 0, 0, lgFlat);
@@ -749,18 +769,18 @@
           m.position.copy(a).add(b).multiplyScalar(0.5);
           m.lookAt(b);
           m.castShadow = true;
-          stationsGroup.add(m);
+          (buildInto || stationsGroup).add(m);
           return m;
         }
         // One gas-spring arm: collar on the pole -> elbow -> VESA head
         function gasArm(pole, collarY, vesa) {
           var collar = new THREE.Vector3(pole.x, collarY, pole.z);
           var elbow = new THREE.Vector3((pole.x + vesa.x) / 2, collarY + 0.02, (pole.z + vesa.z) / 2);
-          cyl(0.03, 0.03, 0.045, gearBlack, collar.x, collarY, collar.z, stationsGroup, 16); // collar
+          cyl(0.03, 0.03, 0.045, gearBlack, collar.x, collarY, collar.z, (buildInto || stationsGroup), 16); // collar
           armSeg(collar, elbow, 0.045, gearBlack);                                            // inner arm
-          cyl(0.026, 0.026, 0.05, gearBlack, elbow.x, elbow.y, elbow.z, stationsGroup, 14);   // elbow joint
+          cyl(0.026, 0.026, 0.05, gearBlack, elbow.x, elbow.y, elbow.z, (buildInto || stationsGroup), 14);   // elbow joint
           armSeg(elbow, vesa, 0.05, gearBlack);                                               // gas-spring forearm
-          box(0.11, 0.11, 0.015, gearBlack, vesa.x, vesa.y, vesa.z, stationsGroup);           // VESA plate
+          box(0.11, 0.11, 0.015, gearBlack, vesa.x, vesa.y, vesa.z, (buildInto || stationsGroup));           // VESA plate
         }
 
         var POLE2 = new THREE.Vector3(-0.73, 0, 0.5);
@@ -769,7 +789,18 @@
         box(0.1, 0.012, 0.1, gearBlack, POLE2.x, top + 0.006, POLE2.z, stationsGroup);           // clamp plate
         box(0.1, 0.05, 0.02, gearBlack, POLE2.x, under - 0.03, POLE2.z, stationsGroup);          // clamp jaw under the desk
         cyl(0.026, 0.026, 0.02, gearBlack, POLE2.x, top + POLE2_H + 0.01, POLE2.z, stationsGroup); // end cap
-        gasArm(POLE2, S2_Y + 0.02, new THREE.Vector3(S2_X - 0.08, S2_Y, S2_Z));                   // lower -> ultrawide
+        // v1.36: the ultrawide and its lower arm rebuild together when the height slider moves
+        var s2Rig = null;
+        function buildS2Rig(y) {
+          if (s2Rig) stationsGroup.remove(s2Rig);
+          S2_Y = y;
+          s2Rig = new THREE.Group(); s2Rig.userData.hw = 'uw2'; stationsGroup.add(s2Rig);
+          buildInto = s2Rig;
+          ultrawide(S2_X, S2_Y, S2_Z, Math.PI / 2, null);
+          gasArm(POLE2, S2_Y + 0.02, new THREE.Vector3(S2_X - 0.08, S2_Y, S2_Z));                 // lower -> ultrawide
+          buildInto = null;
+          return s2Rig;
+        }
         var flatBack = new THREE.Vector3(-0.58 - 0.055 * Math.sin(Math.PI / 2 - 0.3), 1.34, 0.02 - 0.055 * Math.cos(Math.PI / 2 - 0.3));
         gasArm(POLE2, top + POLE2_H - 0.06, flatBack);                                             // upper -> LG flat
         stationTag('Station 2 · Creative', 'rgba(217,119,87,.9)', -0.45, 1.62, (0.02 + S2_Z) / 2);
@@ -936,9 +967,22 @@
           power:     '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
           outlet:    '<rect x="2" y="8" width="20" height="8" rx="2"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="8" y1="11" x2="8" y2="13"/><line x1="12" y1="11" x2="12" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/><circle cx="18.5" cy="12" r="1"/>',
           compute:   '<rect x="3" y="7" width="18" height="10" rx="3"/><line x1="7" y1="13.5" x2="7.01" y2="13.5"/><line x1="10" y1="17" x2="14" y2="17"/>',
+          display:   '<path d="M3 6c6-2 12-2 18 0v10c-6-2-12-2-18 0z"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/>',
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          uw1: {
+            icon: 'display', kicker: 'Station 1 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
+            role: 'Main screen. Drag the slider to set its height.',
+            specs: [['Size', '~0.86 × 0.37 m panel'], ['Mount', 'VIVO STAND-V002, one arm'], ['Spot', 'Main wing, under the TV']],
+            adjust: { rig: 's1', min: 0.965, max: 1.26 }
+          },
+          uw2: {
+            icon: 'display', kicker: 'Station 2 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
+            role: 'Creative screen. Drag the slider to set its height.',
+            specs: [['Size', '~0.86 × 0.37 m panel'], ['Mount', 'PUTORSEN dual arm, lower arm'], ['Spot', 'Window wing']],
+            adjust: { rig: 's2', min: 0.965, max: 1.15 }
+          },
           nas: {
             icon: 'storage', kicker: 'Server · Storage', title: 'Synology DS218+', model: '2-bay NAS',
             role: 'Network storage and backups for the house.',
@@ -988,7 +1032,16 @@
             specs: [['Size', '20" × 11.5" × 5" (508 × 292 × 127 mm)'], ['Capacity', '40 lb'], ['Build', 'Steel, pewter powder coat, perforated top']]
           }
         };
-        var hwGroups = { nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        // v1.36: per-viewer saved heights (light convenience; falls back to defaults)
+        var savedH = {};
+        try { savedH = JSON.parse(localStorage.getItem('lousDesk.uwHeights') || '{}') || {}; } catch (e) { savedH = {}; }
+        function clampH(key, y) { var a = HARDWARE[key].adjust; return Math.min(a.max, Math.max(a.min, y)); }
+        buildS1Rig(typeof savedH.s1 === 'number' ? clampH('uw1', savedH.s1) : S1_DEFAULT_Y);
+        buildS2Rig(typeof savedH.s2 === 'number' ? clampH('uw2', savedH.s2) : S2_DEFAULT_Y);
+        function saveHeights() {
+          try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y })); } catch (e) {}
+        }
+        var hwGroups = { uw1: s1Rig, uw2: s2Rig, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1013,22 +1066,65 @@
             dl.appendChild(dt); dl.appendChild(dd);
           });
           hwCard.classList.remove('hidden');
+          hwCurrent = key;
+          var adj = document.getElementById('hw-adjust');
+          if (info.adjust) {
+            var sl = document.getElementById('hw-slider');
+            sl.min = info.adjust.min; sl.max = info.adjust.max; sl.step = 0.005;
+            sl.value = info.adjust.rig === 's1' ? S1_Y : S2_Y;
+            updateHeightLabel(+sl.value);
+            adj.classList.remove('hidden');
+          } else {
+            adj.classList.add('hidden');
+          }
+          outlineHw(key);
+        }
+        var hwCurrent = null;
+        function outlineHw(key) {
           if (hwHighlight) scene.remove(hwHighlight);
           var bb = new THREE.Box3().setFromObject(hwGroups[key]).expandByScalar(0.008);
           hwHighlight = new THREE.Box3Helper(bb, new THREE.Color(0x34d399));
           scene.add(hwHighlight);
         }
+        function updateHeightLabel(y) {
+          var aboveIn = (y - top) / 0.0254;
+          var deltaIn = (y - (hwCurrent === 'uw1' ? 1.03 : 1.0)) / 0.0254;
+          document.getElementById('hw-height').textContent = aboveIn.toFixed(1) + '" above desk (' + (deltaIn >= 0 ? '+' : '') + deltaIn.toFixed(1) + '" vs. original)';
+        }
+        function setRigHeight(y) {
+          var info = HARDWARE[hwCurrent];
+          if (!info || !info.adjust) return;
+          if (info.adjust.rig === 's1') hwGroups.uw1 = buildS1Rig(y); else hwGroups.uw2 = buildS2Rig(y);
+          updateHeightLabel(y);
+          outlineHw(hwCurrent);
+          saveHeights();
+        }
+        var hwSlider = document.getElementById('hw-slider');
+        hwSlider.addEventListener('input', function () { setRigHeight(+hwSlider.value); });
+        ['pointerdown', 'touchstart'].forEach(function (ev) {
+          hwCard.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+        });
+        document.getElementById('hw-reset').addEventListener('click', function () {
+          var info = HARDWARE[hwCurrent];
+          if (!info || !info.adjust) return;
+          var d = info.adjust.rig === 's1' ? S1_DEFAULT_Y : S2_DEFAULT_Y;
+          hwSlider.value = d;
+          setRigHeight(d);
+        });
         document.getElementById('hw-close').addEventListener('click', hideHwCard);
 
         var raycaster = new THREE.Raycaster();
         raycaster.camera = camera;
         var pointerNdc = new THREE.Vector2();
         function pickHardware(clientX, clientY) {
-          if (!serverGroup.visible) return null;
+          var targets = [];
+          if (serverGroup.visible) targets.push(serverGroup);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig);
+          if (!targets.length) return null;
           var r = renderer.domElement.getBoundingClientRect();
           pointerNdc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
           raycaster.setFromCamera(pointerNdc, camera);
-          var hits = raycaster.intersectObjects([serverGroup], true);
+          var hits = raycaster.intersectObjects(targets, true);
           for (var i = 0; i < hits.length; i++) {
             if (hits[i].object.isSprite) continue;
             var o = hits[i].object;
@@ -1093,6 +1189,7 @@
         var stationsDot = document.getElementById('stations-dot');
         var stationsOn = true;
         function syncStations() {
+          if (typeof hideHwCard === 'function' && (!stationsOn || !deskGroup.visible) && (hwCurrent === 'uw1' || hwCurrent === 'uw2')) hideHwCard();
           // Stations sit on the desk, so they hide with it too
           stationsGroup.visible = stationsOn && deskGroup.visible;
           if (stationsLabel) stationsLabel.textContent = stationsOn ? 'Hide Stations' : 'Show Stations';

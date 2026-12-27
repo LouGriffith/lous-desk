@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.35)
+# Lou's Room & Desk (v1.36)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -33,6 +33,9 @@ Under the window wing, beside the corner Alex (front edges lined up):
 - Lower platform: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
 - Surge protector on the carpet under the lower stand; it, the switch and the brick all run parallel to the stands' front edge (no cables modeled yet)
+
+## Monitor Height Slider (v1.36)
+Tap either curved ultrawide to open its card with a **Height** slider. Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
 
 ## Hardware Info Cards (v1.23)
 Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.

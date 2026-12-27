@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.36 (2026-12-27)
+- Tap a curved ultrawide to open a display card with a Height slider and Reset; the screen and its arm (and the Station 1 light bar and webcam) move live
+- New `buildS1Rig()` / `buildS2Rig()` rebuild each rig into its own group (`buildInto` routes `ultrawide()`, `armSeg()`, `gasArm()` there)
+- Slider limits keep each arm on its pole (Station 1 0.965–1.26 m, Station 2 0.965–1.15 m); label shows inches above the desk and vs. the original
+- Heights saved per browser in localStorage (try/catch, defaults if unavailable)
+- New `display` icon; tap picking now covers the station rigs as well as the server space
+
 ## v1.35 (2026-12-27)
 - Lowered both curved ultrawides 2 in (0.051m): net raise is now 4 in over the original — Station 1 center 1.131m, Station 2 center 1.101m
 - Station camera presets nudged down to match
