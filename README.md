@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.22)
+# Lou's Room & Desk (v1.23)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -33,6 +33,9 @@ Under the window wing, beside the corner Alex (front edges lined up):
 - Lower platform: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
 - Surge protector on the carpet under the lower stand; it, the switch and the brick all run parallel to the stands' front edge (no cables modeled yet)
+
+## Hardware Info Cards (v1.23)
+Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card; it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
 
 ## Controls
 - **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, `Hide/Show Stations`, and `Hide/Show Server` (independent of the desk).

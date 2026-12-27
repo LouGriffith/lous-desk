@@ -64,7 +64,21 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.22 · Stations + server space · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.23 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
+    </div>
+
+    <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
+    <div id="hw-card" class="hidden glass fixed z-30 top-24 right-4 rounded-2xl p-4 text-slate-100" style="width:min(22rem, calc(100vw - 2rem));">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="hw-kicker" class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold"></div>
+          <h3 id="hw-title" class="text-base font-semibold leading-tight mt-0.5"></h3>
+          <p id="hw-model" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <button id="hw-close" class="text-slate-300 hover:text-white text-lg leading-none px-1" aria-label="Close">&times;</button>
+      </div>
+      <p id="hw-role" class="text-xs text-slate-200 mt-2"></p>
+      <dl id="hw-specs" class="mt-3 text-[11px]" style="display:grid;grid-template-columns:auto 1fr;column-gap:0.75rem;row-gap:0.25rem;"></dl>
     </div>
 
     <!-- Bottom-Center Controls: element toggles stacked above the camera focus bar -->
@@ -788,6 +802,8 @@
         }
         function allsopStand(yBase) {
           var yTop = yBase + ALLSOP_H;
+          var standG = new THREE.Group();
+          serverGroup.add(standG);
           // Perforated triangular platform with rounded corners
           var sh = new THREE.Shape();
           var pts = [SR, SA, SB].map(function (p) { return insetPt(p, 0.06); });
@@ -797,21 +813,22 @@
           var plate = new THREE.Mesh(geo, perfMat);
           plate.position.y = yTop;
           plate.castShadow = true; plate.receiveShadow = true;
-          serverGroup.add(plate);
+          standG.add(plate);
           // Rolled tube rim around the platform edge
           var rimPts = [SR, SA, SB].map(function (p) { var q = insetPt(p, 0.02); return new THREE.Vector3(q.x, yTop - 0.004, q.y); });
           var rim = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rimPts, true, 'catmullrom', 0.08), 60, 0.007, 8, true), tubeMat);
           rim.castShadow = true;
-          serverGroup.add(rim);
+          standG.add(rim);
           // Three tubular legs, one under each corner
           [SR, SA, SB].forEach(function (p) {
             var q = insetPt(p, 0.1);
-            cyl(0.009, 0.009, ALLSOP_H - 0.008, tubeMat, q.x, yBase + (ALLSOP_H - 0.008) / 2, q.y, serverGroup, 12);
-            cyl(0.014, 0.014, 0.006, 0x2a2b2f, q.x, yBase + 0.003, q.y, serverGroup, 12);   // rubber foot
+            cyl(0.009, 0.009, ALLSOP_H - 0.008, tubeMat, q.x, yBase + (ALLSOP_H - 0.008) / 2, q.y, standG, 12);
+            cyl(0.014, 0.014, 0.006, 0x2a2b2f, q.x, yBase + 0.003, q.y, standG, 12);   // rubber foot
           });
+          return standG;
         }
-        allsopStand(0);              // lower stand on the carpet
-        allsopStand(ALLSOP_H);       // upper stand resting on the lower platform
+        var standLow = allsopStand(0);              // lower stand on the carpet
+        var standTop = allsopStand(ALLSOP_H);       // upper stand resting on the lower platform
 
         function led(color, x, y, z, s2) {
           var m = new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 1.6 });
@@ -859,9 +876,10 @@
           if (pi % 3 !== 2) ledIn(sw, 0x22ff66, 0.062, 0.025, -0.115 + pi * 0.025, 0.004);
         }
         // Home Assistant Green sitting on the switch
-        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), 0, 0.046, 0, sw);
-        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), 0, 0.063, 0, sw);
-        ledIn(sw, 0xffffff, 0.057, 0.05, 0);
+        var haGreen = grp(0, 0, 0, 0, sw);
+        box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), 0, 0.046, 0, haGreen);
+        box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), 0, 0.063, 0, haGreen);
+        ledIn(haGreen, 0xffffff, 0.057, 0.05, 0);
         // White power brick / PoE injector behind the switch, same direction
         var brickP = onStand(0, 0.18);
         var brick = grp(brickP.x, LOW, brickP.y, FRONT_RY, serverGroup);
@@ -894,6 +912,125 @@
 
         stationTag('Server · Network', 'rgba(16,150,90,.9)', -0.40, 0.6, 0.25);
         serverGroup.add(stationsGroup.children[stationsGroup.children.length - 1]);   // move the tag here
+
+        // =====================================================================
+        //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
+        //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
+        // =====================================================================
+        var HARDWARE = {
+          nas: {
+            kicker: 'Server · Storage', title: 'Synology DS218+', model: '2-bay NAS',
+            role: 'Network storage and backups for the house.',
+            specs: [['CPU', 'Intel Celeron J3355, dual-core 2.0 GHz'], ['Memory', '2 GB DDR3L (expandable to 6 GB)'],
+                    ['Bays', '2 × 3.5"/2.5" SATA'], ['Network', '1 × Gigabit LAN'], ['Ports', '2 × USB 3.0, eSATA'],
+                    ['Size', '165 × 108 × 233 mm'], ['Spot', 'Top stand, middle, front toward the chair']]
+          },
+          deco: {
+            kicker: 'Server · Wi-Fi', title: 'TP-Link Deco', model: 'Mesh Wi-Fi unit (model TBD)',
+            role: 'Mesh Wi-Fi node for the office.',
+            specs: [['Type', 'Mesh Wi-Fi router / node'], ['Status LED', 'Green = online'], ['Spot', 'Top stand, window end']]
+          },
+          sw: {
+            kicker: 'Server · Network', title: 'TP-Link Gigabit Switch', model: '10-port desktop switch (model TBD)',
+            role: 'Wired backbone: NAS, Home Assistant, Deco and the desk all plug in here.',
+            specs: [['Ports', '10 × Gigabit RJ45'], ['Housing', 'Blue metal desktop case'], ['Spot', 'Lower stand, parallel to the front edge']]
+          },
+          haGreen: {
+            kicker: 'Server · Smart home', title: 'Home Assistant Green', model: 'Home Assistant hub',
+            role: 'Runs Home Assistant for the whole house.',
+            specs: [['CPU', 'Rockchip RK3566, quad-core'], ['Memory', '4 GB RAM'], ['Storage', '32 GB eMMC'],
+                    ['Network', 'Gigabit Ethernet'], ['Size', '112 × 112 × 32 mm'], ['Spot', 'On top of the switch']]
+          },
+          brick: {
+            kicker: 'Server · Power', title: 'Power brick', model: 'White adapter / injector (TBD)',
+            role: 'Power adapter behind the switch.',
+            specs: [['Spot', 'Lower stand, behind the switch'], ['Feeds', 'TBD']]
+          },
+          surge: {
+            kicker: 'Server · Power', title: 'Surge protector', model: '6-outlet strip (model TBD)',
+            role: 'Powers everything in the server space.',
+            specs: [['Outlets', '6 (as modeled)'], ['Spot', 'Carpet under the lower stand']]
+          },
+          macMini: {
+            kicker: 'Server · Compute', title: 'Mac mini', model: 'Silver, 197 mm body (model TBD)',
+            role: 'Headless Mac under the desk corner.',
+            specs: [['Size', '197 × 197 × 36 mm'], ['Spot', 'On top of the middle Alex, between the desk legs']]
+          },
+          standTop: {
+            kicker: 'Server · Furniture', title: 'Allsop Metal Art Corner Stand', model: 'Upper stand (B000FNPNO0)',
+            role: 'Holds the Deco and the DS218+.',
+            specs: [['Size', '20" × 11.5" × 5" (508 × 292 × 127 mm)'], ['Capacity', '40 lb'], ['Build', 'Steel, pewter powder coat, perforated top']]
+          },
+          standLow: {
+            kicker: 'Server · Furniture', title: 'Allsop Metal Art Corner Stand', model: 'Lower stand (B000FNPNO0)',
+            role: 'Holds the switch, Home Assistant Green and power brick; surge strip sits under it.',
+            specs: [['Size', '20" × 11.5" × 5" (508 × 292 × 127 mm)'], ['Capacity', '40 lb'], ['Build', 'Steel, pewter powder coat, perforated top']]
+          }
+        };
+        var hwGroups = { nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
+
+        var hwCard = document.getElementById('hw-card');
+        var hwHighlight = null;
+        function hideHwCard() {
+          if (hwCard) hwCard.classList.add('hidden');
+          if (hwHighlight) { scene.remove(hwHighlight); hwHighlight = null; }
+        }
+        function showHwCard(key) {
+          var info = HARDWARE[key];
+          if (!info || !hwCard) return;
+          document.getElementById('hw-kicker').textContent = info.kicker;
+          document.getElementById('hw-title').textContent = info.title;
+          document.getElementById('hw-model').textContent = info.model;
+          document.getElementById('hw-role').textContent = info.role;
+          var dl = document.getElementById('hw-specs');
+          dl.innerHTML = '';
+          info.specs.forEach(function (row) {
+            var dt = document.createElement('dt'); dt.textContent = row[0]; dt.className = 'text-slate-400';
+            var dd = document.createElement('dd'); dd.textContent = row[1]; dd.className = 'text-slate-100';
+            dl.appendChild(dt); dl.appendChild(dd);
+          });
+          hwCard.classList.remove('hidden');
+          if (hwHighlight) scene.remove(hwHighlight);
+          var bb = new THREE.Box3().setFromObject(hwGroups[key]).expandByScalar(0.008);
+          hwHighlight = new THREE.Box3Helper(bb, new THREE.Color(0x34d399));
+          scene.add(hwHighlight);
+        }
+        document.getElementById('hw-close').addEventListener('click', hideHwCard);
+
+        var raycaster = new THREE.Raycaster();
+        raycaster.camera = camera;
+        var pointerNdc = new THREE.Vector2();
+        function pickHardware(clientX, clientY) {
+          if (!serverGroup.visible) return null;
+          var r = renderer.domElement.getBoundingClientRect();
+          pointerNdc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+          raycaster.setFromCamera(pointerNdc, camera);
+          var hits = raycaster.intersectObjects([serverGroup], true);
+          for (var i = 0; i < hits.length; i++) {
+            if (hits[i].object.isSprite) continue;
+            var o = hits[i].object;
+            while (o && !o.userData.hw) o = o.parent;
+            if (o) return o.userData.hw;
+            return null;                       // first solid hit isn't a device
+          }
+          return null;
+        }
+        var downPt = null;
+        renderer.domElement.addEventListener('pointerdown', function (e) { downPt = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+        renderer.domElement.addEventListener('pointerup', function (e) {
+          if (!downPt) return;
+          var moved = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
+          var quick = Date.now() - downPt.t < 600;
+          downPt = null;
+          if (moved > 6 || !quick) return;     // that was an orbit drag, not a tap
+          var key = pickHardware(e.clientX, e.clientY);
+          if (key) showHwCard(key); else hideHwCard();
+        });
+        renderer.domElement.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse' || e.buttons) return;
+          renderer.domElement.style.cursor = pickHardware(e.clientX, e.clientY) ? 'pointer' : '';
+        });
 
         // =====================================================================
         //  6. UI CONTROLS: DESK/CHAIR/STATIONS/SERVER TOGGLES, CAMERA PRESETS & RESIZE
@@ -955,6 +1092,7 @@
           serverToggleBtn.addEventListener('click', function () {
             serverOn = !serverOn;
             serverGroup.visible = serverOn;
+            if (!serverOn) hideHwCard();
             if (serverLabel) serverLabel.textContent = serverOn ? 'Hide Server' : 'Show Server';
             if (serverDot) {
               serverDot.classList.toggle('bg-emerald-400', serverOn);

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.23 (2026-12-26)
+- New section 5c: tap/click hardware in the server space to open a glass details card (kicker, name, model, role, spec table) with a green Box3Helper outline on the selection
+- `HARDWARE` data object holds every card; entries attach to device groups via `userData.hw`
+- Raycast picking separates taps from orbit drags (under 6px and 600ms), skips sprite labels, shows a pointer cursor on hover with a mouse
+- Home Assistant Green split into its own group; each Allsop stand is now its own group (`standTop`, `standLow`)
+- Card closes on empty-space tap, the × button, or hiding the server
+
 ## v1.22 (2026-12-26)
 - Moved the stacked Allsop stands forward to the line Lou marked: the 20" front edge now continues the corner Alex's front face toward the window wall, right angle pointing back
 - Switch (with Home Assistant Green), power brick and surge protector rotated parallel to that front edge; Deco and DS218+ re-placed on the top stand
