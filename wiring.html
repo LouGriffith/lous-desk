@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lou's Desk · Wiring Guide (v1.83)</title>
+<title>Lou's Desk · Wiring Guide (v1.84)</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <style>
   :root { --bg:#0b0f17; --panel:#131a26; --line:rgba(255,255,255,0.10); --text:#e5e7eb; --dim:#94a3b8; --ok:#34d399; --guess:#fbbf24; --tbd:#f87171; --accent:#60a5fa; }
@@ -46,7 +46,7 @@
 <body>
 <header>
   <div class="bar">
-    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.83 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
+    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.84 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
     <nav>
       <a href="#network">Network</a><a href="#displays">Displays</a><a href="#hubs">Docks &amp; hubs</a><a href="#power">Power</a><a href="#todo">To confirm</a>
     </nav>
@@ -111,14 +111,14 @@ flowchart LR
 flowchart LR
   subgraph S2["Station 2 · window wing"]
     WMB["Work MacBook Pro 16<br/>M3 · 36 GB"]:::ok -- "Thunderbolt 4" --> DELL["Dell WD22TB4"]:::ok
-    DELL -- "DisplayPort" --> LG38B["LG 38WK95C-W"]:::guess
-    DELL -- "rear TB4 / USB-C → DP or HDMI" --> LG24["LG 24in"]:::guess
-    AUR["Aurora R7 · GTX 1080<br/>3 DP · HDMI · DVI-D"]:::tbd -. "second input ?" .-> LG38B
+    AUR["Aurora R7 · GTX 1080<br/>3 DP · HDMI · DVI-D"]:::ok -- "DisplayPort → LG DP in" --> LG38B["LG 38WK95C-W"]:::ok
+    DELL -- "USB-C DP Alt → LG USB-C in" --> LG38B
+    DELL -- "DisplayPort" --> LG24["LG 24in"]:::guess
   end
   subgraph S1["Station 1 · main wing"]
-    LEG["Legion 5i · RTX 4070 SUPER<br/>3 DP · 1 HDMI"]:::tbd -. "DP ?" .-> LG38A["LG 38WK95C-W"]:::tbd
+    LEG["Legion 5i · RTX 4070 SUPER<br/>3 DP · 1 HDMI"]:::ok -- "DisplayPort → LG DP in" --> LG38A["LG 38WK95C-W"]:::ok
     MBP1["MacBook Pro 16 M1 Pro"]:::guess -- "Thunderbolt 3" --> BEL["Belkin TB3 Dock Pro<br/>DP · TB3"]:::guess
-    BEL -. "DP or USB-C ?" .-> LG38A
+    BEL -. "HDMI or USB-C in ?" .-> LG38A
     SRC["Source ?"]:::tbd -. "HDMI ?" .-> TV["Samsung TV"]:::tbd
     IPAD["2 × iPad Pro M1<br/>tray"]:::tbd -. "Sidecar / USB-C ?" .-> MBP1
   end
@@ -128,14 +128,16 @@ flowchart LR
     </pre></div>
     <div class="tablewrap"><table>
       <tr><th>Screen</th><th>Source → port</th><th>Notes</th><th>Status</th></tr>
-      <tr><td>LG 38WK95C-W (Station 2)</td><td>Work MacBook → Dell dock → <b>DisplayPort</b></td><td>3840 × 1600; inputs 2 × HDMI, DP, USB-C</td><td><span class="s guess">Recommended</span></td></tr>
-      <tr><td>LG 24" (Station 2)</td><td>Work MacBook → Dell dock → <b>rear TB4 or USB-C (DP Alt)</b></td><td>Keeps it off the DP/HDMI pair so macOS extends instead of mirroring</td><td><span class="s guess">Recommended</span></td></tr>
-      <tr><td>LG 38WK95C-W (Station 1)</td><td>Legion (DP?) and/or MacBook via Belkin (DP or USB-C?)</td><td>The LG has 4 inputs, so both computers can stay plugged in</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>LG 38WK95C-W (Station 2)</td><td>Aurora GTX 1080 → <b>DisplayPort</b> (LG's DP input)</td><td>3840 × 1600; inputs 2 × HDMI, DP, USB-C</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>LG 38WK95C-W (Station 2), Mac input</td><td>Work MacBook → Dell dock <b>USB-C (DP Alt)</b> → LG's <b>USB-C</b> input</td><td>The Aurora holds the LG's only DP input, so the dock uses USB-C (or HDMI). Switch inputs on the LG to flip between computers</td><td><span class="s guess">Recommended</span></td></tr>
+      <tr><td>LG 24" (Station 2)</td><td>Work MacBook → Dell dock → <b>DisplayPort</b> (or HDMI)</td><td>One screen on USB-C, one on DP keeps them on separate streams, so macOS extends instead of mirroring</td><td><span class="s guess">Recommended</span></td></tr>
+      <tr><td>LG 38WK95C-W (Station 1)</td><td>Legion RTX 4070 SUPER → <b>DisplayPort</b> (LG's DP input)</td><td>Leaves the LG's 2 × HDMI and USB-C free</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>LG 38WK95C-W (Station 1), Mac input</td><td>MacBook via Belkin → HDMI or USB-C input?</td><td>The Belkin has DP and TB3 out; a TB3/USB-C to USB-C cable into the LG works</td><td><span class="s tbd">To confirm</span></td></tr>
       <tr><td>Samsung TV</td><td>Unknown</td><td>Legion HDMI is the obvious candidate</td><td><span class="s tbd">To confirm</span></td></tr>
       <tr><td>2 × iPad Pro M1</td><td>Unknown</td><td>Sidecar / Universal Control or standalone</td><td><span class="s tbd">To confirm</span></td></tr>
       <tr><td>Mac mini (Station 3)</td><td>Unknown</td><td>No screen of its own in the model</td><td><span class="s tbd">To confirm</span></td></tr>
     </table></div>
-    <div class="note"><b>Dell dock + Mac:</b> Dell lists up to dual 4K @ 60 Hz (or one 5K) and no multi-stream on Macs. Both Station 2 screens fit (3840 × 1600 + 24"), as long as they're on separate outputs as above.</div>
+    <div class="note"><b>Dell dock + Mac:</b> Dell lists up to dual 4K @ 60 Hz (or one 5K) and no multi-stream on Macs. Both Station 2 screens fit (3840 × 1600 + 24"), as long as they're on separate outputs as above. With the Aurora on the LG 38's DisplayPort, the Mac reaches that screen through its USB-C input instead.</div>
   </section>
 
   <!-- ================= HUBS ================= -->
@@ -145,7 +147,7 @@ flowchart LR
     <div class="tablewrap"><table>
       <tr><th>Hub</th><th>Host / uplink</th><th>Ports in use</th><th>Where</th><th>Status</th></tr>
       <tr><td>Belkin Thunderbolt 3 Dock Pro (F4U097tt)</td><td>MacBook Pro 16 M1 Pro over TB3 (0.8 m cable)</td><td>Ethernet → TL-SG105. Front: USB-A, USB-C, SD, audio. Back: 2 × TB3, DP, 4 × USB-A</td><td>Right Alex, inner side, under the desk</td><td><span class="s guess">Host likely</span></td></tr>
-      <tr><td>Dell Thunderbolt Dock WD22TB4</td><td>Work MacBook Pro 16 M3 over TB4</td><td>DP → LG 38 · TB4/USB-C → LG 24 · Ethernet ?</td><td>Left Alex, knee-space side, under the desk</td><td><span class="s ok">Host confirmed</span></td></tr>
+      <tr><td>Dell Thunderbolt Dock WD22TB4</td><td>Work MacBook Pro 16 M3 over TB4</td><td>USB-C (DP Alt) → LG 38 USB-C in · DP → LG 24 · Ethernet ?</td><td>Left Alex, knee-space side, under the desk</td><td><span class="s ok">Host confirmed</span></td></tr>
       <tr><td>Home Assistant Green</td><td>Ethernet → TL-SG108</td><td>2 × USB 2.0 free (Zigbee / Thread dongle?)</td><td>On the TL-SG108</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>Starling Home Hub</td><td>Ethernet → TL-SG108</td><td>Nest → Apple Home bridge</td><td>Lower shelf, back</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>Google Home Hub (Station 1)</td><td>Wi-Fi</td><td>Power only</td><td>Under the Station 1 LG</td><td><span class="s guess">Wi-Fi assumed</span></td></tr>
@@ -190,9 +192,9 @@ flowchart TB
     <h2>To confirm</h2>
     <div class="tablewrap"><table>
       <tr><th>#</th><th>Question</th><th>Fills in</th></tr>
-      <tr><td>1</td><td>Which Legion port drives the Station 1 LG 38, and does the MacBook also plug into it (via the Belkin)?</td><td>Displays</td></tr>
+      <tr><td>1</td><td>Does the MacBook also plug into the Station 1 LG 38 (via the Belkin), and on which input? (Legion → DP is confirmed.)</td><td>Displays</td></tr>
       <tr><td>2</td><td>What feeds the Samsung TV, and what are the iPads connected to?</td><td>Displays</td></tr>
-      <tr><td>3</td><td>Is the Aurora wired or on Wi-Fi, and does it share the Station 2 LG 38?</td><td>Network · Displays</td></tr>
+      <tr><td>3</td><td>Is the Aurora wired or on Wi-Fi? (Aurora → LG 38 DP is confirmed.)</td><td>Network</td></tr>
       <tr><td>4</td><td>Does the Dell dock's Ethernet go to the TL-SG105's free port?</td><td>Network</td></tr>
       <tr><td>5</td><td>Surge protector model, and which outlets / strips feed each station?</td><td>Power</td></tr>
     </table></div>

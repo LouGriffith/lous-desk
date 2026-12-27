@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.84 (2026-12-27)
+- Confirmed: both desktops drive their station's LG 38WK95C-W over DisplayPort (Legion at Station 1, Aurora at Station 2), in the wiring guide and on the monitor cards
+- Station 2 Mac plan revised to fit: the Dell dock's USB-C (DP Alt) goes to the LG 38's USB-C input and its DisplayPort to the LG 24 (the Aurora holds the LG 38's only DP input)
+
 ## v1.83 (2026-12-27)
 - New `wiring.html` wiring guide: network diagram and port map, display paths, docks and smart-home hubs, power checklist, with confirmed / likely / to-confirm markings and a to-confirm list
 - New **Guides → Wiring guide** link at the bottom of the ☰ menu
