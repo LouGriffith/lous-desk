@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.41 (2026-12-27)
+- On phones (≤640px wide) the ☰ button moves to the bottom-left, just above the camera bar, for thumb reach; it's larger (56px) and the menu panel opens upward from it
+- Desktop keeps the ☰ button in the top-right; panel scrolls if the screen is short
+- Title pill gets its full width back on phones
+
 ## v1.40 (2026-12-27)
 - New hamburger menu (top right) replaces the bottom toggle row: Desk, Chair, Stations and Server rows, each with a line icon and an on/off switch
 - New **All screens** power switch in the menu: on if any screen is on; tap to turn all off, or all on when everything is off; stays in sync with each card's power button
