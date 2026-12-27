@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.61 (2026-12-27)
+- Server network recorded on the cards: the satellite Deco's three ports go to the wall jack (backhaul), the printer and the TL-SG108; the switch's uplink is the Deco; the printer is wired to the Deco
+- Starling card note updated: it sits behind the satellite (via the switch), which Starling advises against but usually works with wired backhaul
+
 ## v1.60 (2026-12-27)
 - Deco card: this XE75 is a satellite node with Ethernet backhaul to the main Deco
 - Starling card: network note that its path should reach the main Deco over the backhaul cable (Starling asks to be on the gateway router or a switch wired to it)
