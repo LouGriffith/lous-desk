@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.57)
+# Lou's Room & Desk (v1.58)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -30,9 +30,9 @@ Under the window wing, beside the corner Alex (front edges lined up):
 - Two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0): pewter steel, perforated triangular platform 20" x 11.5" x 5" (0.508 x 0.292 x 0.127m), tube rim and three tube legs; right angle at the corner Alex's front corner: one short side flush against the Alex, the other short side is the front edge (in line with the Alex front), long side behind; platforms at 0.127m and 0.254m
 - Upper platform: TP-Link Deco XE75 (AXE5400 Wi-Fi 6E) mesh unit at the front-left; Synology DS218+ flush against the Alex, front toward the chair, status LEDs
 - Two black hinged hooks on the Alex side facing the shelf
-- Lower platform: TP-Link TL-SG108 8-port gigabit switch (158 x 101 x 25 mm), Home Assistant Green on top of it, white power brick
+- Lower platform: TP-Link TL-SG108 8-port gigabit switch (158 x 101 x 25 mm), Home Assistant Green on top of it, Starling Home Hub (white, Nest-to-HomeKit bridge) at the back
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
-- Surge protector on the carpet under the lower stand; it, the switch and the brick all run parallel to the stands' front edge (no cables modeled yet)
+- Surge protector on the carpet under the lower stand; it, the switch and the Starling hub all run parallel to the stands' front edge (no cables modeled yet)
 
 ## Screen Power (v1.37)
 Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or right iPad (each has its own card), or the Samsung TV — and use the **power button** in its card. Everything starts off. Station 2's ultrawide shows a generic editing timeline when on; the LG shows a light reference panel. The TV powers on with a smart-TV style wake-up (dark panel, soft blue glow blooming from the center, then the home screen fades up — no brand logo) and powers off by dimming and collapsing to the center. Power states are remembered per browser.
@@ -63,7 +63,7 @@ Lenovo Legion Tower 5i Gen 8 (Storm Grey, 90UT001CUS; i7-14700F, 32 GB, RTX 4070
 - Both have tap cards (printer and books icons); `Bookshelf` switch in the ☰ menu
 
 ## Hardware Info Cards (v1.23)
-Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
+Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, Starling Home Hub, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
 
 ## Controls
 - **☰ menu + 👁 views:** two buttons — top right on desktop (👁 left of ☰); on phones (≤640px wide) larger 56px buttons sit bottom-left (☰ then 👁) and their panels open upward. The 👁 panel lists the camera views (Overview, Station 1, Station 2, Station 3 · Mac mini, Server, Bookshelf) with icons; picking one flies the camera and closes the panel. Only one panel is open at a time. opens a panel of switches with icons: Desk, Chair, Stations, Server (show/hide), plus **All devices** power (screens + printer). It shows on if anything is on; tapping it turns everything off, or everything on if all are off (the TV plays its power-on animation).

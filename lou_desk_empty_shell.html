@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.57 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.58 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1083,10 +1083,12 @@
         ledIn(haGreen, 0xffffff, 0.057, 0.045, -0.012, 0.004);                                     // power (white)
         ledIn(haGreen, 0x22ff66, 0.057, 0.045, 0, 0.004);                                          // activity (green)
         ledIn(haGreen, 0xffcc00, 0.057, 0.045, 0.012, 0.004);                                      // system health (yellow)
-        // White power brick / PoE injector at the back of the lower stand, same direction
+        // Starling Home Hub (v1.58; was a placeholder power brick): small white box at the back of the
+        // lower stand, same direction. Size is the photo estimate: Starling publishes no dimensions.
         var brickP = onStand(0.08, 0.19);
         var brick = grp(brickP.x, LOW, brickP.y, FRONT_RY, serverGroup);
-        box(0.06, 0.035, 0.09, mat(0xf4f4f2), 0, 0.0175, 0, brick);
+        box(0.06, 0.035, 0.09, mat(0xf4f4f2, { roughness: 0.45 }), 0, 0.0175, 0, brick);
+        ledIn(brick, 0x38bdf8, 0.0305, 0.026, 0, 0.003);                                             // status light
 
         // Mac mini (197 x 197 x 36mm, silver) on top of the middle Alex, between its desk legs
         var macMini = grp(-0.22, DRAWER_H, -0.22, Math.PI / 4, serverGroup);
@@ -1524,9 +1526,11 @@
                     ['Lights', 'White = power, green = activity, yellow = system health'], ['Size', '112 × 112 × 32 mm, 340 g'], ['Spot', 'On top of the switch']]
           },
           brick: {
-            icon: 'power', kicker: 'Server · Power', title: 'Power brick', model: 'White adapter / injector (TBD)',
-            role: 'Power adapter behind the switch.',
-            specs: [['Spot', 'Lower stand, at the back'], ['Feeds', 'TBD']]
+            icon: 'smarthome', kicker: 'Server · Smart home', title: 'Starling Home Hub', model: 'Nest-to-HomeKit bridge',
+            role: 'Brings the Google Nest cameras, doorbell and thermostat into Apple Home and Siri, over the local network.',
+            specs: [['Bridges', 'Nest Thermostat, Temperature Sensor, Protect, cameras, doorbells, Nest × Yale Lock'], ['Also', 'Nest speakers to AirPlay'],
+                    ['Network', 'Ethernet (wired to the switch, on the main router\'s network)'], ['Power', 'Micro-USB adapter'],
+                    ['Size', 'About 90 × 60 × 35 mm (estimated from photos)'], ['Spot', 'Lower stand, at the back']]
           },
           surge: {
             icon: 'outlet', kicker: 'Server · Power', title: 'Surge protector', model: '6-outlet strip (model TBD)',

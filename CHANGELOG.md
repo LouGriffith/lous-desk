@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.58 (2026-12-27)
+- The white box at the back of the lower stand is the Starling Home Hub (Nest to Apple Home bridge), not a power brick: renamed, given a status light and a smart-home card (what it bridges, Ethernet, Micro-USB power)
+- Its size stays the photo estimate (about 90 x 60 x 35 mm), since Starling doesn't publish dimensions
+
 ## v1.57 (2026-12-27)
 - Home Assistant Green confirmed: added its three front lights (white power, green activity, yellow system health)
 - Green card filled out from home-assistant.io/green: CPU clock, LPDDR4X memory, ports (Gigabit Ethernet, 2 x USB 2.0, diagnostic HDMI, recovery microSD), 12 V power and draw, lights, weight
