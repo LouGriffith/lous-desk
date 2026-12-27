@@ -64,7 +64,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.29 · Tap server hardware for details · Drag to orbit · Scroll to zoom</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.30 · Family Room shell from the floor plan · Drag to orbit · Scroll to zoom</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -236,10 +236,26 @@
         // =====================================================================
         //  1. ROOM: WALLS, BASEBOARDS, FLOOR, CHAIR MAT, DOOR & WINDOW
         // =====================================================================
-        // Beige carpeted floor
-        var floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), mat(0x8e8375, { roughness: 0.98 }));
+        // v1.30: Family Room shell from the listing floor plan (16'8" x 25'8"), desk in the
+        // top-left corner. Plan scale ~0.0115 m/px; corner of the closet wall + window wall = (-0.8, -0.8).
+        var FR = {
+          right: 4.28,          // right wall (16'8" from the window wall)
+          closetEnd: 2.73,      // closet wall ends here; the top wall steps back
+          topBack: -1.41,       // top wall beside the closets (hall door)
+          jogZ: 1.70,           // left wall steps in here
+          lowLeft: 0.44,        // left wall of the long lower part
+          bottom: 6.38          // far wall (25'8" from the hall-door wall)
+        };
+        // Beige carpeted floor, shaped like the room
+        var floorShape = new THREE.Shape();
+        [[-0.8, -0.8], [FR.closetEnd, -0.8], [FR.closetEnd, FR.topBack], [FR.right, FR.topBack], [FR.right, FR.bottom],
+         [FR.lowLeft, FR.bottom], [FR.lowLeft, FR.jogZ], [-0.8, FR.jogZ]].forEach(function (pt, i) {
+          if (i === 0) floorShape.moveTo(pt[0], -pt[1]); else floorShape.lineTo(pt[0], -pt[1]);
+        });
+        var floor = new THREE.Mesh(new THREE.ShapeGeometry(floorShape), mat(0x8e8375, { roughness: 0.98 }));
         floor.rotation.x = -Math.PI / 2;
-        add(floor, 1, 0, 1);
+        floor.receiveShadow = true;
+        scene.add(floor);
 
         // Subtle clear/frosted chair mat in front of the desk corner
         var chairMat = new THREE.Mesh(
@@ -250,32 +266,81 @@
         chairMat.position.set(0.48, 0.004, 0.52);
         scene.add(chairMat);
 
-        // Back wall (Z = -0.8)
-        add(new THREE.Mesh(new THREE.PlaneGeometry(4.0, 2.7), wallMat), 1.0, 1.35, -0.8);
-
-        // Left wall (X = -0.8) with large window cutout
-        // v1.9: right frame ~0.65m from the back-wall corner (z -0.15); left frame overlaps
-        // just past the outer edge of the left Alex drawers (z 1.75); top well below the ceiling.
-        var winZ = 0.80, winW = 1.90, winBot = 0.55, winTop = 2.10, winH = winTop - winBot;
-        function wallPiece(w, h, cz, cy) {
-          var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat);
-          m.rotation.y = Math.PI / 2;
-          add(m, -0.8, cy, cz);
+        // Wall helper: a plane from (x1,z1) to (x2,z2), 2.7m tall, facing the room side (normal = left of the run)
+        var ROOM_H = 2.7;
+        function wallRun(x1, z1, x2, z2, y0, y1) {
+          y0 = y0 || 0; y1 = y1 || ROOM_H;
+          var len = Math.hypot(x2 - x1, z2 - z1);
+          var m = new THREE.Mesh(new THREE.PlaneGeometry(len, y1 - y0), wallMat);
+          m.rotation.y = Math.atan2(-(z2 - z1), x2 - x1);
+          add(m, (x1 + x2) / 2, (y0 + y1) / 2, (z1 + z2) / 2);
+          return m;
         }
-        wallPiece(3.6, winBot, 0.95, winBot / 2);
-        wallPiece(3.6, 2.7 - winTop, 0.95, (2.7 + winTop) / 2);
-        wallPiece(winZ - winW / 2 + 0.8, winH, (-0.8 + winZ - winW / 2) / 2, (winBot + winTop) / 2);
-        wallPiece(2.7 - (winZ + winW / 2), winH, (winZ + winW / 2 + 2.7) / 2, (winBot + winTop) / 2);
+        function baseboard(x1, z1, x2, z2) {
+          var len = Math.hypot(x2 - x1, z2 - z1);
+          var nx = -(z2 - z1) / len, nz = (x2 - x1) / len;            // into the room
+          var b = box(len, 0.08, 0.015, whiteColor, (x1 + x2) / 2 + nx * 0.008, 0.04, (z1 + z2) / 2 + nz * 0.008);
+          b.rotation.y = Math.atan2(-(z2 - z1), x2 - x1);
+        }
+        function darkDoor(x1, z1, x2, z2) {                            // dark brown door + white casing on a wall run
+          var len = Math.hypot(x2 - x1, z2 - z1), ry = Math.atan2(-(z2 - z1), x2 - x1);
+          var nx = -(z2 - z1) / len, nz = (x2 - x1) / len;
+          var g = grp((x1 + x2) / 2 - nx * 0.0 , 0, (z1 + z2) / 2, ry);
+          box(len, 2.05, 0.04, 0x2a2420, 0, 1.025, 0.02, g);
+          box(0.07, 2.1, 0.03, whiteColor, -len / 2 - 0.035, 1.05, 0.025, g);
+          box(0.07, 2.1, 0.03, whiteColor, len / 2 + 0.035, 1.05, 0.025, g);
+          box(len + 0.14, 0.07, 0.03, whiteColor, 0, 2.1, 0.025, g);
+          return g;
+        }
 
-        // White baseboards
-        box(4.0, 0.08, 0.015, whiteColor, 1.0, 0.04, -0.79);
-        box(0.015, 0.08, 3.6, whiteColor, -0.79, 0.04, 0.95);
+        // Closet wall behind the desk (the TV wall), z = -0.8, with the closet door
+        var CD0 = 1.38, CD1 = 2.18;                                     // closet door opening (plan)
+        wallRun(-0.8, -0.8, CD0, -0.8);
+        wallRun(CD0, -0.8, CD1, -0.8, 2.1, ROOM_H);
+        wallRun(CD1, -0.8, FR.closetEnd, -0.8);
+        darkDoor(CD0, -0.8, CD1, -0.8);
+        baseboard(-0.8, -0.8, CD0 - 0.07, -0.8); baseboard(CD1 + 0.07, -0.8, FR.closetEnd, -0.8);
+        // Closet side return, then the stepped-back top wall with the hall door
+        wallRun(FR.closetEnd, -0.8, FR.closetEnd, FR.topBack);
+        baseboard(FR.closetEnd, -0.8, FR.closetEnd, FR.topBack);
+        var HD0 = 3.42, HD1 = 4.22;                                     // hall door opening (plan)
+        wallRun(FR.closetEnd, FR.topBack, HD0, FR.topBack);
+        wallRun(HD0, FR.topBack, HD1, FR.topBack, 2.1, ROOM_H);
+        wallRun(HD1, FR.topBack, FR.right, FR.topBack);
+        darkDoor(HD0, FR.topBack, HD1, FR.topBack);
+        baseboard(FR.closetEnd, FR.topBack, HD0 - 0.07, FR.topBack); baseboard(HD1 + 0.07, FR.topBack, FR.right, FR.topBack);
+        // Right wall
+        wallRun(FR.right, FR.topBack, FR.right, FR.bottom);
+        baseboard(FR.right, FR.topBack, FR.right, FR.bottom);
+        // Far wall with its window (plan: x 1.79 to 2.96)
+        var BW0 = 1.79, BW1 = 2.96, bwBot = 0.85, bwTop = 2.1;
+        wallRun(FR.right, FR.bottom, BW1, FR.bottom);
+        wallRun(BW1, FR.bottom, BW0, FR.bottom, 0, bwBot);
+        wallRun(BW1, FR.bottom, BW0, FR.bottom, bwTop, ROOM_H);
+        wallRun(BW0, FR.bottom, FR.lowLeft, FR.bottom);
+        baseboard(FR.right, FR.bottom, FR.lowLeft, FR.bottom);
+        var farSky = new THREE.Mesh(new THREE.PlaneGeometry(BW1 - BW0, bwTop - bwBot), new THREE.MeshBasicMaterial({ color: 0xe9f0f6 }));
+        farSky.rotation.y = Math.PI;
+        farSky.position.set((BW0 + BW1) / 2, (bwBot + bwTop) / 2, FR.bottom + 0.01);
+        scene.add(farSky);
+        box(BW1 - BW0 + 0.12, 0.05, 0.06, whiteColor, (BW0 + BW1) / 2, bwTop, FR.bottom - 0.03);
+        box(BW1 - BW0 + 0.14, 0.03, 0.12, whiteColor, (BW0 + BW1) / 2, bwBot - 0.015, FR.bottom - 0.06);
+        [BW0 - 0.02, BW1 + 0.02].forEach(function (wx) { box(0.04, bwTop - bwBot, 0.05, whiteColor, wx, (bwBot + bwTop) / 2, FR.bottom - 0.02); });
+        // Lower part's left wall and the jog back to the window wall
+        wallRun(FR.lowLeft, FR.bottom, FR.lowLeft, FR.jogZ);
+        baseboard(FR.lowLeft, FR.bottom, FR.lowLeft, FR.jogZ);
+        wallRun(FR.lowLeft, FR.jogZ, -0.8, FR.jogZ);
+        baseboard(FR.lowLeft, FR.jogZ, -0.8, FR.jogZ);
 
-        // Dark espresso door on the right side of the back wall
-        box(0.85, 2.05, 0.04, 0x2a2420, 2.4, 1.025, -0.78);
-        box(0.07, 2.1, 0.03, whiteColor, 1.94, 1.05, -0.775);
-        box(0.07, 2.1, 0.03, whiteColor, 2.86, 1.05, -0.775);
-        box(0.99, 0.07, 0.03, whiteColor, 2.4, 2.1, -0.775);
+        // Left (window) wall, x = -0.8, from the closet wall to the jog, with the window cutout
+        // v1.9 window kept (tuned to photos); v1.30 trims its far end so it stops short of the jog.
+        var winZ = 0.735, winW = 1.77, winBot = 0.55, winTop = 2.10, winH = winTop - winBot;
+        var LW0 = -0.8, LW1 = FR.jogZ;
+        wallRun(-0.8, LW1, -0.8, LW0, 0, winBot);
+        wallRun(-0.8, LW1, -0.8, LW0, winTop, ROOM_H);
+        wallRun(-0.8, winZ - winW / 2, -0.8, LW0, winBot, winTop);
+        wallRun(-0.8, LW1, -0.8, winZ + winW / 2, winBot, winTop);
+        baseboard(-0.8, LW1, -0.8, LW0);
 
         // v1.19: plain daylight sky through the window (brick exterior removed)
         var outTex = tex(512, 480, function (g, w, h) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.30 (2026-12-26)
+- Rebuilt the room shell from the Family Room floor plan (16'8" x 25'8"), desk in its top-left corner
+- New `FR` dimensions plus `wallRun()`, `baseboard()` and `darkDoor()` helpers; floor is now shaped to the room
+- Closet door moved to the plan position (x 1.38–2.18) on the TV wall; added the stepped-back top wall with the hall door, the right wall, the far wall with its window, the jog and the lower part's left wall
+- Window wall now ends at the jog (z 1.70); window trimmed to stop short of it (-0.15 to 1.62)
+
 ## v1.29 (2026-12-26)
 - Reverted v1.28: removed the right side of the room (right wall, sloped and flat ceiling, fan, arcade, stool, bins, cube shelves); back to the v1.27 scene
 
