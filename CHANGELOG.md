@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.91 (2026-12-27)
+- Wiring guide: Homey Pro mini, Chamberlain MyQ and Aqara Hub M3 are in the attic by the main Deco, so they're listed as outside the office wiring; only the HDHomeRun's room is still unknown
+
 ## v1.90 (2026-12-27)
 - "Shelby" in the Deco app is the Synology DS218+ on the server shelf: confirmed in the wiring guide and on the DS218+ card
 

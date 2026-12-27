@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lou's Desk · Wiring Guide (v1.90)</title>
+<title>Lou's Desk · Wiring Guide (v1.91)</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <style>
   :root { --bg:#0b0f17; --panel:#131a26; --line:rgba(255,255,255,0.10); --text:#e5e7eb; --dim:#94a3b8; --ok:#34d399; --guess:#fbbf24; --tbd:#f87171; --accent:#60a5fa; }
@@ -46,7 +46,7 @@
 <body>
 <header>
   <div class="bar">
-    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.90 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
+    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.91 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
     <nav>
       <a href="#network">Network</a><a href="#displays">Displays</a><a href="#hubs">Docks &amp; hubs</a><a href="#power">Power</a><a href="#todo">To confirm</a>
     </nav>
@@ -125,7 +125,8 @@ flowchart LR
       <tr><td>Wheeljack</td><td>MacBook Pro 16 M1 Pro, wired through the Belkin dock → TL-SG105</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>CPCRTNL217192B</td><td>UGREEN DXP2800 NAS (TL-SG105), by elimination. A MAC-address check would settle it</td><td><span class="s guess">Very likely</span></td></tr>
       <tr><td>Shelby - Device_F37C</td><td>Synology DS218+ on the server shelf (TL-SG108)</td><td><span class="s ok">Confirmed</span></td></tr>
-      <tr><td>Aqara Hub M3 · Homey · HDHomeRun</td><td>Wired smart-home / TV gear: in the office or elsewhere?</td><td><span class="s tbd">To locate</span></td></tr>
+      <tr><td>Homey (Pro mini) · Chamberlain MyQ · Aqara Hub M3</td><td>In the attic, by the main Deco: not part of the office wiring</td><td><span class="s ok">Elsewhere</span></td></tr>
+      <tr><td>HDHomeRun</td><td>Wired TV tuner: room unknown</td><td><span class="s tbd">To locate</span></td></tr>
     </table></div>
     <div class="note"><b>Mesh note:</b> Starling asks to sit on the gateway router or a switch wired to it. Here it reaches the main Deco (Attic) through the Office satellite. It usually works with wired backhaul; if Nest devices drop out of Apple Home, move the wall cable to the TL-SG108 and hang the Deco and printer off the switch.</div>
   </section>
@@ -222,7 +223,7 @@ flowchart TB
       <tr><td>1</td><td>Does the MacBook also plug into the Station 1 LG 38 (via the Belkin), and on which input? (Legion → DP is confirmed.)</td><td>Displays</td></tr>
       <tr><td>2</td><td>What feeds the Samsung TV, and what are the iPads connected to?</td><td>Displays</td></tr>
       <tr><td>3</td><td>New Station 2 switch: which model, and does it uplink to the Office Deco (printer's old port) or the TL-SG108?</td><td>Network</td></tr>
-      <tr><td>4</td><td>Are the Aqara M3, Homey and HDHomeRun in the office? ("Wheeljack" is the M1 MacBook; "CPCRTNL217192B" is very likely the UGREEN NAS.)</td><td>Network</td></tr>
+      <tr><td>4</td><td>Where is the HDHomeRun? (Homey Pro mini, Chamberlain MyQ and Aqara M3 are in the attic.)</td><td>Network</td></tr>
       <tr><td>5</td><td>Surge protector model, and which outlets / strips feed each station?</td><td>Power</td></tr>
     </table></div>
   </section>
