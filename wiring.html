@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lou's Desk · Wiring Guide (v1.92)</title>
+<title>Lou's Desk · Wiring Guide (v1.93)</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <style>
   :root { --bg:#0b0f17; --panel:#131a26; --line:rgba(255,255,255,0.10); --text:#e5e7eb; --dim:#94a3b8; --ok:#34d399; --guess:#fbbf24; --tbd:#f87171; --accent:#60a5fa; }
@@ -46,7 +46,7 @@
 <body>
 <header>
   <div class="bar">
-    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.92 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
+    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.93 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
     <nav>
       <a href="#network">Network</a><a href="#displays">Displays</a><a href="#hubs">Docks &amp; hubs</a><a href="#power">Power</a><a href="#todo">To confirm</a>
     </nav>
@@ -190,13 +190,24 @@ flowchart LR
 flowchart TB
   WALL["Wall outlets ?"]:::tbd --> SURGE["Surge protector<br/>under the server shelf · model ?"]:::ok
   SURGE -. "?" .-> SHELF["Server shelf:<br/>Deco · TL-SG108 · DS218+<br/>HA Green · Starling"]:::guess
-  WALL -. "?" .-> S1["Station 1:<br/>Legion · LG 38 · TV · Belkin 170 W<br/>TL-SG105 · UGREEN · Home Hub · iPads"]:::tbd
-  WALL -. "?" .-> S2["Station 2:<br/>Aurora · LG 38 · LG 24 · Dell dock"]:::tbd
+  WALL -. "?" .-> A1["2 × Anker 12-outlet strip<br/>Station 1 basket"]:::ok
+  WALL -. "?" .-> A2["Anker 12-outlet strip<br/>Station 2 basket"]:::ok
+  A1 -. "which strip ?" .-> S1["Station 1:<br/>Legion · LG 38 · TV · Belkin 170 W<br/>TL-SG105 · UGREEN · Home Hub · iPads"]:::guess
+  A2 -. "?" .-> S2["Station 2:<br/>Aurora · LG 38 · LG 24 · Dell dock"]:::guess
   WALL -. "?" .-> BK["Bookcase:<br/>HP printer"]:::tbd
   classDef ok fill:#0f2a22,stroke:#34d399,color:#e5e7eb;
   classDef guess fill:#2a2410,stroke:#fbbf24,color:#e5e7eb;
   classDef tbd fill:#2a1416,stroke:#f87171,color:#e5e7eb,stroke-dasharray:4 3;
     </pre></div>
+    <h3>Power strips</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Strip</th><th>Where</th><th>Specs</th><th>Status</th></tr>
+      <tr><td>Anker 12-outlet strip × 2</td><td>White wire basket under the Station 1 desk</td><td>12 AC · 2100 J surge · USB-C + 2 × USB-A (20 W) · 5 ft cord, flat plug</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>Anker 12-outlet strip</td><td>White wire basket under the Station 2 desk</td><td>Same</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>White surge protector</td><td>Under the server shelf</td><td>Model unknown</td><td><span class="s tbd">To confirm</span></td></tr>
+    </table></div>
+    <div class="note"><b>Capacity check:</b> Station 1 has 24 outlets across two strips for about 9 plugs, and Station 2 has 12 for about 5 (6 with the planned switch). Plenty of sockets. The thing to watch is wattage, not outlet count: the Legion, an LG 38 and the TV together can pull several hundred watts. Keep the two towers on different strips (they already are, at different stations) and don't chain one strip into another.</div>
+    <h3>Device power</h3>
     <div class="tablewrap"><table>
       <tr><th>Device</th><th>Power</th><th>Plugs into</th><th>Status</th></tr>
       <tr><td>Deco XE75</td><td>External adapter</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
@@ -204,10 +215,10 @@ flowchart TB
       <tr><td>Synology DS218+</td><td>External adapter</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
       <tr><td>Home Assistant Green</td><td>12 V DC barrel, ~1.7 W idle / 3 W load</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
       <tr><td>Starling Home Hub</td><td>Micro-USB adapter</td><td>Surge protector ?</td><td><span class="s guess">Likely</span></td></tr>
-      <tr><td>TL-SG105</td><td>5 V / 0.6 A adapter</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
-      <tr><td>Belkin TB3 Dock Pro</td><td>170 W brick</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
-      <tr><td>Dell WD22TB4</td><td>External brick (130 W to Dell laptops needs the 180 W one)</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
-      <tr><td>Lenovo Legion 5i · Alienware Aurora R7</td><td>Internal PSU, IEC power cord</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
+      <tr><td>TL-SG105</td><td>5 V / 0.6 A adapter</td><td>Station 1 Anker strip (which one ?)</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>Belkin TB3 Dock Pro</td><td>170 W brick</td><td>Station 1 Anker strip ?</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>Dell WD22TB4</td><td>External brick (130 W to Dell laptops needs the 180 W one)</td><td>Station 2 Anker strip ?</td><td><span class="s guess">Likely</span></td></tr>
+      <tr><td>Lenovo Legion 5i · Alienware Aurora R7</td><td>Internal PSU, IEC power cord</td><td>Legion → Station 1 strip · Aurora → Station 2 strip ?</td><td><span class="s tbd">To confirm</span></td></tr>
       <tr><td>2 × LG 38WK95C-W · LG 24" · Samsung TV</td><td>External brick (LGs) / power cord (TV)</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
       <tr><td>UGREEN DXP2800 · HP printer · Google Home Hub · iPads</td><td>Adapter / cord / USB-C</td><td>?</td><td><span class="s tbd">To confirm</span></td></tr>
     </table></div>
@@ -222,7 +233,7 @@ flowchart TB
       <tr><td>1</td><td>Does the MacBook also plug into the Station 1 LG 38 (via the Belkin), and on which input? (Legion → DP is confirmed.)</td><td>Displays</td></tr>
       <tr><td>2</td><td>What feeds the Samsung TV, and what are the iPads connected to?</td><td>Displays</td></tr>
       <tr><td>3</td><td>New Station 2 switch: which model, and does it uplink to the Office Deco (printer's old port) or the TL-SG108?</td><td>Network</td></tr>
-      <tr><td>4</td><td>Surge protector model, and which outlets / strips feed each station?</td><td>Power</td></tr>
+      <tr><td>4</td><td>Server-shelf surge protector model, and which wall outlets the three Ankers plug into (same circuit or separate)?</td><td>Power</td></tr>
     </table></div>
   </section>
 </main>

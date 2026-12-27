@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.93 (2026-12-27)
+- New: three Anker 12-outlet power strips (2100 J surge, USB-C + 2 USB-A, black) in the white wire baskets under the desk, two at Station 1 and one at Station 2, each with a tap card
+- Wiring guide power section: power-strip table, capacity note, likely strip for each station's gear, and an updated to-confirm item (server-shelf surge model, wall circuits)
+
 ## v1.92 (2026-12-27)
 - Wiring guide: HDHomeRun is in the attic too; the office network is now fully mapped (only the planned Station 2 switch is open), and the to-confirm list drops to four items
 

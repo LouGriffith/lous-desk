@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.92 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.93 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1616,6 +1616,42 @@
         var nestHub1 = homeHub('nestHub1', S1_X - 0.06, S1_Z + 0.04, 0.1, true);                     // dark frame sticker over the white bezel                           // Station 1, under the main ultrawide
 
         // =====================================================================
+        //  5n. POWER STRIPS (v1.93): 3 x Anker 12-outlet power strip (2100 J surge, 20 W USB: 1 USB-C + 2 USB-A,
+        //  5 ft cord, flat plug), black, about 310 x 120 x 30 mm (estimated). Lying flat, outlets up, in the white
+        //  wire baskets under the desk: two at Station 1, one at Station 2.
+        // =====================================================================
+        var ankerTex = tex(240, 620, function (g, w, h) {
+          g.fillStyle = '#1b1c1f'; g.fillRect(0, 0, w, h);
+          function outlet(x, y, rot) {
+            g.save(); g.translate(x, y); g.rotate(rot || 0);
+            g.fillStyle = '#0a0a0b'; g.fillRect(-13, -12, 5, 18); g.fillRect(8, -12, 5, 18);
+            g.beginPath(); g.arc(0, 14, 5, 0, 7); g.fill(); g.restore();
+          }
+          for (var r = 0; r < 4; r++) {
+            var y = 70 + r * 120;
+            outlet(42, y + 20, Math.PI / 2); outlet(198, y + 20, -Math.PI / 2);                    // side columns, turned for bricks
+            g.strokeStyle = '#2c2e33'; g.lineWidth = 3; g.strokeRect(92, y - 8, 56, 56); outlet(120, y + 16, 0); // centre column
+          }
+          g.fillStyle = '#3b82f6'; g.fillRect(70, 572, 26, 12); g.fillRect(144, 572, 26, 12);           // USB-A (blue)
+          g.fillStyle = '#0a0a0b'; g.fillRect(110, 573, 20, 9);                                         // USB-C
+          g.fillStyle = '#111'; g.fillRect(150, 18, 40, 22); g.fillStyle = '#38bdf8'; g.fillRect(100, 26, 6, 6); g.fillRect(118, 26, 6, 6); // switch + lights
+        });
+        var ankerMat = mat(0xffffff, { map: ankerTex, roughness: 0.55 });
+        var AK = { w: 0.12, l: 0.31, h: 0.03 };
+        function ankerStrip(key, x, z, ry) {
+          var a = grp(x, under - 0.11 + 0.003, z, ry, stationsGroup);
+          a.userData.hw = key;
+          box(AK.w, AK.h, AK.l, mat(0x1b1c1f, { roughness: 0.6 }), 0, AK.h / 2, 0, a);
+          var topFace = new THREE.Mesh(new THREE.PlaneGeometry(AK.w - 0.004, AK.l - 0.004), ankerMat);
+          topFace.rotation.x = -Math.PI / 2; topFace.position.y = AK.h + 0.0006; a.add(topFace);
+          cyl(0.0035, 0.0035, 0.2, mat(0x111214), 0, 0.012, -AK.l / 2 - 0.1, a, 8).rotation.x = Math.PI / 2;  // cord stub
+          return a;
+        }
+        var anker1a = ankerStrip('anker1a', 0.18, -0.62, Math.PI / 2);                                  // Station 1 basket, left half
+        var anker1b = ankerStrip('anker1b', 0.72, -0.62, Math.PI / 2);                                  // Station 1 basket, right half
+        var anker2 = ankerStrip('anker2', -0.6, 0.72, 0);                                               // Station 2 basket
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1637,6 +1673,24 @@
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          anker1a: {
+            icon: 'outlet', kicker: 'Station 1 · Power', title: 'Anker 12-outlet power strip', model: '2100 J surge protector, 20 W USB, black',
+            role: 'One of two strips powering Station 1.',
+            specs: [['Outlets', '12 AC'], ['USB', '1 × USB-C + 2 × USB-A, 20 W'], ['Protection', '2100 J surge, grounded / protected lights, on-off switch'],
+                    ['Cord', '5 ft, flat plug'], ['Size', 'About 310 × 120 × 30 mm (estimated)'], ['Spot', 'White wire basket under the Station 1 desk']]
+          },
+          anker1b: {
+            icon: 'outlet', kicker: 'Station 1 · Power', title: 'Anker 12-outlet power strip', model: '2100 J surge protector, 20 W USB, black',
+            role: 'One of two strips powering Station 1.',
+            specs: [['Outlets', '12 AC'], ['USB', '1 × USB-C + 2 × USB-A, 20 W'], ['Protection', '2100 J surge, grounded / protected lights, on-off switch'],
+                    ['Cord', '5 ft, flat plug'], ['Size', 'About 310 × 120 × 30 mm (estimated)'], ['Spot', 'White wire basket under the Station 1 desk']]
+          },
+          anker2: {
+            icon: 'outlet', kicker: 'Station 2 · Power', title: 'Anker 12-outlet power strip', model: '2100 J surge protector, 20 W USB, black',
+            role: 'Powers Station 2.',
+            specs: [['Outlets', '12 AC'], ['USB', '1 × USB-C + 2 × USB-A, 20 W'], ['Protection', '2100 J surge, grounded / protected lights, on-off switch'],
+                    ['Cord', '5 ft, flat plug'], ['Size', 'About 310 × 120 × 30 mm (estimated)'], ['Spot', 'White wire basket under the Station 2 desk']]
+          },
           nestHub1: {
             icon: 'smarthome', kicker: 'Station 1 · Smart display', title: 'Google Home Hub', model: 'Now called Nest Hub · 7" smart display, Charcoal',
             role: 'Clock under the Station 1 ultrawide, with a dark frame sticker over the white bezel. The screen shows your local time.',
@@ -1804,7 +1858,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y, lg: LG_Y })); } catch (e) {}
         }
-        var hwGroups = { nestHub1: nestHub1, dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { anker1a: anker1a, anker1b: anker1b, anker2: anker2, nestHub1: nestHub1, dellDock: dellDock, tbDock: tbDock, deskSw: deskSw, ugNas: ugNas, macbook: macbook, legion: legion, aurora: tower, printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -2049,7 +2103,7 @@
         function pickHardware(clientX, clientY) {
           var targets = [];
           if (serverGroup.visible) targets.push(serverGroup);
-          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock, nestHub1);
+          if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray, tower, legion, macbook, ugNas, deskSw, tbDock, dellDock, nestHub1, anker1a, anker1b, anker2);
           targets.push(tvGroup);
           if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;
