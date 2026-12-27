@@ -87,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.49 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.50 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1138,17 +1138,16 @@
         var prScreenOn = new THREE.MeshStandardMaterial({ map: prScreenTex, emissive: 0xffffff, emissiveMap: prScreenTex, emissiveIntensity: 0.7, roughness: 0.2 });
         var prScreen = box(0.085, 0.045, 0.002, prScreenOff, 0.025, 0, 0.007, prPanel);       // 2.65" touchscreen
         cyl(0.007, 0.007, 0.003, mat(0x3a3b40), -0.065, 0, 0.007, prPanel, 14).rotation.x = Math.PI / 2;  // power button
-        box(PR.w - 0.06, 0.008, 0.16, mat(0x1d1e21), 0, 0.05, PR.d / 2 + 0.06, printer);          // output tray (extended)
-        box(0.2, 0.003, 0.14, mat(0xf4f4f2), 0, 0.056, PR.d / 2 + 0.06, printer);                 // a printed photo
+        box(PR.w - 0.06, 0.03, 0.012, mat(0x1d1e21), 0, 0.05, PR.d / 2 + 0.006, printer);         // output tray (folded in; v1.50 so it clears the Aurora)
 
         bookcase.userData.hw = 'bookcase';
 
         // =====================================================================
-        //  5e. STATION 1 TOWER (v1.48): Alienware Aurora R7, Epic Silver
+        //  5e. STATION 2 TOWER (v1.50): Alienware Aurora R7, Epic Silver, on top of the left Alex past the window wing
         //  18.6" H x 8.3" W x 14.2" D (0.472 x 0.211 x 0.361 m). On the floor under the main wing,
         //  beside the right Alex, front toward the chair. Generic angled shell, no logos.
         // =====================================================================
-        var tower = grp(1.30, 0, -0.45, 0, stationsGroup);
+        var tower = grp(-0.50, DRAWER_H, WING_END + 0.11, Math.PI / 2, stationsGroup); // front faces +x, toward the Station 2 chair
         tower.userData.hw = 'aurora';
         var TW = { h: 0.472, w: 0.211, d: 0.361 };
         var epicSilver = mat(0xb9bcc1, { metalness: 0.75, roughness: 0.35 });
@@ -1234,10 +1233,10 @@
                     ['Storage', '1 TB SSD'], ['Size', '205 × 397 × 426 mm (W × D × H)'], ['Spot', 'Top of the right Alex']], power: true
           },
           aurora: {
-            icon: 'tower', kicker: 'Station 1 · Desktop', title: 'Alienware Aurora R7', model: 'Gaming desktop, Epic Silver',
-            role: 'Station 1 tower, on the floor under the main wing.',
+            icon: 'tower', kicker: 'Station 2 · Desktop', title: 'Alienware Aurora R7', model: 'Gaming desktop, Epic Silver',
+            role: 'Station 2 tower, standing on the left cabinet past the end of the window wing.',
             specs: [['CPU', 'Intel Core i7-8700'], ['Memory', '16 GB'], ['Graphics', 'NVIDIA GeForce GTX 1080'],
-                    ['Storage', '2 TB HDD + Intel Optane memory'], ['Size', '18.6" × 8.3" × 14.2" (H × W × D)'], ['Spot', 'Floor, beside the right Alex']], power: true
+                    ['Storage', '2 TB HDD + Intel Optane memory'], ['Size', '18.6" × 8.3" × 14.2" (H × W × D)'], ['Spot', 'Top of the left Alex']], power: true
           },
           printer: {
             icon: 'printer', kicker: 'Office · Printer', title: 'HP ENVY Photo 7800', model: 'All-in-One Printer series',

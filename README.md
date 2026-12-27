@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.49)
+# Lou's Room & Desk (v1.50)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -40,10 +40,10 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide or the LG 24" to open its card with a **Height** slider (LG: 0.95–1.6 m, its upper gas arm follows from the fixed collar). Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
 
-## Station 1 Tower (v1.48, section 5e)
-Alienware Aurora R7 (Epic Silver; i7-8700, 16 GB, GTX 1080, 2 TB HDD + Optane; 18.6" x 8.3" x 14.2") on the floor under the main wing beside the right Alex, front toward the chair. Generic angled silver shell, no logos. Tap it for its card; the power button lights the blue front strip and it's included in **All devices**. Part of `stationsGroup`.
+## Station 2 Tower (v1.50, section 5e)
+Alienware Aurora R7 (Epic Silver; i7-8700, 16 GB, GTX 1080, 2 TB HDD + Optane; 18.6" x 8.3" x 14.2") standing on the exposed top of the left Alex past the end of the window wing, front toward the Station 2 chair. Tap for its card; power lights the blue front strip; included in **All devices**.
 
-## Station 1 Tower #2 (v1.49, section 5f)
+## Station 1 Tower (v1.49, section 5f)
 Lenovo Legion Tower 5i Gen 8 (Storm Grey, 90UT001CUS; i7-14700F, 32 GB, RTX 4070 SUPER, 1 TB SSD; 205 x 397 x 426 mm) standing on the exposed top of the right Alex past the end of the main wing, front toward the chair, glass side facing the desk with three fan rings behind it. Power lights the front bar and fans; included in **All devices**.
 
 ## Bookshelf + Printer (v1.43, section 5d, `bookGroup`)

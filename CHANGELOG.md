@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.50 (2026-12-27)
+- Alienware Aurora R7 moved from the floor under the main wing to Station 2: on top of the left Alex past the end of the window wing, front facing the Station 2 chair
+- Printer output tray folded in so it clears the tower
+- Aurora card now reads Station 2 · Top of the left Alex
+
 ## v1.49 (2026-12-27)
 - New Lenovo Legion Tower 5i Gen 8 (Storm Grey) on the exposed top of the right Alex, past the end of the main wing: 205 x 397 x 426 mm, hex-mesh front bezel with a light bar, carry handle, tinted glass side panel facing the desk with three fan rings (no logo text)
 - Tap card (i7-14700F, 32 GB, RTX 4070 SUPER, 1 TB SSD, model 90UT001CUS) with power: lights the front bar and fans; included in All devices
