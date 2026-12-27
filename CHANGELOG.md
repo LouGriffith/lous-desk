@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.90 (2026-12-27)
+- "Shelby" in the Deco app is the Synology DS218+ on the server shelf: confirmed in the wiring guide and on the DS218+ card
+
 ## v1.89 (2026-12-27)
 - "CPCRTNL217192B" in the Deco app marked as very likely the UGREEN DXP2800 (by elimination) in the wiring guide and on the NAS card; Station 1 desk network otherwise fully confirmed
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lou's Desk · Wiring Guide (v1.89)</title>
+<title>Lou's Desk · Wiring Guide (v1.90)</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <style>
   :root { --bg:#0b0f17; --panel:#131a26; --line:rgba(255,255,255,0.10); --text:#e5e7eb; --dim:#94a3b8; --ok:#34d399; --guess:#fbbf24; --tbd:#f87171; --accent:#60a5fa; }
@@ -46,7 +46,7 @@
 <body>
 <header>
   <div class="bar">
-    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.89 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
+    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.90 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
     <nav>
       <a href="#network">Network</a><a href="#displays">Displays</a><a href="#hubs">Docks &amp; hubs</a><a href="#power">Power</a><a href="#todo">To confirm</a>
     </nav>
@@ -72,7 +72,7 @@ flowchart LR
   SW2 -.-> DELL["Dell WD22TB4<br/>Station 2"]:::plan
   SW2 -.-> AUR["Alienware Aurora R7"]:::plan
   SAT --> SG108["TL-SG108 · 8-port<br/>server shelf"]:::ok
-  SG108 --> DS["Synology DS218+"]:::ok
+  SG108 --> DS["Synology DS218+<br/>'Shelby'"]:::ok
   SG108 --> HAG["Home Assistant Green"]:::ok
   SG108 --> STR["Starling Home Hub"]:::ok
   SG108 --> SG105["TL-SG105 · 5-port<br/>Station 1 desk"]:::ok
@@ -124,7 +124,8 @@ flowchart LR
       <tr><td>Legion</td><td>Lenovo Legion 5i (TL-SG105)</td><td><span class="s ok">Matches</span></td></tr>
       <tr><td>Wheeljack</td><td>MacBook Pro 16 M1 Pro, wired through the Belkin dock → TL-SG105</td><td><span class="s ok">Confirmed</span></td></tr>
       <tr><td>CPCRTNL217192B</td><td>UGREEN DXP2800 NAS (TL-SG105), by elimination. A MAC-address check would settle it</td><td><span class="s guess">Very likely</span></td></tr>
-      <tr><td>Aqara Hub M3 · Homey · HDHomeRun · Shelby</td><td>Wired smart-home / TV gear: in the office or elsewhere?</td><td><span class="s tbd">To locate</span></td></tr>
+      <tr><td>Shelby - Device_F37C</td><td>Synology DS218+ on the server shelf (TL-SG108)</td><td><span class="s ok">Confirmed</span></td></tr>
+      <tr><td>Aqara Hub M3 · Homey · HDHomeRun</td><td>Wired smart-home / TV gear: in the office or elsewhere?</td><td><span class="s tbd">To locate</span></td></tr>
     </table></div>
     <div class="note"><b>Mesh note:</b> Starling asks to sit on the gateway router or a switch wired to it. Here it reaches the main Deco (Attic) through the Office satellite. It usually works with wired backhaul; if Nest devices drop out of Apple Home, move the wall cable to the TL-SG108 and hang the Deco and printer off the switch.</div>
   </section>
