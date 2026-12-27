@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.44 (2026-12-27)
+- Added the wall behind the bookshelf (the floor plan's jog): z 2.04 from the window wall to x 0.44, with baseboard; window wall and its baseboard now end there instead of running to z 2.75
+- Bookcase moved back so it sits against that wall
+- Overview camera nudged (2.35, 2.05, 2.85 -> 2.75, 2.15, 2.25) so the bookcase doesn't block the window wing
+
 ## v1.43 (2026-12-27)
 - New section 5d: dark espresso 3-shelf bookcase past the end of the window wing, facing the chair, with the Epson all-in-one printer in the top compartment and books on the lower shelves
 - Tap cards for the printer and the bookcase (new printer and books icons)

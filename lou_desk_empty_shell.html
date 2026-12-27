@@ -87,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.43 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.44 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -224,7 +224,7 @@
         renderer.outputEncoding = THREE.sRGBEncoding;
 
         var PRESETS = {
-          overview: { pos: new THREE.Vector3(2.35, 2.05, 2.85), target: new THREE.Vector3(0.2, 0.72, 0.35) },
+          overview: { pos: new THREE.Vector3(2.75, 2.15, 2.25), target: new THREE.Vector3(0.2, 0.72, 0.35) },
           station1: { pos: new THREE.Vector3(0.78, 1.37, 0.98), target: new THREE.Vector3(0.62, 1.05, -0.5) },  // chair view of Station 1
           station2: { pos: new THREE.Vector3(1.6, 1.45, 0.8), target: new THREE.Vector3(-0.55, 1.1, 0.62) },  // chair view of Station 2
           server:   { pos: new THREE.Vector3(0.05, 0.31, 0.51), target: new THREE.Vector3(-0.31, 0.2, 0.15), fitMax: 1.5 }  // v1.39: low, square-on to the stands' front edge (Lou's phone angle)
@@ -343,14 +343,22 @@
           m.rotation.y = Math.PI / 2;
           add(m, -0.8, cy, cz);
         }
-        wallPiece(3.6, winBot, 0.95, winBot / 2);
-        wallPiece(3.6, 2.7 - winTop, 0.95, (2.7 + winTop) / 2);
+        // v1.44: window wall now stops at the wall behind the bookshelf (JOG_Z)
+        var JOG_Z = 2.04, JOG_X = 0.44;
+        var LW_LEN = JOG_Z + 0.8, LW_MID = (JOG_Z - 0.8) / 2;
+        wallPiece(LW_LEN, winBot, LW_MID, winBot / 2);
+        wallPiece(LW_LEN, 2.7 - winTop, LW_MID, (2.7 + winTop) / 2);
         wallPiece(winZ - winW / 2 + 0.8, winH, (-0.8 + winZ - winW / 2) / 2, (winBot + winTop) / 2);
-        wallPiece(2.7 - (winZ + winW / 2), winH, (winZ + winW / 2 + 2.7) / 2, (winBot + winTop) / 2);
+        wallPiece(JOG_Z - (winZ + winW / 2), winH, (winZ + winW / 2 + JOG_Z) / 2, (winBot + winTop) / 2);
+        // Wall behind the bookshelf: runs from the window wall to x 0.44 (floor plan jog), facing the desk
+        var jogWall = new THREE.Mesh(new THREE.PlaneGeometry(JOG_X + 0.8, 2.7), wallMat);
+        jogWall.rotation.y = Math.PI;
+        add(jogWall, (JOG_X - 0.8) / 2, 1.35, JOG_Z);
+        box(JOG_X + 0.8, 0.08, 0.015, whiteColor, (JOG_X - 0.8) / 2, 0.04, JOG_Z - 0.008);
 
         // White baseboards
         box(4.0, 0.08, 0.015, whiteColor, 1.0, 0.04, -0.79);
-        box(0.015, 0.08, 3.6, whiteColor, -0.79, 0.04, 0.95);
+        box(0.015, 0.08, LW_LEN, whiteColor, -0.79, 0.04, LW_MID);
 
         // Dark espresso door on the right side of the back wall
         box(0.85, 2.05, 0.04, 0x2a2420, 2.4, 1.025, -0.78);
@@ -1062,7 +1070,7 @@
         // =====================================================================
         var bookGroup = new THREE.Group();
         scene.add(bookGroup);
-        var BK = { x: -0.22, z: 1.88, w: 0.76, h: 1.07, d: 0.30 };       // center x/z, size (30" x 42" x 12")
+        var BK = { x: -0.22, z: JOG_Z - 0.16, w: 0.76, h: 1.07, d: 0.30 };   // back against the wall       // center x/z, size (30" x 42" x 12")
         var bookcase = grp(BK.x, 0, BK.z, Math.PI, bookGroup);            // front faces -z, toward the chair
         var espresso = mat(0x2b1f1a, { roughness: 0.6 });
         var bt = 0.018;
