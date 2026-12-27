@@ -87,7 +87,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.42 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.43 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -144,6 +144,11 @@
           <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><line x1="8" y1="7" x2="8.01" y2="7"/><line x1="8" y1="17" x2="8.01" y2="17"/></svg></span>
           <span id="server-label" class="name">Server</span>
           <span id="server-dot" class="sw bg-emerald-400"></span>
+        </button>
+        <button id="books-toggle" class="menu-row" role="switch">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4z"/><path d="M10 4h4v16h-4z"/><path d="M16 5l3.5-1 2 15.5-3.5 1z"/></svg></span>
+          <span class="name">Bookshelf</span>
+          <span id="books-dot" class="sw bg-emerald-400"></span>
         </button>
       <div class="my-1 mx-2" style="border-top:1px solid rgba(255,255,255,0.12);"></div>
       <div class="px-2 pt-1 pb-2 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Power</div>
@@ -1051,6 +1056,47 @@
         serverGroup.add(stationsGroup.children[stationsGroup.children.length - 1]);   // move the tag here
 
         // =====================================================================
+        //  5d. BOOKSHELF + EPSON PRINTER (v1.43, from the photo)
+        //  Dark espresso 3-shelf bookcase just past the end of the window wing, front facing the
+        //  chair, right side near the window corner. Printer on the top compartment, books below.
+        // =====================================================================
+        var bookGroup = new THREE.Group();
+        scene.add(bookGroup);
+        var BK = { x: -0.22, z: 1.88, w: 0.76, h: 1.07, d: 0.30 };       // center x/z, size (30" x 42" x 12")
+        var bookcase = grp(BK.x, 0, BK.z, Math.PI, bookGroup);            // front faces -z, toward the chair
+        var espresso = mat(0x2b1f1a, { roughness: 0.6 });
+        var bt = 0.018;
+        box(BK.w, bt, BK.d, espresso, 0, BK.h - bt / 2, 0, bookcase);                         // top
+        box(BK.w, 0.06, BK.d, espresso, 0, 0.03, 0, bookcase);                                 // base / kick
+        box(bt, BK.h, BK.d, espresso, -BK.w / 2 + bt / 2, BK.h / 2, 0, bookcase);              // sides
+        box(bt, BK.h, BK.d, espresso, BK.w / 2 - bt / 2, BK.h / 2, 0, bookcase);
+        box(BK.w, BK.h, 0.006, mat(0x221814), 0, BK.h / 2, -BK.d / 2 + 0.003, bookcase);       // back
+        var SH = [0.06, 0.38, 0.70];                                                           // shelf tops (bottom, middle, printer shelf)
+        SH.slice(1).forEach(function (sy) { box(BK.w - 2 * bt, bt, BK.d - 0.01, espresso, 0, sy, 0.005, bookcase); });
+        // Books: rows of colored spines on the bottom two shelves
+        var spineCols = [0x7a1f2b, 0x1f3a6b, 0x2e5d3a, 0x6b4f2a, 0x3b2a5a, 0xb08a3a, 0x1c1c1c, 0x8a2a2a, 0x274b7a, 0x5a5a5a, 0xc9b27a, 0x4a2f6b];
+        [[SH[0] + bt / 2, 0.27], [SH[1] + bt / 2, 0.25]].forEach(function (row, ri) {
+          var x = -BK.w / 2 + bt + 0.01, i = ri * 5;
+          while (x < BK.w / 2 - bt - 0.05) {
+            var bw = 0.022 + ((i * 7) % 5) * 0.006, bh = row[1] * (0.72 + ((i * 3) % 4) * 0.08);
+            if (ri === 1 && x > 0.08 && x < 0.2) { x += 0.12; i++; continue; }                // gap (mug / odds and ends)
+            box(bw, bh, 0.2, spineCols[i % spineCols.length], x + bw / 2, row[0] + bh / 2, 0.01, bookcase);
+            x += bw + 0.003; i++;
+          }
+        });
+        cyl(0.04, 0.04, 0.11, mat(0x2f7fb5, { roughness: 0.5 }), 0.14, SH[1] + bt / 2 + 0.055, 0.03, bookcase, 18); // mug
+        // Epson all-in-one printer on the top compartment (black/dark grey, scanner lid, paper out tray)
+        var printer = grp(0, SH[2] + bt / 2, 0.03, 0, bookcase);
+        printer.userData.hw = 'printer';
+        box(0.42, 0.17, 0.33, mat(0x1d1e21, { roughness: 0.5 }), 0, 0.085, 0, printer);           // body
+        box(0.42, 0.03, 0.33, mat(0x5b5e64, { roughness: 0.35, metalness: 0.2 }), 0, 0.185, 0, printer); // scanner lid
+        box(0.16, 0.05, 0.004, mat(0x0b0b0d, { roughness: 0.1, metalness: 0.4 }), -0.08, 0.13, 0.167, printer); // control panel
+        box(0.03, 0.03, 0.004, new THREE.MeshStandardMaterial({ color: 0x9ad0ff, emissive: 0x9ad0ff, emissiveIntensity: 0.6 }), 0.12, 0.13, 0.168, printer);
+        box(0.3, 0.008, 0.12, mat(0x2a2b2f), 0, 0.06, 0.2, printer);                              // paper output tray
+        box(0.21, 0.003, 0.15, mat(0xf4f4f2), 0, 0.066, 0.2, printer);                            // a printed page
+        bookcase.userData.hw = 'bookcase';
+
+        // =====================================================================
         //  5c. HARDWARE INFO CARDS (v1.23) — tap/click a device to see its card
         //  Edit HARDWARE to fill in the TBD fields; each entry is attached to a group via userData.hw
         // =====================================================================
@@ -1065,10 +1111,22 @@
           compute:   '<rect x="3" y="7" width="18" height="10" rx="3"/><line x1="7" y1="13.5" x2="7.01" y2="13.5"/><line x1="10" y1="17" x2="14" y2="17"/>',
           tablet:    '<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="18" r="0.8"/>',
           tv:        '<rect x="2" y="5" width="20" height="12" rx="1.5"/><line x1="8" y1="20" x2="16" y2="20"/>',
+          printer:   '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><rect x="7" y="14" width="10" height="7"/>',
+          books:     '<path d="M4 4h4v16H4z"/><path d="M10 4h4v16h-4z"/><path d="M16 5l3.5-1 2 15.5-3.5 1z"/>',
           display:   '<path d="M3 6c6-2 12-2 18 0v10c-6-2-12-2-18 0z"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/>',
           furniture: '<path d="M3 9h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M3 15h18"/>'
         };
         var HARDWARE = {
+          printer: {
+            icon: 'printer', kicker: 'Office · Printer', title: 'Epson all-in-one printer', model: 'Print / scan / copy (model TBD)',
+            role: 'Office printer on the bookcase by the window wing.',
+            specs: [['Size', '~0.42 × 0.33 × 0.20 m (as modeled)'], ['Spot', 'Bookcase, top compartment']]
+          },
+          bookcase: {
+            icon: 'books', kicker: 'Office · Furniture', title: 'Bookcase', model: 'Dark espresso, 3 shelves',
+            role: 'Books, the printer, and odds and ends; top holds frames and keepsakes.',
+            specs: [['Size', '~30" × 42" × 12" (76 × 107 × 30 cm)'], ['Spot', 'Past the end of the window wing, facing the chair']]
+          },
           uw1: {
             icon: 'display', kicker: 'Station 1 · Display', title: 'Curved ultrawide', model: '34" 21:9, 1900R curve',
             role: 'Main screen. Drag the slider to set its height.',
@@ -1159,7 +1217,7 @@
         function saveHeights() {
           try { localStorage.setItem('lousDesk.uwHeights', JSON.stringify({ s1: S1_Y, s2: S2_Y })); } catch (e) {}
         }
-        var hwGroups = { uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
+        var hwGroups = { printer: printer, bookcase: bookcase, uw1: s1Rig, uw2: s2Rig, lg: lgFlat, ipadL: ipadGroups.ipadL, ipadR: ipadGroups.ipadR, tv: tvGroup, nas: nas, deco: deco, sw: sw, haGreen: haGreen, brick: brick, surge: surge, macMini: macMini, standTop: standTop, standLow: standLow };
         Object.keys(hwGroups).forEach(function (k) { hwGroups[k].userData.hw = k; });
 
         var hwCard = document.getElementById('hw-card');
@@ -1351,6 +1409,7 @@
           if (serverGroup.visible) targets.push(serverGroup);
           if (stationsGroup.visible) targets.push(s1Rig, s2Rig, lgFlat, tray);
           targets.push(tvGroup);
+          if (bookGroup.visible) targets.push(bookGroup);
           if (!targets.length) return null;
           var r = renderer.domElement.getBoundingClientRect();
           pointerNdc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
@@ -1451,6 +1510,14 @@
             }
           });
         }
+
+        // v1.43 bookshelf toggle
+        document.getElementById('books-toggle').addEventListener('click', function () {
+          bookGroup.visible = !bookGroup.visible;
+          if (!bookGroup.visible && (hwCurrent === 'printer' || hwCurrent === 'bookcase')) hideHwCard();
+          var d = document.getElementById('books-dot');
+          d.classList.toggle('bg-emerald-400', bookGroup.visible); d.classList.toggle('bg-slate-400', !bookGroup.visible);
+        });
 
         var presetButtons = document.querySelectorAll('[data-preset]');
         presetButtons.forEach(function (btn) {

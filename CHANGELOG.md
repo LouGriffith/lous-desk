@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.43 (2026-12-27)
+- New section 5d: dark espresso 3-shelf bookcase past the end of the window wing, facing the chair, with the Epson all-in-one printer in the top compartment and books on the lower shelves
+- Tap cards for the printer and the bookcase (new printer and books icons)
+- New `Bookshelf` show/hide switch in the ☰ menu
+
 ## v1.42 (2026-12-27)
 - New 👁 eye button next to ☰ that opens a Views panel: Overview, Station 1 · Main, Station 2 · Creative, Server, each with an icon; the current view is highlighted and choosing one closes the panel
 - Bottom camera bar removed; on phones both buttons sit bottom-left (☰ then 👁) with panels opening upward, on desktop they sit top-right

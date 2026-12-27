@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.42)
+# Lou's Room & Desk (v1.43)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -39,6 +39,11 @@ Tap any screen — Station 1 ultrawide, Station 2 ultrawide, LG 24", the left or
 
 ## Monitor Height Slider (v1.36)
 Tap either curved ultrawide to open its card with a **Height** slider. Dragging it rebuilds that screen's rig (screen, arm, collar; plus light bar and webcam on Station 1) at the new height. The label shows inches above the desk and the change versus the original height; **Reset** returns to the default. Ranges keep the arm on its pole: Station 1 0.965–1.26 m, Station 2 0.965–1.15 m (below the LG arm). Heights are remembered per browser (localStorage, falls back to defaults).
+
+## Bookshelf + Printer (v1.43, section 5d, `bookGroup`)
+- Dark espresso 3-shelf bookcase (~30" x 42" x 12") just past the end of the window wing at `(-0.22, z 1.88)`, front facing the chair
+- Epson all-in-one printer (model TBD) in the top compartment; rows of books on the two lower shelves and a mug
+- Both have tap cards (printer and books icons); `Bookshelf` switch in the ☰ menu
 
 ## Hardware Info Cards (v1.23)
 Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
