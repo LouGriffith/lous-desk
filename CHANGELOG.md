@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.86 (2026-12-27)
+- Wiring guide: main Deco confirmed as "Attic"; new mesh-node table from the Deco app (Attic main, Office / Living Room / Study on Ethernet backhaul, Theatre Room offline) with a troubleshooting note for the offline node
+- Server-shelf Deco card: it's the "Office" satellite, 14 clients
+
 ## v1.85 (2026-12-27)
 - LG 24" at Station 2 runs on the Dell dock's HDMI (Lou's plan), in the wiring guide and on the LG 24 and dock cards
 

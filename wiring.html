@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lou's Desk · Wiring Guide (v1.85)</title>
+<title>Lou's Desk · Wiring Guide (v1.86)</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <style>
   :root { --bg:#0b0f17; --panel:#131a26; --line:rgba(255,255,255,0.10); --text:#e5e7eb; --dim:#94a3b8; --ok:#34d399; --guess:#fbbf24; --tbd:#f87171; --accent:#60a5fa; }
@@ -46,7 +46,7 @@
 <body>
 <header>
   <div class="bar">
-    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.85 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
+    <div><h1>Lou's Desk · Wiring Guide</h1><div class="ver">v1.86 · companion to <a class="back" href="lou_desk_empty_shell.html">the 3D model</a></div></div>
     <nav>
       <a href="#network">Network</a><a href="#displays">Displays</a><a href="#hubs">Docks &amp; hubs</a><a href="#power">Power</a><a href="#todo">To confirm</a>
     </nav>
@@ -65,7 +65,7 @@
     <p class="lead">Wired backbone from the main Deco, through the wall, to the server shelf and on to the Station 1 desk.</p>
     <div class="diagram"><pre class="mermaid">
 flowchart LR
-  MAIN["Main Deco<br/>(gateway router)"]:::tbd -- "wall jack · Ethernet backhaul" --> SAT["Deco XE75 satellite<br/>server shelf · 3 ports"]:::ok
+  MAIN["Main Deco · Attic<br/>(gateway router)"]:::ok -- "wall jack · Ethernet backhaul" --> SAT["Deco XE75 · Office<br/>satellite · server shelf · 3 ports"]:::ok
   SAT --> PRN["HP ENVY Photo 7800<br/>bookcase"]:::ok
   SAT --> SG108["TL-SG108 · 8-port<br/>server shelf"]:::ok
   SG108 --> DS["Synology DS218+"]:::ok
@@ -84,6 +84,17 @@ flowchart LR
   classDef tbd fill:#2a1416,stroke:#f87171,color:#e5e7eb,stroke-dasharray:4 3;
     </pre></div>
 
+    <h3>Mesh nodes (Deco app, Dec 27)</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Deco</th><th>Role · backhaul</th><th>Clients</th><th>Notes</th></tr>
+      <tr><td>Attic</td><td><b>Main</b> (gateway)</td><td>49</td><td>Everything in the office traces back here</td></tr>
+      <tr><td>Office</td><td>Satellite · Ethernet</td><td>14</td><td>The XE75 on the server shelf in this model</td></tr>
+      <tr><td>Living Room</td><td>Satellite · Ethernet</td><td>0</td><td></td></tr>
+      <tr><td>Study</td><td>Satellite · Ethernet</td><td>11</td><td>Showing 0 kbps either way at the time of the screenshot</td></tr>
+      <tr><td>Theatre Room</td><td><span class="s tbd">Offline</span></td><td>—</td><td>MAC F0-A7-31-97-70-C5 · Deco app couldn't find it</td></tr>
+    </table></div>
+    <div class="note"><b>Theatre Room is offline.</b> Usual causes, quickest first: its power adapter or outlet, a loose Ethernet backhaul cable at either end (or the switch it feeds from), then a reboot. If it's on wired backhaul, check the link light on the port it plugs into. If it was moved, bring it within range of another Deco, or wire it, and tap Check Again.</div>
+
     <h3>Port map</h3>
     <div class="tablewrap"><table>
       <tr><th>Device</th><th>Port use</th><th>Free</th><th>Status</th></tr>
@@ -100,7 +111,7 @@ flowchart LR
       <div class="port"><b>SG105 · 4</b>Belkin dock</div>
       <div class="port free"><b>SG105 · 5</b>Free (Dell dock?)</div>
     </div>
-    <div class="note"><b>Mesh note:</b> Starling asks to sit on the gateway router or a switch wired to it. Here it reaches the main Deco through the satellite. It usually works with wired backhaul; if Nest devices drop out of Apple Home, move the wall cable to the TL-SG108 and hang the Deco and printer off the switch.</div>
+    <div class="note"><b>Mesh note:</b> Starling asks to sit on the gateway router or a switch wired to it. Here it reaches the main Deco (Attic) through the Office satellite. It usually works with wired backhaul; if Nest devices drop out of Apple Home, move the wall cable to the TL-SG108 and hang the Deco and printer off the switch.</div>
   </section>
 
   <!-- ================= DISPLAYS ================= -->

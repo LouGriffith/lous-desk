@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.85)
+# Lou's Room & Desk (v1.86)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -28,7 +28,7 @@ A self-contained, single-file Three.js (`r128`) 3D model of my office room and L
 ## Server Space (v1.15, `serverGroup`)
 Under the window wing, beside the corner Alex (front edges lined up):
 - Two stacked Allsop Metal Art Corner Monitor Stands (Amazon B000FNPNO0): pewter steel, perforated triangular platform 20" x 11.5" x 5" (0.508 x 0.292 x 0.127m), tube rim and three tube legs; right angle at the corner Alex's front corner: one short side flush against the Alex, the other short side is the front edge (in line with the Alex front), long side behind; platforms at 0.127m and 0.254m
-- Upper platform: TP-Link Deco XE75 (AXE5400 Wi-Fi 6E) satellite with Ethernet backhaul at the front-left; Synology DS218+ flush against the Alex, front toward the chair, status LEDs
+- Upper platform: TP-Link Deco XE75 (AXE5400 Wi-Fi 6E) satellite ("Office" in the Deco app) with Ethernet backhaul to the main Deco in the attic at the front-left; Synology DS218+ flush against the Alex, front toward the chair, status LEDs
 - Two black hinged hooks on the Alex side facing the shelf
 - Lower platform: TP-Link TL-SG108 8-port gigabit switch (158 x 101 x 25 mm), Home Assistant Green on top of it, Starling Home Hub (white, 52 x 55.5 x 25 mm, Nest-to-HomeKit bridge) at the back
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
