@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.56 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.57 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -1080,7 +1080,9 @@
         var haGreen = grp(0, 0, 0, 0, sw);
         box(0.112, 0.032, 0.112, mat(0x2b2d31, { roughness: 0.5 }), 0, 0.041, 0, haGreen);
         box(0.08, 0.004, 0.08, mat(0x3fae5a, { roughness: 0.5 }), 0, 0.058, 0, haGreen);
-        ledIn(haGreen, 0xffffff, 0.057, 0.045, 0);
+        ledIn(haGreen, 0xffffff, 0.057, 0.045, -0.012, 0.004);                                     // power (white)
+        ledIn(haGreen, 0x22ff66, 0.057, 0.045, 0, 0.004);                                          // activity (green)
+        ledIn(haGreen, 0xffcc00, 0.057, 0.045, 0.012, 0.004);                                      // system health (yellow)
         // White power brick / PoE injector at the back of the lower stand, same direction
         var brickP = onStand(0.08, 0.19);
         var brick = grp(brickP.x, LOW, brickP.y, FRONT_RY, serverGroup);
@@ -1517,8 +1519,9 @@
           haGreen: {
             icon: 'smarthome', kicker: 'Server · Smart home', title: 'Home Assistant Green', model: 'Home Assistant hub',
             role: 'Runs Home Assistant for the whole house.',
-            specs: [['CPU', 'Rockchip RK3566, quad-core'], ['Memory', '4 GB RAM'], ['Storage', '32 GB eMMC'],
-                    ['Network', 'Gigabit Ethernet'], ['Size', '112 × 112 × 32 mm'], ['Spot', 'On top of the switch']]
+            specs: [['CPU', 'Rockchip RK3566, quad-core Cortex-A55, 1.8 GHz'], ['Memory', '4 GB LPDDR4X'], ['Storage', '32 GB eMMC (microSD slot for recovery only)'],
+                    ['Ports', 'Gigabit Ethernet, 2 × USB 2.0, HDMI (diagnostics only)'], ['Power', '12 V DC barrel, ~1.7 W idle / 3 W load'],
+                    ['Lights', 'White = power, green = activity, yellow = system health'], ['Size', '112 × 112 × 32 mm, 340 g'], ['Spot', 'On top of the switch']]
           },
           brick: {
             icon: 'power', kicker: 'Server · Power', title: 'Power brick', model: 'White adapter / injector (TBD)',

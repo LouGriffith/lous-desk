@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.57 (2026-12-27)
+- Home Assistant Green confirmed: added its three front lights (white power, green activity, yellow system health)
+- Green card filled out from home-assistant.io/green: CPU clock, LPDDR4X memory, ports (Gigabit Ethernet, 2 x USB 2.0, diagnostic HDMI, recovery microSD), 12 V power and draw, lights, weight
+
 ## v1.56 (2026-12-27)
 - Server switch identified as the TP-Link TL-SG108: now 8 ports (was 10) and 158 x 101 x 25 mm (was 290 x 120 x 30 mm), with link/act lights in the ports and a power light
 - Home Assistant Green lowered to sit on the thinner switch
