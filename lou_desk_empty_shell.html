@@ -94,7 +94,7 @@
     <!-- Top-Left Title Pill -->
     <div class="glass fixed top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-2xl px-4 py-2.5 pointer-events-none" style="max-width:calc(100vw - 1.5rem);">
       <h1 class="text-sm font-semibold tracking-tight text-white">Lou's Room &amp; Desk</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5">v1.81 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
+      <p class="text-[11px] text-slate-300 mt-0.5">v1.82 · ☰ toggles · 👁 views · Tap screens &amp; gear</p>
     </div>
 
     <!-- v1.23: hardware info card (filled from HARDWARE in section 5c) -->
@@ -2036,6 +2036,7 @@
         });
 
         var raycaster = new THREE.Raycaster();
+        raycaster.params.Line.threshold = 0.005;                 // v1.82: default is 1 m, which let port-label lines swallow nearby taps
         raycaster.camera = camera;
         var pointerNdc = new THREE.Vector2();
         function pickHardware(clientX, clientY) {
@@ -2050,7 +2051,10 @@
           raycaster.setFromCamera(pointerNdc, camera);
           var hits = raycaster.intersectObjects(targets, true);
           for (var i = 0; i < hits.length; i++) {
-            if (hits[i].object.isSprite) continue;
+            if (hits[i].object.isSprite || hits[i].object.isLine || hits[i].object.isPoints) continue;   // v1.82: labels and leader lines never block a tap
+            var hidden = false;                                                                           // v1.82: three.js raycasts hidden objects too, so skip them
+            for (var a = hits[i].object; a; a = a.parent) if (!a.visible) { hidden = true; break; }
+            if (hidden) continue;
             var o = hits[i].object;
             while (o && !o.userData.hw) o = o.parent;
             if (o) return o.userData.hw;

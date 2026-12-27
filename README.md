@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.81)
+# Lou's Room & Desk (v1.82)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -79,7 +79,7 @@ Lenovo Legion Tower 5i Gen 8 (Storm Grey, 90UT001CUS; i7-14700F, 32 GB, RTX 4070
 - Both have tap cards (printer and books icons); `Bookshelf` switch in the ☰ menu
 
 ## Hardware Info Cards (v1.23)
-Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, Starling Home Hub, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
+Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, Starling Home Hub, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. Taps ignore hidden objects, sprites and lines (v1.82), so a tower's hidden port labels can't steal taps meant for nearby gear. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
 
 ## Controls
 - **☰ menu + 👁 views:** two buttons — top right on desktop (👁 left of ☰); on phones (≤640px wide) larger 56px buttons sit bottom-left (☰ then 👁) and their panels open upward. The 👁 panel lists the camera views (Overview, Station 1, Station 2, Station 3 · Mac mini, Server, Bookshelf) with icons; picking one flies the camera and closes the panel. Only one panel is open at a time. opens a panel of switches with icons: Desk, Chair, Stations, Server (show/hide), plus **All devices** power (screens + printer). It shows on if anything is on; tapping it turns everything off, or everything on if all are off (the TV plays its power-on animation).

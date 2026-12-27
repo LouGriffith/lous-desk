@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.82 (2026-12-27)
+- Fixed tap selection: the towers' hidden port-label leader lines were still being hit (three.js raycasts hidden objects, and its default line tolerance is 1 m), so taps near the bookshelf picked the Legion or Aurora instead of the printer
+- Picking now skips hidden objects, sprites and lines, and the line tolerance is 5 mm
+
 ## v1.81 (2026-12-27)
 - Monitors pulled closer to their walls: Station 1 LG ultrawide 12 cm toward the back wall, Station 2 LG ultrawide 10 cm and the LG 24" 6 cm toward the window wall (arms shorten to match)
 - Station 1 Home Hub moved back with its monitor, tucked just under the screen
