@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.28 (2026-12-26)
+- New section 1b, right side of the room (from photos): right knee wall at x 3.0, sloped ceiling down to it, one-sided flat ceiling at 2.7m
+- Ceiling fan with dark wood blades, bowl light and pull chain
+- Arcade cabinet on a riser (black, lime T-molding, joysticks, buttons, lit marquee; plain side panels, no artwork) and a chrome bar stool with a lime seat
+- Two stacked clear storage bins and two white 2x4 cube shelves with stand-in contents
+
 ## v1.27 (2026-12-26)
 - Reverted v1.26: server stands are back to the v1.25 layout (flush against the side of the corner Alex, front edge on Lou's blue line)
 

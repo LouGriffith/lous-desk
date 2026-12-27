@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.27)
+# Lou's Room & Desk (v1.28)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -33,6 +33,14 @@ Under the window wing, beside the corner Alex (front edges lined up):
 - Lower platform: TP-Link 10-port gigabit switch, Home Assistant Green on top of it, white power brick
 - Mac mini (197 x 197 x 36mm) on top of the middle Alex, between its desk legs
 - Surge protector on the carpet under the lower stand; it, the switch and the brick all run parallel to the stands' front edge (no cables modeled yet)
+
+## Right Side of the Room (v1.28, section 1b)
+- Right wall at x 3.0 (1.75m knee wall) under a sloped ceiling that rises to the flat 2.7m ceiling at x 1.8
+- Ceiling fan with five dark wood blades, bowl light and pull chain at `(1.3, 2.7, 1.15)`
+- Arcade cabinet on a riser against the right wall (screen facing into the room): black body, lime T-molding, two joysticks, lit marquee; plain side panels
+- Chrome bar stool with lime seat in front of the arcade
+- Two stacked clear storage bins with blue latches beside the arcade
+- Two white 2x4 cube shelves (77 x 147 x 39 cm) side by side along the right wall, with simple stand-in boxes
 
 ## Hardware Info Cards (v1.23)
 Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
