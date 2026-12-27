@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.94 (2026-12-27)
+- Wall outlets confirmed: both Station 1 Anker strips plug into the outlet beside Station 1; the Station 2 strip plugs into the outlet by the printer and window (wiring-guide power diagram, strip table, Anker cards)
+- Wiring guide: circuit note (Station 1's two strips share one breaker, with headroom) and a trimmed to-confirm item for the server-shelf surge protector
+
 ## v1.93 (2026-12-27)
 - New: three Anker 12-outlet power strips (2100 J surge, USB-C + 2 USB-A, black) in the white wire baskets under the desk, two at Station 1 and one at Station 2, each with a tap card
 - Wiring guide power section: power-strip table, capacity note, likely strip for each station's gear, and an updated to-confirm item (server-shelf surge model, wall circuits)
