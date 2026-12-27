@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.32 (2026-12-27)
+- Chair hidden by default; the toggle starts as `Show Chair`
+- New `fitPos()`: on narrow/portrait screens presets pull the camera straight back from their target (factor 1.5 / aspect, clamped 1–3.2) so the whole station fits on a phone
+- Resizing or rotating re-frames the last chosen preset (until you orbit by hand)
+
 ## v1.31 (2026-12-27)
 - Reverted v1.30: room shell is back to the original two walls (closet/TV wall and window wall), square floor and door at x 2.4; window back to -0.15 to 1.75
 

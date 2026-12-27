@@ -1,4 +1,4 @@
-# Lou's Room & Desk (v1.31)
+# Lou's Room & Desk (v1.32)
 
 A self-contained, single-file Three.js (`r128`) 3D model of my office room and L-shaped desk baseline (`lou_desk_empty_shell.html`).
 
@@ -38,6 +38,8 @@ Under the window wing, beside the corner Alex (front edges lined up):
 Tap or click any server-space device (DS218+, Deco, switch, Home Assistant Green, power brick, surge protector, Mac mini, either Allsop stand) to open a details card with a hardware-type icon (storage, Wi-Fi, network, smart home, power, outlet, compute, furniture); it gets a green outline. Tap empty space or the × to close. A drag still orbits. Card text lives in the `HARDWARE` object (section 5c) — fill in the TBD fields there.
 
 ## Controls
+- The chair starts hidden (`Show Chair` brings it back).
+- On narrow or portrait screens the camera presets pull straight back from their target (`fitPos()`, up to 3.2x) so the whole station fits; rotating the phone re-frames the last preset.
 - **Bottom toggles** (stacked above the camera bar): `Hide/Show Desk` (toggles desktop wings, seam, apron, and wire baskets while keeping Alex units & legs visible; also hides the stations), `Hide/Show Chair`, `Hide/Show Stations`, and `Hide/Show Server` (independent of the desk).
 - **Camera presets (bottom bar):** `Overview`, `Station 1 · Main` (chair view of the right wing), `Station 2 · Creative` (chair view of the window wing), `Server` (crouched view under the window wing).
 
