@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.35 (2026-12-27)
+- Lowered both curved ultrawides 2 in (0.051m): net raise is now 4 in over the original — Station 1 center 1.131m, Station 2 center 1.101m
+- Station camera presets nudged down to match
+
 ## v1.34 (2026-12-27)
 - Corrected the raise to 6 in (0.152m) instead of 1 ft: Station 1 ultrawide center 1.182m, Station 2 center 1.152m (originals 1.03 / 1.00)
 - VIVO pole now 0.55m; PUTORSEN back to its listed 0.50m (19.69"), which still fits both arms
